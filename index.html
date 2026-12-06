@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,6 +7,7 @@
   <meta name="theme-color" content="#102b46">
   <meta name="description" content="العبود للتعليم - موارد وأنشطة وألعاب تعليمية في التربية الخاصة والتربية الفكرية.">
   <title>العبود للتعليم | تعليم يصنع الفرص</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -32,79 +34,450 @@
       --line:#e4ebf1;
       --shadow:0 14px 38px rgba(16,43,70,.09);
     }
+
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8}
+
+    body{
+      margin:0;
+      font-family:"Cairo",Tahoma,Arial,sans-serif;
+      background:var(--paper);
+      color:var(--ink);
+      line-height:1.8
+    }
+
     a{color:inherit;text-decoration:none}
     .container{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:22px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:900;color:var(--navy)}
-    .brand img{width:54px;height:54px;object-fit:contain;border-radius:12px}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(255,255,255,.96);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line)
+    }
+
+    .nav{
+      min-height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:22px
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      color:var(--navy)
+    }
+
+    .brand img{
+      width:54px;
+      height:54px;
+      object-fit:contain;
+      border-radius:12px
+    }
+
     .brand-name{font-size:1.12rem;line-height:1.35}
-    .brand-name small{display:block;font-size:.68rem;font-weight:600;color:var(--muted)}
-    .links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:.9rem;font-weight:700;color:#42566a}
+
+    .brand-name small{
+      display:block;
+      font-size:.68rem;
+      font-weight:600;
+      color:var(--muted)
+    }
+
+    .links{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+      font-size:.9rem;
+      font-weight:700;
+      color:#42566a
+    }
+
     .links a:hover{color:var(--teal)}
-    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--navy),var(--navy2));color:white;padding:78px 0 84px}
-    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:360px;height:360px}
-    .hero:before{left:-120px;top:-190px}.hero:after{right:-180px;bottom:-260px;width:520px;height:520px}
-    .hero-inner{position:relative;z-index:1;max-width:760px}
-    .eyebrow{display:inline-block;color:#f2ca79;background:rgba(217,164,65,.14);border:1px solid rgba(217,164,65,.38);padding:5px 15px;border-radius:30px;font-size:.82rem;font-weight:800}
-    h1{font-size:clamp(2rem,5vw,3.45rem);line-height:1.35;margin:18px 0 12px;font-weight:900}
-    .hero p{font-size:1.08rem;color:#e2edf5;max-width:650px;margin:0 0 27px}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 23px;border-radius:12px;font-weight:800;transition:.2s;border:1px solid transparent}
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(125deg,var(--navy),var(--navy2));
+      color:white;
+      padding:78px 0 84px
+    }
+
+    .hero:before,.hero:after{
+      content:"";
+      position:absolute;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:50%;
+      width:360px;
+      height:360px
+    }
+
+    .hero:before{left:-120px;top:-190px}
+
+    .hero:after{
+      right:-180px;
+      bottom:-260px;
+      width:520px;
+      height:520px
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      max-width:760px
+    }
+
+    .eyebrow{
+      display:inline-block;
+      color:#f2ca79;
+      background:rgba(217,164,65,.14);
+      border:1px solid rgba(217,164,65,.38);
+      padding:5px 15px;
+      border-radius:30px;
+      font-size:.82rem;
+      font-weight:800
+    }
+
+    h1{
+      font-size:clamp(2rem,5vw,3.45rem);
+      line-height:1.35;
+      margin:18px 0 12px;
+      font-weight:900
+    }
+
+    .hero p{
+      font-size:1.08rem;
+      color:#e2edf5;
+      max-width:650px;
+      margin:0 0 27px
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:11px 23px;
+      border-radius:12px;
+      font-weight:800;
+      transition:.2s;
+      border:1px solid transparent
+    }
+
     .btn:hover{transform:translateY(-2px)}
     .btn-gold{background:var(--gold);color:#172c40}
     .btn-outline{border-color:rgba(255,255,255,.55);color:white}
+
     section{padding:66px 0}
-    .section-head{text-align:center;margin:0 auto 34px;max-width:700px}
-    .section-head .kicker{color:var(--teal);font-weight:900;font-size:.85rem}
-    .section-head h2{margin:5px 0 8px;color:var(--navy);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900}
-    .section-head p{margin:0;color:var(--muted)}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
-    .card-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:#e8f7f6;color:var(--teal);font-size:1.55rem;margin-bottom:13px}
-    .card h3{margin:0 0 7px;color:var(--navy);font-size:1.12rem}
-    .card p{margin:0;color:var(--muted);font-size:.93rem}
+
+    .section-head{
+      text-align:center;
+      margin:0 auto 34px;
+      max-width:700px
+    }
+
+    .section-head .kicker{
+      color:var(--teal);
+      font-weight:900;
+      font-size:.85rem
+    }
+
+    .section-head h2{
+      margin:5px 0 8px;
+      color:var(--navy);
+      font-size:clamp(1.6rem,3vw,2.2rem);
+      font-weight:900
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted)
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px
+    }
+
+    .card{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:24px;
+      box-shadow:var(--shadow)
+    }
+
+    .card-icon{
+      width:52px;
+      height:52px;
+      display:grid;
+      place-items:center;
+      border-radius:15px;
+      background:#e8f7f6;
+      color:var(--teal);
+      font-size:1.55rem;
+      margin-bottom:13px
+    }
+
+    .card h3{
+      margin:0 0 7px;
+      color:var(--navy);
+      font-size:1.12rem
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:.93rem
+    }
+
     .games-section{background:#edf3f7}
-    .game-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
-    .game-top{padding:25px 24px 18px;background:linear-gradient(135deg,#e9f7f6,#f5f8fb)}
-    .game-top.gold{background:linear-gradient(135deg,#fff4dc,#f8f6ef)}
-    .game-top .card-icon{margin:0;background:rgba(255,255,255,.8)}
-    .game-body{padding:20px 24px 24px;display:flex;flex-direction:column;flex:1}
-    .game-body p{flex:1;margin-bottom:18px}
-    .game-body .btn{width:100%;background:var(--navy);color:#fff}
+
+    .game-card{
+      padding:0;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column
+    }
+
+    .game-top{
+      padding:25px 24px 18px;
+      background:linear-gradient(135deg,#e9f7f6,#f5f8fb)
+    }
+
+    .game-top.gold{
+      background:linear-gradient(135deg,#fff4dc,#f8f6ef)
+    }
+
+    .game-top .card-icon{
+      margin:0;
+      background:rgba(255,255,255,.8)
+    }
+
+    .game-body{
+      padding:20px 24px 24px;
+      display:flex;
+      flex-direction:column;
+      flex:1
+    }
+
+    .game-body p{
+      flex:1;
+      margin-bottom:18px
+    }
+
+    .game-body .btn{
+      width:100%;
+      background:var(--navy);
+      color:#fff
+    }
+
     .game-body .btn:hover{background:var(--teal)}
-    .about{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
-    .about-panel{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
-    .about-panel h2{color:var(--navy);margin:0 0 10px;font-size:1.8rem}
-    .about-panel p{color:var(--muted);margin:0}
-    .quote{background:var(--navy);color:white;border-radius:20px;padding:30px;text-align:center}
-    .quote strong{display:block;color:#f2ca79;font-size:1.2rem;margin-bottom:8px}
+
+    /* بطاقات الموارد وأوراق العمل */
+    .resource-section{background:#fff}
+
+    .resource-card{
+      transition:transform .25s,box-shadow .25s;
+    }
+
+    .resource-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 18px 40px rgba(16,43,70,.13)
+    }
+
+    .resource-label{
+      display:inline-block;
+      background:#e8f7f6;
+      color:#168b87;
+      padding:4px 12px;
+      border-radius:20px;
+      font-size:.76rem;
+      font-weight:800;
+      margin-bottom:12px
+    }
+
+    .resource-label.gold-label{
+      background:#fff4dc;
+      color:#9b7024
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:30px;
+      align-items:center
+    }
+
+    .about-panel{
+      background:white;
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:28px;
+      box-shadow:var(--shadow)
+    }
+
+    .about-panel h2{
+      color:var(--navy);
+      margin:0 0 10px;
+      font-size:1.8rem
+    }
+
+    .about-panel p{
+      color:var(--muted);
+      margin:0
+    }
+
+    .quote{
+      background:var(--navy);
+      color:white;
+      border-radius:20px;
+      padding:30px;
+      text-align:center
+    }
+
+    .quote strong{
+      display:block;
+      color:#f2ca79;
+      font-size:1.2rem;
+      margin-bottom:8px
+    }
+
     .quote span{color:#e0eaf2}
-    .contact{background:var(--navy);color:white;text-align:center}
-    .contact h2{font-size:1.9rem;margin:0 0 8px}
-    .contact p{color:#d5e2ed;margin:0 0 22px}
-    .social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    .social a{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 18px;font-weight:700}
-    .social a:hover{background:var(--teal);border-color:var(--teal)}
-    .visitor-counter{background:#f5f8fb;padding:30px 12px;text-align:center;border-top:1px solid var(--line)}
-    .visitor-counter-inner{width:min(520px,92%);margin:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
-    .visitor-counter-title{margin:0 0 12px;color:var(--navy);font-size:1rem;font-weight:800;line-height:1.8;direction:rtl;unicode-bidi:plaintext}
-    .visitor-counter img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
-    footer{background:#0b2034;color:#b9c9d7;text-align:center;padding:18px;font-size:.83rem}
-    @media(max-width:800px){.links{gap:11px;font-size:.8rem}.cards{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
-    @media(max-width:560px){.nav{align-items:flex-start;padding:12px 0;flex-direction:column;gap:8px}.links{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.links a{white-space:nowrap}.hero{padding:56px 0}.cards{grid-template-columns:1fr}section{padding:50px 0}.brand img{width:46px;height:46px}}
+
+    .contact{
+      background:var(--navy);
+      color:white;
+      text-align:center
+    }
+
+    .contact h2{
+      font-size:1.9rem;
+      margin:0 0 8px
+    }
+
+    .contact p{
+      color:#d5e2ed;
+      margin:0 0 22px
+    }
+
+    .social{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap
+    }
+
+    .social a{
+      border:1px solid rgba(255,255,255,.35);
+      border-radius:10px;
+      padding:8px 18px;
+      font-weight:700
+    }
+
+    .social a:hover{
+      background:var(--teal);
+      border-color:var(--teal)
+    }
+
+    .visitor-counter{
+      background:#f5f8fb;
+      padding:30px 12px;
+      text-align:center;
+      border-top:1px solid var(--line)
+    }
+
+    .visitor-counter-inner{
+      width:min(520px,92%);
+      margin:auto;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:18px 20px;
+      box-shadow:var(--shadow)
+    }
+
+    .visitor-counter-title{
+      margin:0 0 12px;
+      color:var(--navy);
+      font-size:1rem;
+      font-weight:800;
+      line-height:1.8;
+      direction:rtl;
+      unicode-bidi:plaintext
+    }
+
+    .visitor-counter img{
+      display:inline-block;
+      max-width:100%;
+      height:auto;
+      vertical-align:middle
+    }
+
+    footer{
+      background:#0b2034;
+      color:#b9c9d7;
+      text-align:center;
+      padding:18px;
+      font-size:.83rem
+    }
+
+    @media(max-width:800px){
+      .links{gap:11px;font-size:.8rem}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .about{grid-template-columns:1fr}
+    }
+
+    @media(max-width:560px){
+      .nav{
+        align-items:flex-start;
+        padding:12px 0;
+        flex-direction:column;
+        gap:8px
+      }
+
+      .links{
+        width:100%;
+        overflow-x:auto;
+        flex-wrap:nowrap;
+        padding-bottom:4px
+      }
+
+      .links a{white-space:nowrap}
+      .hero{padding:56px 0}
+      .cards{grid-template-columns:1fr}
+      section{padding:50px 0}
+      .brand img{width:46px;height:46px}
+    }
   </style>
 </head>
+
 <body>
+
   <header>
     <div class="container nav">
+
       <a class="brand" href="#home" aria-label="العودة إلى الرئيسية">
         <img src="logo.jpg" alt="شعار العبود للتعليم" onerror="this.style.display='none'">
-        <span class="brand-name">العبود للتعليم<small>موارد وتجارب تعليمية</small></span>
+        <span class="brand-name">
+          العبود للتعليم
+          <small>موارد وتجارب تعليمية</small>
+        </span>
       </a>
+
       <nav class="links" aria-label="القائمة الرئيسية">
         <a href="#home">الرئيسية</a>
         <a href="#fields">مجالاتنا</a>
@@ -114,135 +487,274 @@
         <a href="#about">عن الموقع</a>
         <a href="#contact">تواصل</a>
       </nav>
+
     </div>
   </header>
+
   <main>
+
+    <!-- الواجهة الرئيسية -->
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-inner">
+
           <span class="eyebrow">التربية الخاصة • التربية الفكرية</span>
+
           <h1>العبود للتعليم</h1>
-          <p>مساحة تعليمية تجمع الأنشطة والألعاب وأوراق العمل؛ لتقديم خبرات تعلم ممتعة، واضحة، ومتاحة للجميع.</p>
+
+          <p>
+            مساحة تعليمية تجمع الأنشطة والألعاب وأوراق العمل؛
+            لتقديم خبرات تعلم ممتعة، واضحة، ومتاحة للجميع.
+          </p>
+
           <div class="hero-actions">
             <a class="btn btn-gold" href="#games">اكتشف الألعاب التعليمية</a>
             <a class="btn btn-outline" href="#resources">تصفح الموارد</a>
           </div>
+
         </div>
       </div>
     </section>
+
+    <!-- مجالاتنا التعليمية -->
     <section id="fields">
       <div class="container">
+
         <div class="section-head">
           <span class="kicker">ماذا نقدم؟</span>
           <h2>مجالاتنا التعليمية</h2>
           <p>محتوى تعليمي يراعي الفروق الفردية ويشجع على المشاركة والتعلم بالممارسة.</p>
         </div>
+
         <div class="cards">
-          <article class="card"><div class="card-icon">🧩</div><h3>التربية الفكرية</h3><p>أنشطة مبسطة ومهارات أساسية تدعم التعلم خطوة بخطوة.</p></article>
-          <article class="card"><div class="card-icon">🌱</div><h3>التربية الخاصة</h3><p>أفكار ووسائل تعليمية تراعي احتياجات المتعلمين وتنوع قدراتهم.</p></article>
-          <article class="card"><div class="card-icon">📚</div><h3>التعلم النشط</h3><p>تجارب تفاعلية تجعل الطالب مشاركاً في بناء تعلمه.</p></article>
+
+          <article class="card">
+            <div class="card-icon">🧩</div>
+            <h3>التربية الفكرية</h3>
+            <p>أنشطة مبسطة ومهارات أساسية تدعم التعلم خطوة بخطوة.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌱</div>
+            <h3>التربية الخاصة</h3>
+            <p>أفكار ووسائل تعليمية تراعي احتياجات المتعلمين وتنوع قدراتهم.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>التعلم النشط</h3>
+            <p>تجارب تفاعلية تجعل الطالب مشاركاً في بناء تعلمه.</p>
+          </article>
+
         </div>
       </div>
     </section>
+
+    <!-- الألعاب التعليمية -->
     <section class="games-section" id="games">
       <div class="container">
+
         <div class="section-head">
           <span class="kicker">تعلّم والعب</span>
           <h2>الألعاب التعليمية</h2>
           <p>اختر اللعبة المناسبة وابدأ التحدي مباشرة.</p>
         </div>
+
         <div class="cards">
+
           <article class="card game-card">
-            <div class="game-top"><div class="card-icon">➗</div></div>
+            <div class="game-top">
+              <div class="card-icon">➗</div>
+            </div>
+
             <div class="game-body">
               <h3>تحدي الرياضيات</h3>
               <p>لعبة تعليمية للتدرب على المهارات الرياضية بطريقة تفاعلية وممتعة.</p>
               <a class="btn" href="math-challenge.html" target="_blank" rel="noopener">ابدأ اللعب</a>
             </div>
           </article>
+
           <article class="card game-card">
-            <div class="game-top gold"><div class="card-icon">🏆</div></div>
+            <div class="game-top gold">
+              <div class="card-icon">🏆</div>
+            </div>
+
             <div class="game-body">
               <h3>أبطال الجفر – تحدي الأبطال</h3>
               <p>مسابقة تفاعلية تجمع الأسئلة والتحديات والمنافسة بين المتسابقين.</p>
               <a class="btn" href="abtal-aljafr.html" target="_blank" rel="noopener">ابدأ اللعب</a>
             </div>
           </article>
+
           <article class="card game-card">
-            <div class="game-top"><div class="card-icon">✨</div></div>
+            <div class="game-top">
+              <div class="card-icon">✨</div>
+            </div>
+
             <div class="game-body">
               <h3>المزيد من الألعاب قريباً</h3>
               <p>نعمل على إضافة ألعاب وأنشطة جديدة لدعم التعلم داخل الصف وخارجه.</p>
               <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">قريباً</span>
             </div>
           </article>
+
         </div>
       </div>
     </section>
+
+    <!-- أدوات المعلم -->
     <section id="tools">
       <div class="container">
+
         <div class="section-head">
           <span class="kicker">للمعلم</span>
           <h2>أدوات المعلم</h2>
           <p>برامج تساعد المعلم على التخطيط والمتابعة.</p>
         </div>
+
         <div class="cards">
+
           <article class="card game-card">
-            <div class="game-top gold"><div class="card-icon">📋</div></div>
+            <div class="game-top gold">
+              <div class="card-icon">📋</div>
+            </div>
+
             <div class="game-body">
               <h3>برنامج الخطة التربوية الفردية</h3>
               <p>يساعد المعلم على تقييم الطالب وبناء خطته الفردية وأوراق العمل وتقارير ولي الأمر والإدارة.</p>
               <a class="btn" href="iep-plan.html" target="_blank" rel="noopener">افتح البرنامج</a>
             </div>
           </article>
+
         </div>
       </div>
     </section>
-    <section id="resources">
+
+    <!-- الموارد وأوراق العمل -->
+    <section id="resources" class="resource-section">
       <div class="container">
+
         <div class="section-head">
           <span class="kicker">مواد تعليمية</span>
-          <h2>الموارد التعليمية</h2>
-          <p>مساحة مخصصة للأنشطة وأوراق العمل والمواد القابلة للاستخدام والطباعة.</p>
+          <h2>أوراق العمل والموارد التعليمية</h2>
+          <p>أنشطة تفاعلية وأوراق عمل لدعم مهارات الطلاب وتنمية قدراتهم.</p>
         </div>
+
         <div class="cards">
-          <article class="card"><div class="card-icon">📝</div><h3>أوراق العمل</h3><p>أوراق وأنشطة تدريبية منظمة لدعم المهارات التعليمية.</p></article>
-          <article class="card"><div class="card-icon">🎯</div><h3>الأنشطة الصفية</h3><p>أفكار تطبيقية وألعاب جماعية لزيادة التفاعل والمشاركة.</p></article>
-          <article class="card"><div class="card-icon">📖</div><h3>مواد مساندة</h3><p>محتوى وأدوات مساعدة يمكن توظيفها في المواقف التعليمية.</p></article>
+
+          <!-- ورقة اللغة العربية -->
+          <article class="card game-card resource-card">
+            <div class="game-top">
+              <div class="card-icon">📝</div>
+            </div>
+
+            <div class="game-body">
+              <span class="resource-label">اللغة العربية</span>
+              <h3>ورقة العمل التفاعلية – اللغة العربية</h3>
+              <p>أنشطة وتدريبات تفاعلية لتنمية المهارات اللغوية والقراءة.</p>
+              <a class="btn" href="arabic-worksheet.html" target="_blank" rel="noopener">
+                افتح ورقة العمل
+              </a>
+            </div>
+          </article>
+
+          <!-- تحدي الرياضيات -->
+          <article class="card game-card resource-card">
+            <div class="game-top gold">
+              <div class="card-icon">➗</div>
+            </div>
+
+            <div class="game-body">
+              <span class="resource-label gold-label">الرياضيات</span>
+              <h3>تحدي الرياضيات</h3>
+              <p>تدريبات رياضية تفاعلية لتنمية المهارات الحسابية.</p>
+              <a class="btn" href="math-challenge.html" target="_blank" rel="noopener">
+                افتح ورقة العمل
+              </a>
+            </div>
+          </article>
+
+          <!-- ورقة الرياضيات التفاعلية -->
+          <article class="card game-card resource-card">
+            <div class="game-top">
+              <div class="card-icon">🔢</div>
+            </div>
+
+            <div class="game-body">
+              <span class="resource-label">الرياضيات</span>
+              <h3>ورقة عمل تفاعلية رياضيات</h3>
+              <p>أنشطة رياضية تفاعلية تساعد الطلاب على التعلم والتدريب.</p>
+              <a class="btn"
+                 href="ورقة%20عمل%20تفاعلية%20رياضيات.html"
+                 target="_blank" rel="noopener">
+                افتح ورقة العمل
+              </a>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
+
+    <!-- عن الموقع -->
     <section id="about">
       <div class="container about">
+
         <div class="about-panel">
           <span class="kicker">من نحن</span>
           <h2>عن العبود للتعليم</h2>
-          <p>مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار والأنشطة التي تخدم المعلمين والمتعلمين، مع اهتمام بالتربية الخاصة والتربية الفكرية، وتوظيف التقنية والألعاب في دعم التعلم.</p>
+          <p>
+            مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار والأنشطة
+            التي تخدم المعلمين والمتعلمين، مع اهتمام بالتربية الخاصة
+            والتربية الفكرية، وتوظيف التقنية والألعاب في دعم التعلم.
+          </p>
         </div>
+
         <div class="quote">
           <strong>تعليم يصنع الفرص.. وإبداع يصنع الفرق</strong>
           <span>نتعلم معاً، ونطوّر أدواتنا، ونصنع أثراً تعليمياً.</span>
         </div>
+
       </div>
     </section>
+
+    <!-- التواصل الاجتماعي -->
     <section class="contact" id="contact">
       <div class="container">
+
         <h2>تابع العبود للتعليم</h2>
         <p>تابع الحسابات للاطلاع على الأنشطة والموارد والتحديثات الجديدة.</p>
+
         <div class="social">
           <a href="https://x.com/Ali7nox" target="_blank" rel="noopener">منصة X</a>
           <a href="https://www.instagram.com/Ali7nox/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://t.me/Ali7nox" target="_blank" rel="noopener">Telegram</a>
         </div>
+
       </div>
     </section>
+
   </main>
+
+  <!-- عداد زوار الموقع -->
   <div class="visitor-counter" aria-label="عداد زوار الموقع">
     <div class="visitor-counter-inner">
-      <p class="visitor-counter-title" lang="ar" dir="rtl">إجمالي زيارات الموقع</p>
-      <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Feducational-projects%2F&label=%D8%B2%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%AF+%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85&icon=eye&color=%23031633&message=&style=flat&tz=Asia%2FRiyadh" alt="عداد زوار العبود للتعليم">
+
+      <p class="visitor-counter-title" lang="ar" dir="rtl">
+        إجمالي زيارات الموقع
+      </p>
+
+      <img
+        src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Feducational-projects%2F&label=%D8%B2%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%AF+%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85&icon=eye&color=%23031633&message=&style=flat&tz=Asia%2FRiyadh"
+        alt="عداد زوار العبود للتعليم"
+      >
+
     </div>
   </div>
-  <footer>© 2026 العبود للتعليم — جميع الحقوق محفوظة</footer>
+
+  <footer>
+    © 2026 العبود للتعليم — جميع الحقوق محفوظة
+  </footer>
+
 </body>
 </html>
