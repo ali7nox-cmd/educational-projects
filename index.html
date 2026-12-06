@@ -89,8 +89,9 @@
     .social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
     .social a{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:8px 18px;font-weight:700}
     .social a:hover{background:var(--teal);border-color:var(--teal)}
-    .visitor-counter{background:#102b46;color:#e8f1f7;text-align:center;padding:18px 12px;border-top:1px solid rgba(255,255,255,.12)}
-    .visitor-counter p{margin:0 0 8px;font-size:.88rem;color:#d5e2ed}
+    .visitor-counter{background:#f5f8fb;padding:30px 12px;text-align:center;border-top:1px solid var(--line)}
+    .visitor-counter-inner{width:min(520px,92%);margin:auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+    .visitor-counter-title{margin:0 0 12px;color:var(--navy);font-size:1rem;font-weight:800;line-height:1.8;direction:rtl;unicode-bidi:plaintext}
     .visitor-counter img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
     footer{background:#0b2034;color:#b9c9d7;text-align:center;padding:18px;font-size:.83rem}
     @media(max-width:800px){.links{gap:11px;font-size:.8rem}.cards{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
@@ -217,8 +218,10 @@
     </section>
   </main>
   <div class="visitor-counter" aria-label="عداد زوار الموقع">
-    <p>يسعدنا زيارتكم لموقع العبود للتعليم</p>
-    <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Feducational-projects%2F&label=%D8%B2%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%AF+%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85&icon=eye&color=%23031633&message=&style=flat&tz=Asia%2FRiyadh" alt="عداد زوار العبود للتعليم">
+    <div class="visitor-counter-inner">
+      <p class="visitor-counter-title" lang="ar" dir="rtl">إجمالي زيارات الموقع</p>
+      <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Feducational-projects%2F&label=%D8%B2%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%AF+%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85&icon=eye&color=%23031633&message=&style=flat&tz=Asia%2FRiyadh" alt="عداد زوار العبود للتعليم">
+    </div>
   </div>
   <footer>© 2026 العبود للتعليم — جميع الحقوق محفوظة</footer>
 </body>
