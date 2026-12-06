@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🌟 ورقة عمل المهارات الحياتية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#f4f8ff;--card:#fff;--ink:#1b2a41;--mut:#5b6b82;--pri:#2f6fed;--ok:#1f9d55;--okbg:#dff5e8;--no:#d9822b;--nobg:#fff1de;--line:#d5e0f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--card:#1a2330;--ink:#eef3fb;--mut:#a3b1c6;--pri:#6b9bff;--ok:#4cd08a;--okbg:#17372a;--no:#f0a45a;--nobg:#3a2a16;--line:#2c3a4e}}
+:root[data-theme="dark"]{--bg:#10161f;--card:#1a2330;--ink:#eef3fb;--mut:#a3b1c6;--pri:#6b9bff;--ok:#4cd08a;--okbg:#17372a;--no:#f0a45a;--nobg:#3a2a16;--line:#2c3a4e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",Tahoma,Arial,sans-serif;font-size:20px}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:26px;text-align:center;margin:8px 0 4px}
+.sub{text-align:center;color:var(--mut);margin:0 0 14px;font-size:17px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:12px 6px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.bar{display:flex;justify-content:space-between;margin-bottom:10px;color:var(--mut);font-weight:700}
+.q{font-size:22px;font-weight:800;margin:6px 0 12px}
+.pics{font-size:64px;line-height:1.3}
+.word{font-size:30px;font-weight:800;color:var(--pri);margin-top:4px}
+.opts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.opts button{flex:1 1 40%;padding:16px 6px;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;font:inherit;font-weight:800;font-size:24px;cursor:pointer}
+.opts.l button{flex:1;font-size:44px}
+.opts button:active{transform:scale(.97)}
+.opts button.right{background:var(--okbg);border-color:var(--ok)}
+.opts button.wrong{background:var(--nobg);border-color:var(--no)}
+.msg{min-height:34px;margin-top:12px;font-weight:800;font-size:22px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.stars{font-size:30px;letter-spacing:4px}
+.next,.again{margin-top:12px;padding:14px 26px;border:0;border-radius:14px;background:var(--pri);color:#fff;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+.bg{font-size:60px}
+</style></head><body><main>
+<h1>🌟 ورقة عمل المهارات الحياتية</h1><p class="sub">اختر النشاط ثم أجب عن ٥ أسئلة</p>
+<div class="tabs" id="tabs"></div><div class="card" id="card"></div></main>
+<script>
+var AR=["٠","١","٢","٣","٤","٥"];
+function r(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+function three(ans,pool){var s=[ans];shuf(pool).forEach(function(x){if(s.length<3&&s.indexOf(x)<0)s.push(x)});return shuf(s)}
+var B=[["قبل الأكل 🍽️","🧼 نغسل أيدينا","🗑️ نرمي الطعام"],["بعد الأكل 😁","🪥 ننظف أسناننا","🍬 نأكل حلوى كثيرة"],["عند العطس 🤧","🧻 نغطي أنفنا بمنديل","😮 نعطس في وجه صديقنا"],["عند عبور الشارع 🚦","👀 ننظر يمينًا ويسارًا","🏃 نركض فجأة"],["عند دخول البيت 🏠","👋 نقول السلام عليكم","🤐 ندخل بلا كلام"],["عندما نشرب عصيرًا 🧃","🗑️ نضع العلبة في السلة","🌳 نرميها على الأرض"],["عندما يساعدنا أحد 🤝","🙏 نقول شكرًا","😠 نصرخ"]];
+var U=[["ننظف أسناننا بـ","🪥 فرشاة"],["نغسل أيدينا بـ","🧼 الصابون"],["نشرب الماء من","🥛 كوب"],["نأكل الأرز بـ","🥄 ملعقة"],["نلبس في أقدامنا","👟 حذاء"],["نحمل كتبنا في","🎒 الحقيبة"],["نحمي رأسنا من الشمس بـ","🧢 قبعة"],["نمسح أيدينا بـ","🧻 منديل"]];
+var MODES=[
+{label:"✅ سلوك صحيح",gen:function(){var b=B[r(0,B.length-1)];return{key:b[0],q:"ماذا نفعل؟",pics:"",word:b[0],ans:b[1],opts:shuf([b[1],b[2]])}}},
+{label:"🧰 ماذا نستخدم؟",gen:function(){var u=U[r(0,U.length-1)];return{key:u[0],q:u[0],pics:"❓",ans:u[1],opts:three(u[1],U.map(function(x){return x[1]}))}}}];
+var TOTAL=5,mode=0,qi=0,score=0,locked=false,cur=null,tries=0,used=[];
+function make(){var q,n=0;do{q=MODES[mode].gen();n++}while(used.indexOf(q.key)>=0&&n<30);used.push(q.key);return q}
+function render(){
+ var c=document.getElementById("card");
+ if(qi>=TOTAL){var st="";for(var i=0;i<TOTAL;i++)st+=i<score?"⭐":"☆";
+  c.innerHTML='<div class="bg">🎉</div><div class="q">أحسنت! أنت رائع</div><div class="stars">'+st+'</div><p>أجبت صح من أول مرة: '+AR[score]+' من '+AR[TOTAL]+'</p><button class="again" onclick="start()">🔄 نشاط جديد</button>';return}
+ cur=make();locked=false;tries=0;
+ var h='<div class="bar"><span>السؤال '+AR[qi+1]+' من '+AR[TOTAL]+'</span><span>⭐ '+AR[score]+'</span></div><div class="q">'+cur.q+'</div><div class="pics">'+cur.pics+'</div>'+(cur.word?'<div class="word">'+cur.word+'</div>':'')+'<div class="opts'+(cur.big?' l':'')+'">';
+ cur.opts.forEach(function(o,i){h+='<button data-i="'+i+'">'+o+'</button>'});
+ c.innerHTML=h+'</div><div class="msg" id="msg"></div>';
+ c.querySelectorAll(".opts button").forEach(function(b){b.onclick=function(){pick(b)}})}
+function pick(b){
+ if(locked)return;var m=document.getElementById("msg");
+ if(cur.opts[+b.getAttribute("data-i")]===cur.ans){locked=true;b.classList.add("right");m.className="msg ok";m.textContent="✅ ممتاز! إجابة صحيحة";if(tries===0)score++;qi++;
+  var n=document.createElement("button");n.className="next";n.textContent="التالي ◀";n.onclick=render;document.getElementById("card").appendChild(n)}
+ else{tries++;b.classList.add("wrong");m.className="msg no";m.textContent="💪 حاول مرة أخرى، أنت تستطيع"}}
+function start(){qi=0;score=0;used=[];render()}
+var tb=document.getElementById("tabs");
+MODES.forEach(function(m,i){var b=document.createElement("button");b.textContent=m.label;b.className=i?"":"on";b.onclick=function(){mode=i;[].forEach.call(tb.children,function(x){x.classList.remove("on")});b.classList.add("on");start()};tb.appendChild(b)});
+start();
+</script></body></html>
