@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>أبطال الجفر – تحدي الأبطال</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--ink:#2b1f5c;--card:#fff;--sky:#bdeeff;--sky2:#f3fcff;--pur:#7c3aed;--gold:#f5b301;--ok:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f1eaff;--card:#2a2158;--sky:#1d3a63;--sky2:#2a2158}}
+:root[data-theme="dark"]{--ink:#f1eaff;--card:#2a2158;--sky:#1d3a63;--sky2:#2a2158}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:700 17px Cairo,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(var(--sky),var(--sky2)) fixed;min-height:100vh;padding-bottom:56px;overflow-x:hidden}
+body[data-s="1"]{--sky:#d9c8ff;--sky2:#f4edff}body[data-s="2"]{--sky:#ffe9a8;--sky2:#fff8e1}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}#bg i{position:absolute;font-style:normal;font-size:80px;opacity:.6;animation:dr 45s linear infinite}
+@keyframes dr{from{transform:translateX(110vw)}to{transform:translateX(-40vw)}}
+.scr{display:none;position:relative;z-index:1;padding:12px;max-width:1100px;margin:auto}.scr.on{display:block}
+button{font:inherit;border:0;border-radius:16px;padding:12px 16px;background:var(--pur);color:#fff;cursor:pointer;box-shadow:0 4px 0 #0003}button:active{transform:translateY(2px)}
+.gold{background:var(--gold);color:#3a2600}.card{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 6px 20px #0002}
+#intro{text-align:center;padding-top:6vh}.crown{font-size:96px;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+h1{font-size:clamp(34px,8vw,64px);margin:6px;color:var(--pur)}.big{font-size:22px;padding:18px 30px}
+.grid{display:grid;gap:12px}@media(min-width:800px){.grid{grid-template-columns:1.2fr 1fr}}
+.wh{position:relative;width:min(340px,88vw);margin:10px auto}.wh canvas{width:100%;display:block}.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:38px;color:#e11d48;z-index:2}
+#spin{position:absolute;top:50%;left:50%;width:92px;height:92px;margin:-46px;border-radius:50%;font-size:20px;padding:0}
+ul{list-style:none;margin:0;padding:0}li{display:flex;gap:8px;justify-content:space-between;padding:8px 10px;border-radius:12px;cursor:pointer}li.cur{background:var(--gold);color:#3a2600}li.dn{opacity:.5}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;padding:8px;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#q{position:fixed;inset:0;z-index:20;background:linear-gradient(var(--sky),var(--sky2));display:none;flex-direction:column;gap:10px;padding:12px;padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:max(60px,env(safe-area-inset-bottom,0px))}#q.on{display:flex}
+.qt{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pt{background:var(--gold);color:#3a2600;padding:6px 14px;border-radius:20px}
+#tm{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#ddd;color:var(--ink)}
+.qc{flex:1;overflow:auto;text-align:center}.qc h2{font-size:clamp(24px,5vw,38px);margin:8px}.ops{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:700px){.ops{grid-template-columns:1fr 1fr}}
+.op{background:var(--card);color:var(--ink);font-size:26px;padding:18px;border:3px solid var(--pur)}.op.ok{background:#bbf7d0;color:#064e1f;border-color:var(--ok)}.op.bad{background:#fbcfe8;color:#831843;border-color:#f472b6;animation:shk .4s}.op.dis{opacity:.5;pointer-events:none}.op.hid{visibility:hidden}
+.ps .qc{filter:blur(14px);pointer-events:none}@keyframes shk{25%{transform:translateX(10px)}75%{transform:translateX(-10px)}}
+.qb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.ex{font-size:20px}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:12px;background:#000a}.ov.on{display:flex}#dlg{z-index:60}#set,#cl{z-index:40}
+.box{background:var(--card);color:var(--ink);border-radius:24px;padding:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;text-align:center}.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.box textarea,.box select{width:100%;font:inherit;padding:8px;border-radius:12px;border:2px solid var(--pur);background:var(--card);color:var(--ink)}
+#pod{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:12px 12px 70px;background:radial-gradient(ellipse at top,#4b34a8,#08051a 70%);color:#fff;overflow:hidden}#pod.on{display:flex}
+.pods{display:flex;align-items:flex-end;gap:8px;width:min(640px,100%)}.col{flex:1;text-align:center;opacity:0;transform:translateY(60px);transition:all 1s;position:relative}.col.sh{opacity:1;transform:none}.col b{display:block;margin:4px 0;font-size:20px}
+.bar{border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:44px;color:#3a2600}.cr{position:absolute;top:-62px;left:0;right:0;font-size:54px}.cd{font-size:120px;min-height:140px}
+.cf{position:absolute;top:-20px;width:10px;height:16px;animation:fl 4s linear forwards}@keyframes fl{to{transform:translateY(110vh) rotate(720deg)}}
+.stars{position:fixed;z-index:25;font-size:34px;animation:up 1.6s forwards;pointer-events:none}@keyframes up{to{transform:translateY(-220px) scale(1.6);opacity:0}}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#2b1f5c;color:#fff;padding:10px 18px;border-radius:20px;z-index:80;display:none;max-width:92vw}
+#ft{position:fixed;bottom:0;left:0;right:0;z-index:70;background:#2b1f5c;color:#fff;text-align:center;font-size:13px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style></head><body data-s="0">
+<div id="bg"><i style="top:6%">☁️</i><i style="top:30%;animation-delay:-15s">☁️</i><i style="top:60%;animation-delay:-30s">☁️</i></div>
+<div id="toast"></div>
+<section id="intro" class="scr on"><div class="crown">👑</div><div>مدرسة الجفر الابتدائية</div><h1>أبطال الجفر</h1><h2>⭐ تحدي الأبطال ⭐</h2><p>أسئلة متنوعة: ثقافة عامة وعلوم ورياضيات ورياضة وتقنية</p><p>يا هلا والله بالأبطال! اليوم نتحدى المعرفة ونرفع الراس. جاهزين؟</p>
+<div class="row"><button class="gold big" id="go">يلا نبدأ التحدي!</button><button class="big" onclick="openSet()">⚙️ الإعدادات</button></div><p>إعداد: الأستاذ علي محمد العبود</p></section>
+<section id="game" class="scr"><div class="grid"><div class="card" style="text-align:center"><div id="stg" style="color:var(--pur);font-size:22px"></div><div id="pc"></div>
+<div class="row"><button class="gold" id="rn">🎲 اختيار عشوائي</button><button id="ab">🚫 غياب</button></div>
+<div class="wh"><div class="ptr">▼</div><canvas id="wh" width="680" height="680"></canvas><button class="gold" id="spin">دوّر</button></div></div>
+<div><div class="card" style="margin-bottom:12px"><b>🏆 المتصدرون</b><ul id="lb"></ul></div><div class="card"><div class="tabs"><button data-t="tp">المتسابقون</button><button data-t="tr">الأسئلة المتبقية</button><button onclick="openSet()">⚙️</button></div><ul id="tp"></ul><ul id="tr" style="display:none"></ul></div></div></div></section>
+<div id="q"></div><div id="pod"></div>
+<div id="set" class="ov"><div class="box"><h3>⚙️ الإعدادات</h3><p>أسماء المتسابقين (اسم في كل سطر، 6 على الأقل)</p><textarea id="nm" rows="7"></textarea>
+<p>مؤقت السؤال</p><select id="tmo"><option value="0">بدون</option><option value="20">20 ثانية</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option></select><p>مستوى الصوت</p><input type="range" id="vl" min="0" max="1" step=".1" style="width:100%">
+<div class="btns"><button onclick="csv()">📄 تصدير CSV</button><button onclick="fs()">⛶ ملء الشاشة</button><button onclick="restart()">🔄 إعادة البدء</button><button class="gold" onclick="closeSet()">تم</button></div></div></div>
+<div id="cl" class="ov"><div class="box"><h3>🎓 الشهادات</h3><div id="cll"></div><div class="btns"><button onclick="$('#cl').classList.remove('on')">إغلاق</button></div></div></div>
+<div id="dlg" class="ov"></div>
+<div id="ft">إعداد: الأستاذ علي محمد العبود &nbsp;|&nbsp; مدرسة الجفر الابتدائية &nbsp;|&nbsp; جميع الحقوق محفوظة</div>
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const ST=[{n:3,p:[100,60,30],k:6,t:'المرحلة الأولى'},{n:2,p:[150,90,45],k:3,t:'المرحلة الثانية'},{n:3,p:[200,120,60],k:3,t:'النهائي'}];
+const M='اختيار من متعدد',T='صح أم خطأ',RD='لغز',G='سؤال ذهبي',CATS=[M,T,RD,G],SH=['متعدد','صح / خطأ','لغز','ذهبي'],COL=['#7c3aed','#0891b2','#f59e0b','#db2777'];
+const DEF=['علي','أحمد','محمد','خالد','سعود','فهد','عبدالله','يوسف','ناصر','سلمان'];
+let S,AC,vol=.6,wait=null,spinning=0,rp=0,arr=[],rot=0;
+/* ===== sound ===== */
+function snd(f,d=.15,ty='sine',w=0,v=.25){if(!AC||!vol)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+w;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}
+function clap(){if(!AC||!vol)return;for(let i=0;i<16;i++){const b=AC.createBuffer(1,2205,44100),d=b.getChannelData(0);for(let j=0;j<2205;j++)d[j]=(Math.random()*2-1)*(1-j/2205);const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=.3*vol;s.buffer=b;s.connect(g);g.connect(AC.destination);s.start(AC.currentTime+i*.11+Math.random()*.08)}}
+const FX={tick:()=>snd(900,.04,'square',0,.1),sel:()=>snd(600,.08),ok:()=>[523,659,784,1047].forEach((f,i)=>snd(f,.2,'triangle',i*.1)),bad:()=>{snd(220,.25,'sawtooth',0,.15);snd(180,.3,'sawtooth',.12,.15)},win:()=>[392,523,659,784,1047,784,1047].forEach((f,i)=>snd(f,.25,'triangle',i*.14))};
+addEventListener('pointerdown',()=>{if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state=='suspended')AC.resume()});
+/* ===== question bank ===== */
+let sd=7;const R=(a,b)=>{sd=(sd*16807)%2147483647;return a+sd%(b-a+1)};
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+const PR=[...Array(98).keys()].filter(isP);
+const B=(()=>{const B=[],seen=new Set();let id=0;
+const add=(c,q,a,w,e,h,tie,f)=>{if(seen.has(q))return;a=String(a);w=[...new Set(w.map(String))].filter(x=>x!=a).slice(0,3);if(w.length<3)return;seen.add(q);B.push({id:id++,c,q,a,w,e,h,tie,f:f||'رياضيات'})};
+const tf=(q,ok,e,h)=>{if(seen.has(q))return;seen.add(q);B.push({id:id++,c:T,q,a:ok?'صح':'خطأ',w:[],e,h:'فكّر في مجال: '+h,f:h})};
+const rep=(n,f)=>{let c=0,g=0;while(c<n&&g++<800){const l=B.length;f();if(B.length>l)c++}};
+const gens=(tie,n)=>{
+rep(n[0],()=>{const a=R(120,9500),b=R(120,9500),s=a+b;add(M,`${a} + ${b} = ؟`,s,[s+10,s-10,s+100,s-100],`نجمع الآحاد ثم العشرات ثم المئات فيكون الناتج ${s}`,'ابدأ الجمع من خانة الآحاد',tie)});
+rep(n[1],()=>{const a=R(500,9900),b=R(100,a-50),s=a-b;add(M,`${a} − ${b} = ؟`,s,[s+10,s-10,s+100,s-1],`نطرح من الآحاد ونستلف عند الحاجة فيكون الناتج ${s}`,'تحقق بجمع الناتج مع العدد المطروح',tie)});
+rep(n[2],()=>{const a=R(11,99)/10,b=R(11,99)/10,s=(a+b).toFixed(1);add(M,`${a.toFixed(1)} + ${b.toFixed(1)} = ؟`,s,[+s+.1,+s-.1,+s+1,+s-1].map(x=>x.toFixed(1)),'نصفّ الفواصل العشرية تحت بعضها ثم نجمع','رتّب الفاصلة تحت الفاصلة',tie)});
+rep(n[3],()=>{const p=PR[R(0,PR.length-1)],cs=[];while(cs.length<3){const x=R(4,99);if(!isP(x)&&!cs.includes(x))cs.push(x)}const o=shuf([p,...cs]);add(M,`أي هذه الأعداد عدد أولي: ${o.join('، ')}؟`,p,cs,`العدد ${p} لا يقبل القسمة إلا على 1 ونفسه`,'العدد الأولي له قاسمان فقط',tie)});
+rep(n[4],()=>{const s=new Set();while(s.size<4)s.add(R(1000,9999));const o=[...s],mx=R(0,1),a=mx?Math.max(...o):Math.min(...o);add(M,`أي عدد هو الأ${mx?'كبر':'صغر'}: ${o.join('، ')}؟`,a,o.filter(x=>x!=a),`نقارن خانة الآلاف ثم المئات فنجد أن ${a} هو الأ${mx?'كبر':'صغر'}`,'قارن من أعلى منزلة',tie)})};
+gens(0,[3,3,3,4,0]);
+const H=(c,s,tie)=>s.trim().split('\n').forEach(l=>{const a=l.split('|');add(c,a[1],a[2],a.slice(3,6),a[6]||'إجابة صحيحة، أحسنت!',c==M?'فكّر وجرّب الخيارات':'فكّر قبل أن تختار',tie,a[0])});
+const TF=s=>s.trim().split('\n').forEach(l=>{const a=l.split('|');tf(a[1],a[2]=='1',a[3]||'معلومة جديدة لك!',a[0])});
+H(M,`
+عامة|ما عاصمة المملكة العربية السعودية؟|الرياض|جدة|الدمام|مكة المكرمة|الرياض هي العاصمة ومقر الحكم
+جغرافيا|ما أكبر قارة في العالم؟|آسيا|أفريقيا|أوروبا|أمريكا الشمالية|آسيا الأكبر مساحة وسكانًا
+علوم|ما الغاز الذي نتنفسه ونحتاجه للحياة؟|الأكسجين|النيتروجين|ثاني أكسيد الكربون|الهيليوم|الأكسجين ضروري لتنفس الكائنات
+علوم|أي كوكب يُعرف بالكوكب الأحمر؟|المريخ|الزهرة|المشتري|عطارد|يبدو أحمر بسبب أكسيد الحديد في تربته
+فضاء|ما أكبر كوكب في المجموعة الشمسية؟|المشتري|زحل|الأرض|نبتون|المشتري أضخم الكواكب
+علوم|ما الرمز الكيميائي للماء؟|H2O|CO2|O2|NaCl|الماء ذرتا هيدروجين وذرة أكسجين
+علوم|أي عضو في الجسم يضخ الدم؟|القلب|الكبد|الرئتان|الكلية|القلب مضخة الدم
+علوم|كم عدد عظام جسم الإنسان البالغ تقريبًا؟|206|106|306|56|للبالغ 206 عظام تقريبًا
+تاريخ|ما أول مسجد بُني في الإسلام؟|مسجد قباء|المسجد الأقصى|الجامع الأموي|مسجد السلطان أحمد|بُني عند وصول النبي ﷺ إلى المدينة
+ثقافة|كم عدد حروف اللغة العربية؟|28|26|30|24|حروف الهجاء العربية ثمانية وعشرون
+ثقافة|ما ضد كلمة «كريم»؟|بخيل|شجاع|ذكي|هادئ|ضد الكرم هو البخل
+جغرافيا|أي هذه الأنهار يمر في مصر والسودان؟|النيل|الراين|الدانوب|السين|النيل من أطول أنهار العالم
+عامة|في أي شهر يحتفل السعوديون باليوم الوطني؟|سبتمبر|يناير|مارس|ديسمبر|اليوم الوطني 23 سبتمبر
+عامة|كم لونًا في قوس المطر؟|7|5|6|9|ألوانه سبعة
+رياضة|كم لاعبًا في فريق كرة القدم داخل الملعب؟|11|9|10|12|أحد عشر لاعبًا منهم الحارس
+رياضة|أي رياضة تُستخدم فيها الريشة والشبكة؟|الريشة الطائرة|التنس الأرضي|الغولف|الكريكيت|هي رياضة الريشة الطائرة
+رياضة|كل كم سنة تقام بطولة كأس العالم لكرة القدم؟|4 سنوات|سنتين|3 سنوات|5 سنوات|تقام كل أربع سنوات
+تقنية|أي جهاز نستخدمه لإدخال النص إلى الحاسوب؟|لوحة المفاتيح|الشاشة|السماعة|الطابعة|لوحة المفاتيح جهاز إدخال
+بيئة|أي هذه المصادر طاقة متجددة؟|الطاقة الشمسية|الفحم|النفط|الغاز الطبيعي|الشمس لا تنفد
+علوم|ما الغاز الذي تمتصه النباتات في البناء الضوئي؟|ثاني أكسيد الكربون|الأكسجين|النيتروجين|الميثان|تصنع غذاءها بالضوء وثاني أكسيد الكربون
+حيوانات|ما أسرع حيوان بري؟|الفهد|الأسد|الحصان|النمر|يتجاوز 100 كم/ساعة
+حيوانات|أي حيوان يلقب بـ «سفينة الصحراء»؟|الجمل|الحصان|الثعلب|الغزال|يتحمل العطش والحر
+حيوانات|أي هذه الحيوانات من الثدييات؟|الدلفين|القرش|السلمون|الضفدع|الدلفين يلد ويرضع صغاره
+فضاء|ما النجم الذي تدور حوله الأرض؟|الشمس|القمر|المريخ|الزهرة|الشمس نجم المجموعة الشمسية
+فضاء|كم كوكبًا في المجموعة الشمسية؟|8|9|7|10|ثمانية كواكب
+جغرافيا|ما أكبر محيط في العالم؟|الهادئ|الأطلسي|الهندي|المتجمد الشمالي|المحيط الهادئ الأكبر
+اختراعات|من العالم الذي يُنسب إليه تطوير المصباح الكهربائي عمليًا؟|توماس إديسون|ألبرت أينشتاين|إسحاق نيوتن|غراهام بيل|طوّر مصباحًا عمليًا صالحًا للاستخدام
+علوم|ما القوة التي تسحب الأشياء نحو الأرض؟|الجاذبية|المغناطيسية|الاحتكاك|الكهرباء|الجاذبية تسقط التفاحة
+علماء|من العالم المسلم الذي يُنسب إليه علم الجبر؟|الخوارزمي|ابن سينا|ابن الهيثم|الرازي|كتب «الجبر والمقابلة»
+علماء|من العالم المسلم المشهور بكتاب «المناظر» في البصريات؟|ابن الهيثم|ابن خلدون|الفارابي|ابن بطوطة|يُعد من رواد علم البصريات
+رياضيات|ما ناتج 12 × 12؟|144|122|124|148|12 × 12 = 144
+رياضيات|ما قيمة π تقريبًا؟|3.14|2.14|4.13|3.41|النسبة بين محيط الدائرة وقطرها
+رياضيات|ما مجموع زوايا المثلث؟|180°|90°|360°|270°|زوايا أي مثلث تجمع 180°
+رياضيات|ما ناتج 15% من 200؟|30|15|20|45|200 × 0.15 = 30
+رياضيات|ما الجذر التربيعي للعدد 81؟|9|8|7|11|9 × 9 = 81
+رياضيات|ما ناتج 3² + 4²؟|25|49|14|12|9 + 16 = 25
+عامة|ما العملة الرسمية للمملكة العربية السعودية؟|الريال|الدينار|الدرهم|الجنيه|العملة هي الريال السعودي
+`);
+H(M,`
+عامة|كم عدد أيام الأسبوع؟|7|6|5|8
+علوم|ما حالة الماء عند التجمّد؟|صلبة|سائلة|غازية|بلازما|يتحول الماء إلى ثلج
+جغرافيا|ما عاصمة مصر؟|القاهرة|الإسكندرية|الجيزة|أسوان
+جغرافيا|ما عاصمة الإمارات؟|أبوظبي|دبي|الشارقة|العين
+رياضيات|ما ناتج 9 × 8؟|72|81|64|78
+رياضيات|كم ضلعًا للمسدس؟|6|5|8|7
+رياضيات|ما ناتج 100 ÷ 4؟|25|20|40|50
+علوم|بأي حاسة نرى الألوان؟|البصر|السمع|الشم|اللمس
+رياضة|كم شوطًا في مباراة كرة القدم عادةً؟|2|3|4|1
+حيوانات|أي هذه الحيوانات تضع البيض؟|الدجاجة|البقرة|القطة|الأرنب
+ثقافة|ما أول حرف في الأبجدية العربية؟|الألف|الباء|التاء|الجيم
+عامة|كم شهرًا في السنة؟|12|10|11|13
+علوم|من أي جهة تشرق الشمس؟|الشرق|الغرب|الشمال|الجنوب
+جغرافيا|ما أكبر دولة عربية مساحة؟|الجزائر|السعودية|السودان|مصر
+علوم|أي مادة يجذبها المغناطيس؟|الحديد|الخشب|البلاستيك|الزجاج
+`,1);
+TF(`
+علوم|الصوت ينتقل في الفراغ|0|الصوت يحتاج وسطًا كالهواء لينتقل
+علوم|الذهب عنصر كيميائي رمزه Au|1|Au من الكلمة اللاتينية aurum
+علوم|الخفاش من الطيور|0|الخفاش من الثدييات الطائرة
+علوم|يغلي الماء عند 100 درجة مئوية عند مستوى سطح البحر|1|هذه درجة غليان الماء
+علوم|المغناطيس يجذب الحديد|1|
+فضاء|القمر يدور حول الأرض|1|القمر تابع طبيعي للأرض
+فضاء|الشمس كوكب|0|الشمس نجم
+جغرافيا|اليابان تقع في قارة أفريقيا|0|اليابان في قارة آسيا
+جغرافيا|يطل البحر الأحمر على غرب المملكة العربية السعودية|1|
+ثقافة|عدد أركان الإسلام خمسة|1|
+ثقافة|تُكتب اللغة العربية من اليسار إلى اليمين|0|تُكتب من اليمين إلى اليسار
+ثقافة|الأهرامات الشهيرة توجد في مصر|1|
+رياضة|الماراثون سباق قصير جدًا|0|مسافته نحو 42 كم
+رياضة|تقام الألعاب الأولمبية الصيفية كل 4 سنوات|1|
+رياضة|تُلعب كرة السلة بالقدم فقط|0|تُلعب باليدين
+تقنية|الإنترنت شبكة تربط ملايين الأجهزة ببعضها|1|
+تقنية|الذكاء الاصطناعي برامج تتعلم من البيانات|1|
+حيوانات|الدلفين نوع من الأسماك|0|الدلفين من الثدييات
+حيوانات|النحل ينتج العسل|1|
+رياضيات|العدد 0 عدد زوجي|1|لأنه يقبل القسمة على 2
+رياضيات|العدد 51 عدد أولي|0|51 = 3 × 17
+رياضيات|مساحة المستطيل = الطول × العرض|1|
+رياضيات|للمثلث أربعة أضلاع|0|للمثلث ثلاثة أضلاع
+عامة|مكة المكرمة تقع في المملكة العربية السعودية|1|
+`);
+H(RD,`
+حيوانات|أنا حيوان يُلقب بملك الغابة وأزأر بصوت عالٍ، فمن أكون؟|الأسد|النمر|الذئب|الفهد|الأسد يُلقب بملك الغابة
+فضاء|أنا أضيء الليل وأتغير شكلي خلال الشهر، فمن أكون؟|القمر|الشمس|المريخ|النجمة|أطوار القمر تتغير شهريًا
+علوم|أنا أسقط من السحاب وأروي الأرض، فمن أكون؟|المطر|الثلج|الريح|الغبار|المطر جزء من دورة الماء
+علوم|أنا عضو يتحكم في جسمك كله ويفكر، فمن أكون؟|الدماغ|القلب|المعدة|الرئة|الدماغ مركز التحكم
+جغرافيا|أنا أعلى جبل في العالم فوق سطح البحر، فمن أكون؟|إيفرست|طويق|كليمنجارو|الألب|يقع في جبال الهيمالايا
+ثقافة|أنا مدينة تضم الكعبة المشرفة، فمن أكون؟|مكة المكرمة|المدينة المنورة|جدة|الطائف|الكعبة في المسجد الحرام بمكة
+رياضيات|أنا شكل له ثلاثة أضلاع وثلاث زوايا، فمن أكون؟|المثلث|المربع|الدائرة|المعين|المثلث ثلاثة أضلاع
+رياضيات|إذا ضربتني في نفسي صرت 49، فمن أكون؟|7|6|8|9|7 × 7 = 49
+تقنية|أنا جهاز تحمله في جيبك تتصل وتتصفح بي، فمن أكون؟|الهاتف الذكي|الراديو|المسطرة|الميزان|الهاتف الذكي جهاز اتصال وتصفح
+ثقافة|أنا لغة تُكتب من اليمين لليسار ولي 28 حرفًا، فمن أكون؟|العربية|الإنجليزية|الصينية|الفرنسية|لغة القرآن الكريم
+علوم|أنا غاز تصنعه النباتات وتتنفسه الكائنات، فمن أكون؟|الأكسجين|الدخان|الميثان|الأرجون|ينتج عن البناء الضوئي
+حيوانات|أنا طائر لا أطير وأعيش في القطب الجنوبي، فمن أكون؟|البطريق|النسر|الببغاء|الصقر|البطريق يسبح بمهارة
+رياضة|أنا لعبة فيها مرمى وأحد عشر لاعبًا في كل فريق، فمن أكون؟|كرة القدم|كرة السلة|التنس|السباحة|أشهر رياضة في العالم
+عامة|أنا علم أخضر عليه كلمة التوحيد وسيف، فمن أكون؟|علم السعودية|علم مصر|علم الأردن|علم اليابان|هذا علم المملكة العربية السعودية
+`);
+H(G,`
+علوم|لماذا نرى البرق قبل أن نسمع الرعد؟|لأن الضوء أسرع من الصوت|لأن الرعد يحدث بعد ساعات|لأن الأذن بطيئة|لأن السحب تمنع الصوت|الضوء أسرع بكثير من الصوت
+علوم|لماذا تختلف الفصول على الأرض؟|بسبب ميل محور الأرض|لأن الأرض تقترب من القمر|لأن الشمس تتوقف|لأن السحب تتغير|الميل يغير كمية ضوء الشمس
+بيئة|كيف يفيد تدوير الورق البيئة؟|يقلل قطع الأشجار والنفايات|يزيد التلوث|يقتل الأسماك|لا يفيد|التدوير يحفظ الموارد
+تقنية|لماذا ننصح بعدم مشاركة كلمة المرور؟|لحماية حساباتنا من الاختراق|لأنها طويلة|لأن الأجهزة تنساها|لا سبب|كلمة المرور سر شخصي
+رياضيات|اشترى أحمد 3 كراسات بـ 4.5 ريال للواحدة ودفع 20 ريالًا. كم الباقي؟|6.5 ريال|5.5 ريال|7.5 ريال|13.5 ريال|3 × 4.5 = 13.5 والباقي 20 − 13.5 = 6.5
+رياضيات|لماذا ناتج ضرب أي عدد في صفر يساوي صفرًا؟|لأن صفر مجموعة من أي عدد لا تحوي شيئًا|لأن الصفر كبير|لأن الصفر يساوي 1|لا يوجد سبب|لا شيء مضروب في أي عدد يبقى لا شيء
+عامة|ما فائدة النوم الكافي للمراهق؟|يحسن التركيز والذاكرة والنمو|يقلل الطول|يضعف الدراسة|لا فائدة له|النوم يعيد نشاط الجسم والعقل
+تاريخ|لماذا تُعد الكتابة اختراعًا مهمًا للبشرية؟|لأنها تحفظ المعرفة وتنقلها للأجيال|لأنها تسرع الركض|لأنها تغني عن التفكير|لأنها تلغي الكلام|بالكتابة تنتقل الخبرات عبر الزمن
+علوم|لماذا يطفو القارب الكبير رغم ثقله؟|لأنه يزيح ماءً يعادل وزنه|لأنه خفيف جدًا|لأن الماء صلب|لأن الريح ترفعه فقط|هذه قاعدة أرخميدس
+رياضة|لماذا يسخّن الرياضي قبل التمرين؟|لتقليل الإصابات وتهيئة العضلات|ليتعب أكثر|ليخسر وزنه فقط|لا فائدة|الإحماء يجهّز الجسم
+جغرافيا|لماذا تكثر الصحاري في أجزاء من شبه الجزيرة العربية؟|لقلة الأمطار وارتفاع الحرارة|لكثرة الأنهار|لأن البحر يغطيها|لكثرة الجليد|المناخ الجاف يصنع الصحاري
+ثقافة|لماذا نحافظ على التراث والموروث الشعبي؟|لأنه يعبّر عن هويتنا وتاريخنا|لأنه قديم فقط|لأن تغييره ممنوع|لا سبب|التراث ذاكرة الأمة
+`);
+return B})();
+/* ===== state ===== */
+const fresh=n=>({started:0,names:n,players:[...n],stage:0,done:{},tot:Object.fromEntries(n.map(x=>[x,[0,0,0]])),used:[],abs:[],help:{},gone:[],cur:null,cfg:{timer:30,vol:.6}});
+const tot=p=>(S.tot[p]||[0]).reduce((a,b)=>a+b,0),need=p=>(S.done[p]||0)<ST[S.stage].n,lf=()=>S.players.filter(need);
+const left=c=>B.filter(q=>q.c==c&&!q.tie&&!S.used.includes(q.id)).length;
+const save=()=>{try{localStorage.setItem('jf1',JSON.stringify(S))}catch(e){}};
+function msg(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function dlg(h,b=['حسنًا']){return new Promise(r=>{const m=$('#dlg');m.innerHTML='<div class="box">'+h+'<div class="btns">'+b.map((t,i)=>`<button data-i="${i}">${t}</button>`).join('')+'</div></div>';m.classList.add('on');m.onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!=null){m.classList.remove('on');r(+i)}}})}
+function conf(n=70){for(let i=0;i<n;i++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:${Math.random()*100}%;background:${['#f5b301','#fde68a','#fff','#a78bfa'][i%4]};animation-delay:${Math.random()*1.5}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),6000)}}
+function stars(){for(let i=0;i<12;i++){const d=document.createElement('div');d.className='stars';d.textContent='⭐';d.style.cssText=`left:${20+Math.random()*60}%;top:${40+Math.random()*30}%;animation-delay:${i*.05}s`;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+const show=id=>['intro','game'].forEach(x=>$('#'+x).classList.toggle('on',x==id));
+/* ===== render ===== */
+function render(){const st=ST[S.stage],c=S.cur;document.body.dataset.s=S.stage;$('#stg').textContent=st.t;
+$('#pc').innerHTML=c?`<h2 style="margin:6px">${E(c)}</h2><div>⭐ ${tot(c)} نقطة · سؤال ${Math.min((S.done[c]||0)+1,st.n)} من ${st.n}</div>`:'<h2 style="margin:6px">اختر متسابقًا 👆</h2>';
+$('#tp').innerHTML=S.players.map((p,i)=>`<li data-i="${i}" class="${p==c?'cur':''} ${need(p)?'':'dn'}"><span>${E(p)}</span><b>${tot(p)}</b><i>${S.done[p]||0}/${st.n}</i></li>`).join('');
+$('#lb').innerHTML=[...S.players].sort((a,b)=>tot(b)-tot(a)).slice(0,5).map((p,i)=>`<li><span>${['🥇','🥈','🥉','4','5'][i]} ${E(p)}</span><b>${tot(p)}</b></li>`).join('');
+$('#tr').innerHTML=CATS.map(c=>`<li><span>${c}</span><b>${left(c)}</b></li>`).join('')}
+/* ===== wheel ===== */
+const cv=$('#wh'),cx=cv.getContext('2d');
+function drawW(){const n=arr.length,s=2*Math.PI/n,W=cv.width,r=W/2;cx.clearRect(0,0,W,W);cx.font='900 38px Cairo,Tahoma';cx.textAlign='center';cx.direction='rtl';
+arr.forEach((c,i)=>{const a=rot+i*s-Math.PI/2,k=CATS.indexOf(c);cx.beginPath();cx.moveTo(r,r);cx.arc(r,r,r-8,a,a+s);cx.closePath();cx.fillStyle=COL[k];cx.fill();cx.strokeStyle='#fff';cx.lineWidth=6;cx.stroke();cx.save();cx.translate(r,r);cx.rotate(a+s/2);cx.fillStyle='#fff';cx.fillText(SH[k],r*.62,12);cx.restore()});cx.beginPath();cx.arc(r,r,r-4,0,7);cx.strokeStyle='#f5b301';cx.lineWidth=10;cx.stroke()}
+function setArr(){let al=CATS.filter(c=>left(c)>0);for(const c of CATS)if(!left(c)&&!S.gone.includes(c)){S.gone.push(c);msg('خلصت أسئلة «'+c+'» وانحذفت من العجلة')}
+if(!al.length){S.used=S.used.filter(id=>B[id].tie);S.gone=[];msg('خلصت الأسئلة! نعيد خلطها من جديد');al=[...CATS]}arr=[...al,...al];drawW()}
+function anim(i){return new Promise(res=>{const n=arr.length,s=2*Math.PI/n,r0=rot%(2*Math.PI),tg=r0+(matchMedia('(prefers-reduced-motion:reduce)').matches?1:6)*2*Math.PI+(2*Math.PI-(i+.5)*s)+(Math.random()-.5)*s*.6,D=4800,t0=performance.now();let last=-1;
+const f=now=>{let t=Math.min(1,(now-t0)/D),e=t<.12?(t/.12)**2*.06:.06+.94*(1-(1-(t-.12)/.88)**3);rot=r0+(tg-r0)*e;const k=Math.floor(rot/s);if(k!=last){last=k;FX.tick()}drawW();if(t<1)requestAnimationFrame(f);else res()};requestAnimationFrame(f)})}
+/* ===== ask ===== */
+function ask(p,q,tier,mx,lab,tie){return new Promise(done=>{const tf=q.c==T,opts=tf?['صح','خطأ']:shuf([q.a,...q.w]);if(tf)mx=1;let att=0,lt=S.cfg.timer,pz=false,fin=false;const Q=$('#q');
+Q.innerHTML=`<div class="qt"><b>${E(p)}</b><span>${lab}</span><span id="qp" class="pt"></span><div id="tm"></div></div><div class="qc card"><small>${q.c} · ${q.f||''}</small><h2>${q.q}</h2><div class="ops">${opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join('')}</div><div id="fb"></div></div><div class="qb">${tie?'':'<button id="hb">⭐ مساعدة النجمة</button>'}<button id="mb">${vol?'🔊':'🔇'}</button><button id="pb">⏸ إيقاف</button><button id="rb">🔁 استبدال</button></div>`;Q.classList.add('on');Q.classList.remove('ps');
+const fb=t=>$('#fb').innerHTML=t,pt=()=>$('#qp').textContent=tie?'سؤال فاصل ⚖️':'⭐ '+tier[Math.min(att,tier.length-1)]+' نقطة',tmr=()=>{const e=$('#tm');if(!S.cfg.timer){e.style.display='none';return}e.textContent=lt;e.style.background=`conic-gradient(var(--pur) ${lt/S.cfg.timer*360}deg,#ddd 0)`};pt();tmr();
+const end=(ok,pts=0)=>{if(fin)return;fin=true;clearInterval(iv);Q.querySelectorAll('.op').forEach((b,i)=>{if(opts[i]==q.a)b.classList.add('ok')});fb(`<p class="ex">${ok?'🌟 كفو عليك! ما شاء الله! +'+pts:'الإجابة الصحيحة: <b>'+q.a+'</b>'}<br>${q.e}</p><button class="gold" id="nx">التالي ◀</button>`);$('#nx').onclick=()=>{Q.classList.remove('on');done({ok,pts})}};
+const iv=setInterval(async()=>{if(pz||fin||!S.cfg.timer)return;lt--;tmr();if(lt>0&&lt<=3)FX.tick();if(lt<=0){pz=true;const r=await dlg('<h2>⏰ انتهى الوقت!</h2><p>الوقت خلص يا بطل. وش يقرر المعلم؟</p>',['وقت إضافي 15 ثانية','إنهاء السؤال']);if(r==0){lt=15;pz=false;tmr()}else end(0)}},1000);
+Q.querySelectorAll('.op').forEach(b=>b.onclick=()=>{if(fin||pz)return;const i=+b.dataset.i;if(opts[i]==q.a){const pts=tier[Math.min(att,tier.length-1)];FX.ok();stars();end(1,pts)}else{att++;b.classList.add('bad','dis');FX.bad();if(att>=mx)end(0);else{fb('<p class="ex">قريبة، جرّب مرة ثانية! 💪</p>');pt()}}});
+const hb=$('#hb');if(hb)hb.onclick=()=>{const k=S.stage+'|'+p;if(fin||pz)return;if(S.help[k])return msg('استخدمت المساعدة في هذه المرحلة');S.help[k]=1;save();if(tf)fb(`<p class="ex">💡 تلميح: ${q.h}</p>`);else{shuf([...Q.querySelectorAll('.op')].filter((b,i)=>opts[i]!=q.a&&!b.classList.contains('dis'))).slice(0,2).forEach(b=>b.classList.add('dis','hid'));fb('<p class="ex">⭐ حذفت النجمة خيارين خاطئين!</p>')}};
+$('#mb').onclick=e=>{vol=vol?0:S.cfg.vol||.6;e.target.textContent=vol?'🔊':'🔇'};
+$('#pb').onclick=e=>{if(fin)return;pz=!pz;e.target.textContent=pz?'▶ استئناف':'⏸ إيقاف';Q.classList.toggle('ps',pz)};
+$('#rb').onclick=async()=>{if(fin||pz)return;pz=true;const r=await dlg('<p>نستبدل السؤال بسؤال جديد بدون احتساب نقاط؟</p>',['نعم','لا']);if(r==0){fin=true;clearInterval(iv);Q.classList.remove('on');done({rep:1})}else pz=false}})}
+function pick(cat,tie){const ok=q=>!S.used.includes(q.id);let l=B.filter(q=>q.c==cat&&!q.tie&&ok(q));if(tie){l=B.filter(q=>q.tie&&ok(q));if(!l.length){S.used=S.used.filter(i=>!B[i].tie);l=B.filter(q=>q.tie)}}if(!l.length)l=B.filter(q=>!q.tie&&ok(q));const q=l[Math.floor(Math.random()*l.length)];S.used.push(q.id);return q}
+async function turn(p,cat){const st=ST[S.stage];let r;do{const q=pick(cat);r=await ask(p,q,st.p,3,`${st.t} · سؤال ${(S.done[p]||0)+1} من ${st.n}`)}while(r.rep);S.tot[p][S.stage]+=r.pts;S.done[p]=(S.done[p]||0)+1;save()}
+/* ===== flow ===== */
+function spinReady(){return new Promise(r=>wait=r)}
+async function rnd(){if(!wait||spinning||rp)return;const L=lf();if(!L.length)return;rp=1;const n=18+Math.floor(Math.random()*L.length);for(let i=0;i<n;i++){S.cur=L[i%L.length];render();FX.tick();await sleep(60+i*9)}rp=0}
+async function order(g){if(g.length<2)return g;await dlg(`<h2>⚖️ تعادل!</h2><p>${g.map(E).join('، ')}</p><p>لكل متسابق سؤال فاصل متكافئ. إجابة واحدة فقط!</p>`);let cur=g;while(1){const ok=[],no=[];for(const p of cur){const r=await ask(p,pick(M,1),[1],1,'سؤال فاصل ⚖️',1);(r.ok?ok:no).push(p)}if(ok.length&&no.length)return[...await order(ok),...await order(no)];await dlg('<p>ما انحسم الأمر! نعيد بسؤال جديد 🔁</p>')}}
+async function stageEnd(){const st=ST[S.stage],s=[...S.players].sort((a,b)=>tot(b)-tot(a)),out=[];let i=0;
+while(i<s.length){let j=i;while(j<s.length&&tot(s[j])==tot(s[i]))j++;const g=s.slice(i,j);out.push(...(g.length>1&&((i<st.k&&j>st.k)||S.stage==2)?await order(g):g));i=j}
+await dlg(`<h2>📊 نتائج ${st.t}</h2><ul>${out.map((p,i)=>`<li style="cursor:default"><span>${i+1}. ${E(p)}</span><b>${tot(p)}</b></li>`).join('')}</ul>`,['متابعة']);
+if(S.stage<2){const k=out.slice(0,st.k),o=out.slice(st.k);conf();FX.win();await dlg(`<h1>🎉 مبروووك!</h1><p>المتأهلون إلى ${ST[S.stage+1].t}:</p><h3>${k.map(E).join(' ⭐ ')}</h3>${o.length?`<h3>🌟 نجوم المعرفة</h3><p>${o.map(E).join('، ')}</p><p>يا أبطال، كلكم كفو! المعرفة هي الفوز الحقيقي، ونشوفكم في تحدٍّ جاي بإذن الله 💪</p>`:''}`,['يلا نكمل!']);S.players=k}else S.players=out;
+S.stage++;S.done={};S.cur=null;save()}
+async function run(){show('game');while(S.stage<3){document.body.dataset.s=S.stage;while(lf().length){S.cur=S.cur&&need(S.cur)?S.cur:null;setArr();render();await spinReady();const p=S.cur;if(!p||!need(p))continue;spinning=1;const i=Math.floor(Math.random()*arr.length),cat=arr[i];await anim(i);await sleep(500);spinning=0;await turn(p,cat);S.cur=null}await stageEnd()}podium()}
+$('#spin').onclick=()=>{if(spinning||rp)return;if(!S.cur)return msg('اختر متسابقًا أولًا');if(wait){const w=wait;wait=null;w()}};
+$('#rn').onclick=rnd;
+$('#ab').onclick=async()=>{if(!wait||!S.cur||spinning)return;const r=await dlg(`<p>تسجيل غياب ${E(S.cur)} وتخطّيه في هذه المرحلة؟</p>`,['نعم','لا']);if(r==0){S.done[S.cur]=ST[S.stage].n;S.abs.push(S.cur);S.cur=null;save();render();const w=wait;wait=null;w&&w()}};
+$('#tp').onclick=e=>{const li=e.target.closest('li');if(!li||!wait||spinning||rp)return;const p=S.players[+li.dataset.i];if(need(p)){S.cur=p;render()}};
+document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>{$('#tp').style.display=b.dataset.t=='tp'?'':'none';$('#tr').style.display=b.dataset.t=='tr'?'':'none';render()});
+/* ===== podium & certificates ===== */
+async function podium(){S.fin=1;save();const f=S.players,P=$('#pod');const cfg=[[1,'🥈','#cbd5e1',150],[0,'🥇','#f5b301',200],[2,'🥉','#cd7f32',110]];
+P.innerHTML=`<div class="cd" id="cd"></div><div class="pods">${cfg.map(c=>`<div class="col" id="c${c[0]}">${c[0]==0?'<div class="cr" id="cr" style="opacity:0">👑</div>':''}<b>${E(f[c[0]])}</b><div>${tot(f[c[0]])} نقطة</div><div class="bar" style="height:${c[3]}px;background:${c[2]}">${c[1]}</div></div>`).join('')}</div><div class="btns" id="pb2" style="display:none"><button class="gold" onclick="certs()">🎓 الشهادات</button><button onclick="csv()">📄 CSV</button><button onclick="restart()">🔄 مسابقة جديدة</button></div>`;
+P.classList.add('on');FX.sel();for(const n of[3,2,1]){$('#cd').textContent=n;snd(440,.3);await sleep(950)}$('#cd').textContent='🏆';
+for(const i of[2,1,0]){await sleep(2000);$('#c'+i).classList.add('sh');FX.win()}await sleep(1300);const cr=$('#cr');cr.style.opacity=1;cr.animate([{transform:'translateY(-200px)'},{transform:'none'}],{duration:1500,easing:'ease-out'});conf(100);clap();$('#pb2').style.display='flex'}
+function certs(){$('#cll').innerHTML=S.names.map((n,i)=>`<div class="row" style="margin:6px 0"><span style="min-width:90px">${E(n)}</span><button data-c="${i}" data-f="png">PNG</button><button data-c="${i}" data-f="pdf">PDF</button></div>`).join('');$('#cl').classList.add('on')}
+$('#cl').onclick=e=>{const b=e.target;if(b.dataset.c!=null)cert(S.names[+b.dataset.c],b.dataset.f)};
+async function cert(name,fmt){try{await document.fonts.load('900 40px Cairo')}catch(e){}const c=document.createElement('canvas');c.width=1600;c.height=1130;const x=c.getContext('2d');x.direction='rtl';x.textAlign='center';
+const rk=S.fin?S.players.indexOf(name):-1,mid=['الأول','الثاني','الثالث'][rk];x.fillStyle='#fffaf0';x.fillRect(0,0,1600,1130);x.strokeStyle='#f5b301';x.lineWidth=14;x.strokeRect(40,40,1520,1050);x.strokeStyle='#7c3aed';x.lineWidth=4;x.strokeRect(65,65,1470,1000);
+const t=(s,y,sz,col)=>{x.font=`900 ${sz}px Cairo,Tahoma`;x.fillStyle=col;x.fillText(s,800,y)};
+t('👑',200,110,'#f5b301');t('مدرسة الجفر الابتدائية',290,56,'#2b1f5c');t('شهادة تميّز',430,120,'#7c3aed');t('تُمنح للمتسابق البطل',520,48,'#444');t(name,650,110,'#d97706');
+t(mid?`لحصوله على المركز ${mid} في مسابقة «تحدي الأبطال»`:'لمشاركته المتميزة في مسابقة «تحدي الأبطال»',760,50,'#2b1f5c');t('مجالات: ثقافة عامة، علوم، رياضيات، رياضة وتقنية',840,44,'#444');
+t('إعداد: الأستاذ علي محمد العبود',980,42,'#2b1f5c');t(new Date().toLocaleDateString('ar-SA-u-ca-gregory'),1040,34,'#666');
+const u=c.toDataURL('image/png');try{const a=document.createElement('a');if(fmt=='pdf'&&window.jspdf){const d=new jspdf.jsPDF({orientation:'l',unit:'px',format:[1600,1130]});d.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,1600,1130);d.save('شهادة-'+name+'.pdf')}else{a.href=u;a.download='شهادة-'+name+'.png';a.click()}}catch(e){}
+dlg(`<img src="${u}" style="width:100%;border-radius:12px"><p>إن لم يبدأ التنزيل، اضغط مطولًا على الصورة لحفظها.</p>`)}
+function csv(){const t='\ufeff'+'الاسم,المرحلة الأولى,المرحلة الثانية,النهائي,المجموع,المركز\n'+S.names.map(n=>[n.replace(/,/g,' '),...S.tot[n],tot(n),S.fin&&S.players.indexOf(n)>=0?S.players.indexOf(n)+1:'-'].join(',')).join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='نتائج-ابطال-الجفر.csv';a.click()}catch(e){}dlg(`<h3>النتائج</h3><textarea readonly rows="8">${E(t)}</textarea><p>انسخ النص إن لم يبدأ التنزيل.</p>`)}
+/* ===== settings ===== */
+function openSet(){$('#nm').value=S.names.join('\n');$('#nm').disabled=!!S.started;$('#tmo').value=S.cfg.timer;$('#vl').value=S.cfg.vol;$('#set').classList.add('on')}
+function closeSet(){if(!S.started){const n=[...new Set($('#nm').value.split('\n').map(s=>s.trim()).filter(Boolean))];if(n.length>=6){S.names=n;S.players=[...n];S.tot=Object.fromEntries(n.map(x=>[x,[0,0,0]]))}else msg('لازم 6 أسماء على الأقل')}S.cfg.timer=+$('#tmo').value;S.cfg.vol=+$('#vl').value;vol=S.cfg.vol;$('#set').classList.remove('on');if(S.started)save()}
+async function restart(){if(await dlg('<h3>⚠️ إعادة البدء</h3><p>سيُمحى كل التقدم والنقاط. متأكد؟</p>',['نعم، ابدأ من جديد','إلغاء'])==0){try{localStorage.removeItem('jf1')}catch(e){}location.reload()}}
+function fs(){try{document.documentElement.requestFullscreen()}catch(e){}}
+/* ===== boot ===== */
+S=fresh(DEF);
+$('#go').onclick=()=>{if(S.names.length<6)return msg('أضف 6 أسماء على الأقل من الإعدادات');S.started=1;save();FX.win();run()};
+(async()=>{let sv=null;try{sv=JSON.parse(localStorage.getItem('jf1'))}catch(e){}if(sv&&sv.started&&!sv.fin){const r=await dlg('<h2>عندك مسابقة ما خلصت!</h2><p>تبي نكمل من وين وقفنا؟</p>',['نكمل','نبدأ من جديد']);if(r==0){S=sv;S.cur=null;vol=S.cfg.vol;run()}else try{localStorage.removeItem('jf1')}catch(e){}}})();
+</script></body></html>
