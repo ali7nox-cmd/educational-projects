@@ -1,1 +1,455 @@
-<img src="logo.jpg" alt="شعار العبود للتعليم">
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="العبود للتعليم - موارد وأنشطة تعليمية للتربية الخاصة والتربية الفكرية">
+  <title>العبود للتعليم | تعليم يصنع الفرص</title>
+
+  <style>
+    :root {
+      --navy: #102b46;
+      --teal: #159c9a;
+      --gold: #d5a943;
+      --light: #f4f7fa;
+      --white: #ffffff;
+      --text: #304253;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      background: white;
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      color: white;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #cbdde8;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 17px;
+    }
+
+    nav a {
+      color: white;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #102b46, #17617a);
+      color: white;
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .hero h2 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: #e1edf3;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 11px 27px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--navy);
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #71808d;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(16,43,70,0.07);
+      border-bottom: 4px solid var(--teal);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .symbol {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #657786;
+      font-size: 14px;
+    }
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-content p {
+      color: #526575;
+      font-size: 16px;
+    }
+
+    .about-content strong {
+      color: var(--teal);
+    }
+
+    .quote {
+      background: #e5f2f2;
+      text-align: center;
+      padding: 38px 20px;
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .quote span {
+      color: var(--teal);
+    }
+
+    .resource-box {
+      background: white;
+      max-width: 800px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(16,43,70,0.06);
+    }
+
+    .resource-box p {
+      color: #657786;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 22px;
+    }
+
+    .social-links a {
+      background: var(--navy);
+      color: white;
+      padding: 10px 24px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .social-links a:hover {
+      background: var(--teal);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #d7e3eb;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 65px 18px;
+      }
+
+      .hero h2 {
+        font-size: 27px;
+      }
+
+      section {
+        padding: 48px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="شعار العبود للتعليم">
+      <div>
+        <h1>العبود للتعليم</h1>
+        <p>موارد تعليمية تصنع الفرق</p>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#fields">مجالاتنا</a>
+      <a href="#activities">الأنشطة</a>
+      <a href="#worksheets">أوراق العمل</a>
+      <a href="#about">عن الموقع</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <h2>أهلاً بكم في <span>العبود للتعليم</span></h2>
+
+      <p>
+        منصة تعليمية تهتم بتطوير الممارسات التعليمية،
+        وتقديم الأنشطة والموارد التي تدعم المعلم والمتعلم،
+        مع اهتمام خاص بالتربية الخاصة والتربية الفكرية.
+      </p>
+
+      <a class="button" href="#fields">اكتشف الموقع</a>
+    </section>
+
+    <section id="fields">
+      <h2 class="section-title">مجالاتنا التعليمية</h2>
+      <p class="section-description">
+        محتوى تعليمي متنوع يخدم المعلمين والمتعلمين
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="symbol">📚</div>
+          <h3>التربية الخاصة</h3>
+          <p>
+            موارد وأفكار تعليمية تدعم احتياجات المتعلمين
+            وتساعد على تطوير قدراتهم.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🧩</div>
+          <h3>التربية الفكرية</h3>
+          <p>
+            أنشطة مبسطة لتنمية المهارات الأكاديمية
+            والاستقلالية والمهارات الحياتية.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">🎮</div>
+          <h3>الألعاب التعليمية</h3>
+          <p>
+            ألعاب تفاعلية وأفكار مبتكرة تجعل
+            التعلم أكثر متعة وتشويقاً.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="symbol">📝</div>
+          <h3>أوراق العمل</h3>
+          <p>
+            أوراق وأنشطة تعليمية قابلة للطباعة
+            والاستخدام داخل الصف.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="quote">
+      تعليم يصنع الفرص.. <span>وإبداع يصنع الفرق</span>
+    </div>
+
+    <section id="activities">
+      <h2 class="section-title">الأنشطة التعليمية</h2>
+      <p class="section-description">
+        أفكار وتجارب تعليمية تساعد على جعل التعلم أكثر تفاعلاً
+      </p>
+
+      <div class="resource-box">
+        <div class="symbol">🎯</div>
+        <h3>مساحة الأنشطة والألعاب</h3>
+        <p>
+          سيتم إضافة الألعاب والأنشطة التفاعلية
+          بصورة مستمرة لتكون متاحة للمعلمين والمتعلمين.
+        </p>
+      </div>
+    </section>
+
+    <section id="worksheets">
+      <h2 class="section-title">أوراق العمل والموارد</h2>
+      <p class="section-description">
+        موارد تعليمية قابلة للتطوير والإضافة
+      </p>
+
+      <div class="resource-box">
+        <div class="symbol">📄</div>
+        <h3>مكتبة أوراق العمل</h3>
+        <p>
+          سيتم تنظيم وإضافة أوراق العمل والملفات
+          التعليمية لتسهيل الوصول إليها والاستفادة منها.
+        </p>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">عن العبود للتعليم</h2>
+      <p class="section-description">
+        رؤيتنا ورسالتنا التعليمية
+      </p>
+
+      <div class="about-content">
+        <p>
+          العبود للتعليم مساحة معرفية وتعليمية تهدف إلى
+          مشاركة الخبرات والموارد والأفكار التي تسهم في
+          تحسين العملية التعليمية.
+          <br><br>
+          نؤمن بأن <strong>كل متعلم يمتلك قدرات تستحق
+          الاكتشاف والرعاية</strong>، وأن التعليم الجيد
+          يفتح أبواباً جديدة للفرص والإبداع.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">تواصل معنا</h2>
+      <p class="section-description">
+        تابع حساباتنا للاطلاع على جديد الموارد والأنشطة التعليمية
+      </p>
+
+      <div class="social-links">
+        <a href="https://x.com/Ali7nox" target="_blank" rel="noopener">منصة X</a>
+        <a href="https://www.instagram.com/Ali7nox/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/Ali7nox" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 <span>العبود للتعليم</span> - جميع الحقوق محفوظة</p>
+    <p>تعليم يصنع الفرص.. وإبداع يصنع الفرق</p>
+  </footer>
+
+</body>
+</html>
