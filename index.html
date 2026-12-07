@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b46">
-  <meta name="description" content="العبود للتعليم - موارد وأنشطة وألعاب تعليمية في التربية الخاصة والتربية الفكرية.">
+  <meta name="description" content="العبود للتعليم - منصة تعليمية للمعلم والطالب، تضم أدوات تعليمية وألعاباً وأنشطة وموارد في التربية الفكرية والتربية الخاصة.">
+
   <title>العبود للتعليم | تعليم يصنع الفرص</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,11 +94,16 @@
     .links{
       display:flex;
       align-items:center;
-      gap:20px;
+      gap:18px;
       flex-wrap:wrap;
-      font-size:.9rem;
+      font-size:.88rem;
       font-weight:700;
       color:#42566a
+    }
+
+    .links a{
+      transition:.2s;
+      white-space:nowrap
     }
 
     .links a:hover{color:var(--teal)}
@@ -173,7 +179,8 @@
       border-radius:12px;
       font-weight:800;
       transition:.2s;
-      border:1px solid transparent
+      border:1px solid transparent;
+      cursor:pointer
     }
 
     .btn:hover{transform:translateY(-2px)}
@@ -244,75 +251,100 @@
       font-size:.93rem
     }
 
+    /* خلفيات الأقسام */
+    .teacher-section{background:#fff}
     .games-section{background:#edf3f7}
+    .activities-section{background:#fff}
+    .intellectual-section{background:#edf3f7}
 
-    .game-card{
+    /* بطاقات البرامج */
+    .program-card{
       padding:0;
       overflow:hidden;
       display:flex;
-      flex-direction:column
+      flex-direction:column;
+      transition:transform .25s,box-shadow .25s
     }
 
-    .game-top{
+    .program-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 18px 40px rgba(16,43,70,.13)
+    }
+
+    .program-top{
       padding:25px 24px 18px;
       background:linear-gradient(135deg,#e9f7f6,#f5f8fb)
     }
 
-    .game-top.gold{
+    .program-top.gold{
       background:linear-gradient(135deg,#fff4dc,#f8f6ef)
     }
 
-    .game-top .card-icon{
+    .program-top.navy{
+      background:linear-gradient(135deg,#e8eef5,#f5f8fb)
+    }
+
+    .program-top .card-icon{
       margin:0;
       background:rgba(255,255,255,.8)
     }
 
-    .game-body{
+    .program-body{
       padding:20px 24px 24px;
       display:flex;
       flex-direction:column;
       flex:1
     }
 
-    .game-body p{
+    .program-body h3{margin:0 0 7px}
+
+    .program-body p{
       flex:1;
-      margin-bottom:18px
+      margin:0 0 18px
     }
 
-    .game-body .btn{
+    .program-body .btn{
       width:100%;
       background:var(--navy);
       color:#fff
     }
 
-    .game-body .btn:hover{background:var(--teal)}
+    .program-body .btn:hover{background:var(--teal)}
 
-    /* بطاقات الموارد وأوراق العمل */
-    .resource-section{background:#fff}
-
-    .resource-card{
-      transition:transform .25s,box-shadow .25s;
-    }
-
-    .resource-card:hover{
-      transform:translateY(-5px);
-      box-shadow:0 18px 40px rgba(16,43,70,.13)
-    }
-
-    .resource-label{
+    .program-label{
       display:inline-block;
+      width:fit-content;
       background:#e8f7f6;
       color:#168b87;
       padding:4px 12px;
       border-radius:20px;
       font-size:.76rem;
       font-weight:800;
-      margin-bottom:12px
+      margin-bottom:10px
     }
 
-    .resource-label.gold-label{
+    .gold-label{
       background:#fff4dc;
       color:#9b7024
+    }
+
+    .navy-label{
+      background:#e8eef5;
+      color:var(--navy)
+    }
+
+    /* بطاقة قريباً */
+    .coming-soon{
+      background:#f7f9fb;
+      border:1px dashed #c7d3df;
+      box-shadow:none
+    }
+
+    .coming-soon .program-body .btn{
+      background:#e8eef3;
+      color:#536779;
+      cursor:default;
+      pointer-events:none
     }
 
     .about{
@@ -467,6 +499,7 @@
 
 <body>
 
+  <!-- القائمة الرئيسية -->
   <header>
     <div class="container nav">
 
@@ -480,10 +513,10 @@
 
       <nav class="links" aria-label="القائمة الرئيسية">
         <a href="#home">الرئيسية</a>
-        <a href="#fields">مجالاتنا</a>
-        <a href="#games">الألعاب</a>
-        <a href="#tools">أدوات المعلم</a>
-        <a href="#resources">الموارد</a>
+        <a href="#teacher">أدوات المعلم</a>
+        <a href="#games">الألعاب التعليمية</a>
+        <a href="#activities">الأنشطة</a>
+        <a href="#intellectual">التربية الفكرية</a>
         <a href="#about">عن الموقع</a>
         <a href="#contact">تواصل</a>
       </nav>
@@ -496,6 +529,7 @@
     <!-- الواجهة الرئيسية -->
     <section class="hero" id="home">
       <div class="container">
+
         <div class="hero-inner">
 
           <span class="eyebrow">التربية الخاصة • التربية الفكرية</span>
@@ -503,98 +537,128 @@
           <h1>العبود للتعليم</h1>
 
           <p>
-            مساحة تعليمية تجمع الأنشطة والألعاب وأوراق العمل؛
-            لتقديم خبرات تعلم ممتعة، واضحة، ومتاحة للجميع.
+            منصة تعليمية تجمع أدوات المعلم والألعاب والأنشطة والموارد
+            المتخصصة في التربية الخاصة والتربية الفكرية؛
+            لتقديم خبرات تعلم ممتعة وهادفة.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#games">اكتشف الألعاب التعليمية</a>
-            <a class="btn btn-outline" href="#resources">تصفح الموارد</a>
+            <a class="btn btn-gold" href="#teacher">اكتشف أدوات المعلم</a>
+            <a class="btn btn-outline" href="#activities">تصفح الأنشطة</a>
           </div>
 
         </div>
       </div>
     </section>
 
-    <!-- مجالاتنا التعليمية -->
-    <section id="fields">
+    <!-- 1: أدوات المعلم -->
+    <section class="teacher-section" id="teacher">
+
       <div class="container">
 
         <div class="section-head">
-          <span class="kicker">ماذا نقدم؟</span>
-          <h2>مجالاتنا التعليمية</h2>
-          <p>محتوى تعليمي يراعي الفروق الفردية ويشجع على المشاركة والتعلم بالممارسة.</p>
+          <span class="kicker">خدمات للمعلم</span>
+          <h2>أدوات المعلم</h2>
+          <p>
+            أدوات وبرامج تقنية تساعد المعلم في التخطيط التربوي
+            وتنظيم العمل ومتابعة تقدم الطلاب.
+          </p>
         </div>
 
         <div class="cards">
 
-          <article class="card">
-            <div class="card-icon">🧩</div>
-            <h3>التربية الفكرية</h3>
-            <p>أنشطة مبسطة ومهارات أساسية تدعم التعلم خطوة بخطوة.</p>
-          </article>
+          <article class="card program-card">
 
-          <article class="card">
-            <div class="card-icon">🌱</div>
-            <h3>التربية الخاصة</h3>
-            <p>أفكار ووسائل تعليمية تراعي احتياجات المتعلمين وتنوع قدراتهم.</p>
-          </article>
+            <div class="program-top gold">
+              <div class="card-icon">📋</div>
+            </div>
 
-          <article class="card">
-            <div class="card-icon">📚</div>
-            <h3>التعلم النشط</h3>
-            <p>تجارب تفاعلية تجعل الطالب مشاركاً في بناء تعلمه.</p>
+            <div class="program-body">
+
+              <span class="program-label gold-label">برنامج تربوي</span>
+
+              <h3>إعداد الخطة التربوية الفردية</h3>
+
+              <p>
+                برنامج يساعد المعلم على تقييم الطالب وإعداد
+                الخطة التربوية الفردية وبناء الأهداف،
+                وإعداد أوراق العمل وتقارير ولي الأمر والإدارة.
+              </p>
+
+              <a class="btn" href="iep-plan.html" target="_blank" rel="noopener">
+                افتح البرنامج
+              </a>
+
+            </div>
           </article>
 
         </div>
       </div>
     </section>
 
-    <!-- الألعاب التعليمية -->
+    <!-- 2: الألعاب التعليمية -->
     <section class="games-section" id="games">
+
       <div class="container">
 
         <div class="section-head">
           <span class="kicker">تعلّم والعب</span>
           <h2>الألعاب التعليمية</h2>
-          <p>اختر اللعبة المناسبة وابدأ التحدي مباشرة.</p>
+          <p>
+            ألعاب تعليمية ومسابقات تفاعلية تجمع بين المتعة
+            وتنمية المهارات والتفكير.
+          </p>
         </div>
 
         <div class="cards">
 
-          <article class="card game-card">
-            <div class="game-top">
+          <!-- لعبة الرياضيات -->
+          <article class="card program-card">
+
+            <div class="program-top">
               <div class="card-icon">➗</div>
             </div>
 
-            <div class="game-body">
+            <div class="program-body">
+
+              <span class="program-label">لعبة تعليمية</span>
+
               <h3>تحدي الرياضيات</h3>
-              <p>لعبة تعليمية للتدرب على المهارات الرياضية بطريقة تفاعلية وممتعة.</p>
-              <a class="btn" href="math-challenge.html" target="_blank" rel="noopener">ابدأ اللعب</a>
+
+              <p>
+                لعبة تعليمية للتدرب على المهارات الرياضية
+                والحسابية بطريقة تفاعلية وممتعة.
+              </p>
+
+              <a class="btn" href="math-challenge.html" target="_blank" rel="noopener">
+                ابدأ اللعب
+              </a>
+
             </div>
           </article>
 
-          <article class="card game-card">
-            <div class="game-top gold">
+          <!-- لعبة أبطال الجفر -->
+          <article class="card program-card">
+
+            <div class="program-top gold">
               <div class="card-icon">🏆</div>
             </div>
 
-            <div class="game-body">
+            <div class="program-body">
+
+              <span class="program-label gold-label">مسابقة تفاعلية</span>
+
               <h3>أبطال الجفر – تحدي الأبطال</h3>
-              <p>مسابقة تفاعلية تجمع الأسئلة والتحديات والمنافسة بين المتسابقين.</p>
-              <a class="btn" href="abtal-aljafr.html" target="_blank" rel="noopener">ابدأ اللعب</a>
-            </div>
-          </article>
 
-          <article class="card game-card">
-            <div class="game-top">
-              <div class="card-icon">✨</div>
-            </div>
+              <p>
+                مسابقة تفاعلية تجمع الأسئلة والتحديات
+                والمنافسة بين المتسابقين.
+              </p>
 
-            <div class="game-body">
-              <h3>المزيد من الألعاب قريباً</h3>
-              <p>نعمل على إضافة ألعاب وأنشطة جديدة لدعم التعلم داخل الصف وخارجه.</p>
-              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">قريباً</span>
+              <a class="btn" href="abtal-aljafr.html" target="_blank" rel="noopener">
+                ابدأ التحدي
+              </a>
+
             </div>
           </article>
 
@@ -602,93 +666,189 @@
       </div>
     </section>
 
-    <!-- أدوات المعلم -->
-    <section id="tools">
+    <!-- 3: الأنشطة التعليمية -->
+    <section class="activities-section" id="activities">
+
       <div class="container">
 
         <div class="section-head">
-          <span class="kicker">للمعلم</span>
-          <h2>أدوات المعلم</h2>
-          <p>برامج تساعد المعلم على التخطيط والمتابعة.</p>
-        </div>
-
-        <div class="cards">
-
-          <article class="card game-card">
-            <div class="game-top gold">
-              <div class="card-icon">📋</div>
-            </div>
-
-            <div class="game-body">
-              <h3>برنامج الخطة التربوية الفردية</h3>
-              <p>يساعد المعلم على تقييم الطالب وبناء خطته الفردية وأوراق العمل وتقارير ولي الأمر والإدارة.</p>
-              <a class="btn" href="iep-plan.html" target="_blank" rel="noopener">افتح البرنامج</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- الموارد وأوراق العمل -->
-    <section id="resources" class="resource-section">
-      <div class="container">
-
-        <div class="section-head">
-          <span class="kicker">مواد تعليمية</span>
-          <h2>أوراق العمل والموارد التعليمية</h2>
-          <p>أنشطة تفاعلية وأوراق عمل لدعم مهارات الطلاب وتنمية قدراتهم.</p>
+          <span class="kicker">تعلّم بالممارسة</span>
+          <h2>الأنشطة التعليمية</h2>
+          <p>
+            أوراق عمل وأنشطة تفاعلية تساعد الطلاب
+            على اكتساب المهارات والتدرب عليها.
+          </p>
         </div>
 
         <div class="cards">
 
           <!-- ورقة اللغة العربية -->
-          <article class="card game-card resource-card">
-            <div class="game-top">
+          <article class="card program-card">
+
+            <div class="program-top">
               <div class="card-icon">📝</div>
             </div>
 
-            <div class="game-body">
-              <span class="resource-label">اللغة العربية</span>
-              <h3>ورقة العمل التفاعلية – اللغة العربية</h3>
-              <p>أنشطة وتدريبات تفاعلية لتنمية المهارات اللغوية والقراءة.</p>
+            <div class="program-body">
+
+              <span class="program-label">اللغة العربية</span>
+
+              <h3>أوراق عمل تفاعلية – اللغة العربية</h3>
+
+              <p>
+                أنشطة وتدريبات تفاعلية لتنمية المهارات
+                اللغوية والقراءة والكتابة.
+              </p>
+
               <a class="btn" href="arabic-worksheet.html" target="_blank" rel="noopener">
-                افتح ورقة العمل
+                افتح النشاط
               </a>
+
             </div>
           </article>
 
-          <!-- تحدي الرياضيات -->
-          <article class="card game-card resource-card">
-            <div class="game-top gold">
-              <div class="card-icon">➗</div>
-            </div>
+          <!-- ورقة الرياضيات -->
+          <article class="card program-card">
 
-            <div class="game-body">
-              <span class="resource-label gold-label">الرياضيات</span>
-              <h3>تحدي الرياضيات</h3>
-              <p>تدريبات رياضية تفاعلية لتنمية المهارات الحسابية.</p>
-              <a class="btn" href="math-challenge.html" target="_blank" rel="noopener">
-                افتح ورقة العمل
-              </a>
-            </div>
-          </article>
-
-          <!-- ورقة الرياضيات التفاعلية -->
-          <article class="card game-card resource-card">
-            <div class="game-top">
+            <div class="program-top gold">
               <div class="card-icon">🔢</div>
             </div>
 
-            <div class="game-body">
-              <span class="resource-label">الرياضيات</span>
+            <div class="program-body">
+
+              <span class="program-label gold-label">الرياضيات</span>
+
               <h3>ورقة عمل تفاعلية رياضيات</h3>
-              <p>أنشطة رياضية تفاعلية تساعد الطلاب على التعلم والتدريب.</p>
+
+              <p>
+                أنشطة رياضية تفاعلية تساعد الطلاب
+                على التدريب وتنمية المهارات الحسابية.
+              </p>
+
               <a class="btn"
                  href="ورقة%20عمل%20تفاعلية%20رياضيات.html"
                  target="_blank" rel="noopener">
-                افتح ورقة العمل
+                افتح النشاط
               </a>
+
+            </div>
+          </article>
+
+          <!-- أنشطة مستقبلية -->
+          <article class="card program-card coming-soon">
+
+            <div class="program-top navy">
+              <div class="card-icon">🎯</div>
+            </div>
+
+            <div class="program-body">
+
+              <span class="program-label navy-label">قريباً</span>
+
+              <h3>أنشطة وأوراق عمل جديدة</h3>
+
+              <p>
+                سيتم إضافة المزيد من الأنشطة وأوراق العمل
+                في مختلف المواد والمهارات التعليمية.
+              </p>
+
+              <span class="btn">قريباً</span>
+
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4: التربية الفكرية -->
+    <section class="intellectual-section" id="intellectual">
+
+      <div class="container">
+
+        <div class="section-head">
+          <span class="kicker">معرفة وتطوير</span>
+          <h2>التربية الفكرية</h2>
+          <p>
+            محتوى معرفي متخصص يساهم في نشر المعرفة
+            وتبادل الخبرات في مجال التربية الفكرية.
+          </p>
+        </div>
+
+        <div class="cards">
+
+          <!-- المقالات -->
+          <article class="card program-card">
+
+            <div class="program-top">
+              <div class="card-icon">📚</div>
+            </div>
+
+            <div class="program-body">
+
+              <span class="program-label">مقالات تربوية</span>
+
+              <h3>المقالات والموضوعات</h3>
+
+              <p>
+                مقالات وأفكار تربوية متخصصة تخدم المعلمين
+                والمهتمين بالتربية الفكرية.
+              </p>
+
+              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">
+                قريباً
+              </span>
+
+            </div>
+          </article>
+
+          <!-- المفاهيم -->
+          <article class="card program-card">
+
+            <div class="program-top gold">
+              <div class="card-icon">💡</div>
+            </div>
+
+            <div class="program-body">
+
+              <span class="program-label gold-label">مفاهيم تعليمية</span>
+
+              <h3>المفاهيم والمهارات</h3>
+
+              <p>
+                شرح مبسط للمفاهيم والمهارات الأساسية
+                وأساليب تعليمها وتطبيقها.
+              </p>
+
+              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">
+                قريباً
+              </span>
+
+            </div>
+          </article>
+
+          <!-- موارد مستقبلية -->
+          <article class="card program-card">
+
+            <div class="program-top navy">
+              <div class="card-icon">🧩</div>
+            </div>
+
+            <div class="program-body">
+
+              <span class="program-label navy-label">موارد متخصصة</span>
+
+              <h3>مصادر التربية الفكرية</h3>
+
+              <p>
+                موارد وأفكار ووسائل تعليمية متخصصة
+                لدعم المعلم والطالب.
+              </p>
+
+              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">
+                قريباً
+              </span>
+
             </div>
           </article>
 
@@ -698,37 +858,63 @@
 
     <!-- عن الموقع -->
     <section id="about">
+
       <div class="container about">
 
         <div class="about-panel">
+
           <span class="kicker">من نحن</span>
+
           <h2>عن العبود للتعليم</h2>
+
           <p>
-            مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار والأنشطة
-            التي تخدم المعلمين والمتعلمين، مع اهتمام بالتربية الخاصة
-            والتربية الفكرية، وتوظيف التقنية والألعاب في دعم التعلم.
+            مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار
+            والبرامج والأنشطة التي تخدم المعلمين والمتعلمين،
+            مع اهتمام خاص بالتربية الخاصة والتربية الفكرية،
+            وتوظيف التقنية والألعاب في دعم التعلم.
           </p>
+
         </div>
 
         <div class="quote">
+
           <strong>تعليم يصنع الفرص.. وإبداع يصنع الفرق</strong>
-          <span>نتعلم معاً، ونطوّر أدواتنا، ونصنع أثراً تعليمياً.</span>
+
+          <span>
+            نتعلم معاً، ونطوّر أدواتنا، ونصنع أثراً تعليمياً.
+          </span>
+
         </div>
 
       </div>
     </section>
 
-    <!-- التواصل الاجتماعي -->
+    <!-- التواصل -->
     <section class="contact" id="contact">
+
       <div class="container">
 
         <h2>تابع العبود للتعليم</h2>
-        <p>تابع الحسابات للاطلاع على الأنشطة والموارد والتحديثات الجديدة.</p>
+
+        <p>
+          تابع الحسابات للاطلاع على الأنشطة والموارد
+          والبرامج والتحديثات الجديدة.
+        </p>
 
         <div class="social">
-          <a href="https://x.com/Ali7nox" target="_blank" rel="noopener">منصة X</a>
-          <a href="https://www.instagram.com/Ali7nox/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://t.me/Ali7nox" target="_blank" rel="noopener">Telegram</a>
+
+          <a href="https://x.com/Ali7nox" target="_blank" rel="noopener">
+            منصة X
+          </a>
+
+          <a href="https://www.instagram.com/Ali7nox/" target="_blank" rel="noopener">
+            Instagram
+          </a>
+
+          <a href="https://t.me/Ali7nox" target="_blank" rel="noopener">
+            Telegram
+          </a>
+
         </div>
 
       </div>
@@ -738,6 +924,7 @@
 
   <!-- عداد زوار الموقع -->
   <div class="visitor-counter" aria-label="عداد زوار الموقع">
+
     <div class="visitor-counter-inner">
 
       <p class="visitor-counter-title" lang="ar" dir="rtl">
@@ -752,6 +939,7 @@
     </div>
   </div>
 
+  <!-- التذييل -->
   <footer>
     © 2026 العبود للتعليم — جميع الحقوق محفوظة
   </footer>
