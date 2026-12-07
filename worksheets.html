@@ -4,18 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مكتبة أوراق العمل | العبود للتعليم</title>
-  <!-- استدعاء خط تجوال العربي من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --navy: #0f2537;       /* الكحلي الداكن */
+      --navy: #0f2537;
       --navy-light: #1a3c58;
-      --turquoise: #17a2b8;  /* التركوازي */
+      --turquoise: #17a2b8;
       --turquoise-dark: #138496;
-      --gold: #c9a227;       /* الذهبي الهادئ */
+      --gold: #c9a227;
       --bg-color: #f4f7f9;
       --text-main: #1e293b;
       --text-muted: #5a6c7d;
@@ -36,7 +35,6 @@
       min-height: 100vh;
     }
 
-    /* رأس الصفحة */
     .main-header {
       background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
       color: #ffffff;
@@ -81,7 +79,6 @@
       background-color: var(--turquoise);
     }
 
-    /* القسم الرئيسي لأوراق العمل */
     .worksheets-section {
       max-width: 1150px;
       width: 100%;
@@ -107,7 +104,6 @@
       font-size: 16px;
     }
 
-    /* أدوات البحث والتصفية */
     .filter-controls {
       display: flex;
       flex-direction: column;
@@ -168,7 +164,6 @@
       border-color: var(--navy);
     }
 
-    /* شبكة البطاقات */
     .worksheets-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -265,7 +260,6 @@
       border-radius: 12px;
     }
 
-    /* تذييل الصفحة */
     .main-footer {
       background-color: var(--navy);
       color: #dce4ec;
@@ -297,7 +291,6 @@
 </head>
 <body>
 
-  <!-- رأس الصفحة -->
   <header class="main-header">
     <h1 class="brand-title">العبود <span>للتعليم</span></h1>
     <p class="brand-subtitle">مبادرات وأدوات تعليمية مبتكرة لدعم طلاب التربية الفكرية</p>
@@ -306,14 +299,12 @@
     </div>
   </header>
 
-  <!-- القسم الرئيسي -->
   <main class="worksheets-section">
     <div class="section-header">
       <h2 class="section-title">مكتبة أوراق العمل المصورة (PDF)</h2>
       <p class="section-desc">اختر المادة أو ابحث باسم المهارة لمعاينة وطباعة أوراق العمل مباشرة</p>
     </div>
 
-    <!-- شريط البحث وأزرار التصفية -->
     <div class="filter-controls">
       <div class="search-box">
         <input type="text" id="worksheetSearch" class="search-input" placeholder="🔍 ابحث باسم ورقة العمل أو المهارة..." onkeyup="filterWorksheets()">
@@ -321,60 +312,44 @@
       <div class="filter-buttons">
         <button class="filter-btn active" onclick="setCategory('all', this)">الكل</button>
         <button class="filter-btn" onclick="setCategory('الرياضيات', this)">الرياضيات</button>
-        <button class="filter-btn" onclick="setCategory('العلوم', this)">العلوم</button>
         <button class="filter-btn" onclick="setCategory('لغتي', this)">لغتي</button>
+        <button class="filter-btn" onclick="setCategory('العلوم', this)">العلوم</button>
         <button class="filter-btn" onclick="setCategory('المهارات الحياتية', this)">المهارات الحياتية</button>
       </div>
     </div>
 
-    <!-- شبكة البطاقات -->
     <div class="worksheets-grid" id="worksheetsGrid">
 
-      <!-- البطاقة 1 -->
+      <!-- البطاقة 1: أوراق عمل الرياضيات -->
       <div class="worksheet-card" data-category="الرياضيات">
         <div>
           <span class="card-badge">الرياضيات</span>
-          <h3 class="card-title">ورقة عمل: الأشكال الهندسية الأساسية</h3>
-          <p class="card-desc">نشاط بصري لتعزيز مهارة التمييز والمطابقة للأشكال الهندسية (المربع، الدائرة، المثلث) بأسلوب مبسط.</p>
+          <h3 class="card-title">حقيبة أوراق عمل الرياضيات (الصفوف ١ - ٦)</h3>
+          <p class="card-desc">مجموعة شاملة من أوراق العمل المصورة والمبسطة في مادة الرياضيات للصفوف الأولية والعليا.</p>
         </div>
         <div class="card-actions">
-          <a href="pdfs/math-sheet-1.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
-          <a href="pdfs/math-sheet-1.pdf" download="ورقة-عمل-الأشكال-الهندسية.pdf" class="btn-download">⬇️ تحميل PDF</a>
+          <a href="Pdfs/alabboud_math_worksheets_grades1-6.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
+          <a href="Pdfs/alabboud_math_worksheets_grades1-6.pdf" download="أوراق-عمل-الرياضيات-العبود.pdf" class="btn-download">⬇️ تحميل PDF</a>
         </div>
       </div>
 
-      <!-- البطاقة 2 -->
-      <div class="worksheet-card" data-category="العلوم">
-        <div>
-          <span class="card-badge">العلوم</span>
-          <h3 class="card-title">ورقة عمل: المخاليط والمحاليل</h3>
-          <p class="card-desc">تدريب مصور للتمييز بين المخلوط والمحلول مع أمثلة من البيئة المحيطة بالطالب.</p>
-        </div>
-        <div class="card-actions">
-          <a href="pdfs/science-sheet-2.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
-          <a href="pdfs/science-sheet-2.pdf" download="ورقة-عمل-المخاليط-والمحاليل.pdf" class="btn-download">⬇️ تحميل PDF</a>
-        </div>
-      </div>
-
-      <!-- البطاقة 3 -->
+      <!-- البطاقة 2: أوراق عمل لغتي -->
       <div class="worksheet-card" data-category="لغتي">
         <div>
           <span class="card-badge">لغتي</span>
-          <h3 class="card-title">ورقة عمل: مطابقة الكلمة بالصورة</h3>
-          <p class="card-desc">تدريب قرائي بصري لتنمية الحصيلة اللغوية وربط الكلمات البصرية بمدلولاتها.</p>
+          <h3 class="card-title">حقيبة أوراق عمل لغتي (الصفوف ١ - ٦)</h3>
+          <p class="card-desc">تدريبات وأنشطة قرائية وكتابية مصورة مصممة لدعم مهارات اللغة العربية لطلاب التربية الفكرية.</p>
         </div>
         <div class="card-actions">
-          <a href="pdfs/arabic-sheet-1.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
-          <a href="pdfs/arabic-sheet-1.pdf" download="ورقة-عمل-مطابقة-الكلمة.pdf" class="btn-download">⬇️ تحميل PDF</a>
+          <a href="Pdfs/alabboud_lugha_worksheets_grades1-6.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
+          <a href="Pdfs/alabboud_lugha_worksheets_grades1-6.pdf" download="أوراق-عمل-لغتي-العبود.pdf" class="btn-download">⬇️ تحميل PDF</a>
         </div>
       </div>
 
-      <!-- رسالة عدم وجود نتائج -->
       <div id="noResultsMessage" class="no-results">لا توجد أوراق عمل مطابقة لبحثك حالياً.</div>
     </div>
   </main>
 
-  <!-- تذييل الصفحة -->
   <footer class="main-footer">
     <p>إعداد وتطوير: <strong>أ. علي العبود</strong></p>
     <div class="footer-links">
@@ -383,7 +358,6 @@
     </div>
   </footer>
 
-  <!-- كود البرمجة للبحث والتصفية -->
   <script>
     let currentCategory = 'all';
 
@@ -421,4 +395,3 @@
 
 </body>
 </html>
-
