@@ -5,8 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102b46">
-  <meta name="description" content="العبود للتعليم - منصة تعليمية للمعلم والطالب، تضم أدوات تعليمية وألعاباً وأنشطة وموارد في التربية الفكرية والتربية الخاصة.">
-
+  <meta name="description" content="العبود للتعليم: أدوات للمعلم، ألعاب تعليمية، أنشطة تفاعلية وموارد في التربية الخاصة والتربية الفكرية.">
   <title>العبود للتعليم | تعليم يصنع الفرص</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,11 +43,21 @@
       font-family:"Cairo",Tahoma,Arial,sans-serif;
       background:var(--paper);
       color:var(--ink);
-      line-height:1.8
+      line-height:1.8;
     }
 
     a{color:inherit;text-decoration:none}
-    .container{width:min(1120px,92%);margin:auto}
+
+    a:focus-visible{
+      outline:3px solid var(--gold);
+      outline-offset:4px;
+      border-radius:8px;
+    }
+
+    .container{
+      width:min(1120px,92%);
+      margin:auto;
+    }
 
     header{
       position:sticky;
@@ -56,7 +65,7 @@
       z-index:20;
       background:rgba(255,255,255,.96);
       backdrop-filter:blur(12px);
-      border-bottom:1px solid var(--line)
+      border-bottom:1px solid var(--line);
     }
 
     .nav{
@@ -64,7 +73,7 @@
       display:flex;
       align-items:center;
       justify-content:space-between;
-      gap:22px
+      gap:22px;
     }
 
     .brand{
@@ -72,38 +81,37 @@
       align-items:center;
       gap:12px;
       font-weight:900;
-      color:var(--navy)
+      color:var(--navy);
+      flex-shrink:0;
     }
 
     .brand img{
       width:54px;
       height:54px;
       object-fit:contain;
-      border-radius:12px
+      border-radius:12px;
     }
 
-    .brand-name{font-size:1.12rem;line-height:1.35}
+    .brand-name{
+      font-size:1.12rem;
+      line-height:1.35;
+    }
 
     .brand-name small{
       display:block;
       font-size:.68rem;
       font-weight:600;
-      color:var(--muted)
+      color:var(--muted);
     }
 
     .links{
       display:flex;
       align-items:center;
-      gap:18px;
+      gap:17px;
       flex-wrap:wrap;
       font-size:.88rem;
       font-weight:700;
-      color:#42566a
-    }
-
-    .links a{
-      transition:.2s;
-      white-space:nowrap
+      color:#42566a;
     }
 
     .links a:hover{color:var(--teal)}
@@ -113,7 +121,7 @@
       overflow:hidden;
       background:linear-gradient(125deg,var(--navy),var(--navy2));
       color:white;
-      padding:78px 0 84px
+      padding:78px 0 84px;
     }
 
     .hero:before,.hero:after{
@@ -122,22 +130,21 @@
       border:1px solid rgba(255,255,255,.12);
       border-radius:50%;
       width:360px;
-      height:360px
+      height:360px;
     }
 
     .hero:before{left:-120px;top:-190px}
-
     .hero:after{
       right:-180px;
       bottom:-260px;
       width:520px;
-      height:520px
+      height:520px;
     }
 
     .hero-inner{
       position:relative;
       z-index:1;
-      max-width:760px
+      max-width:760px;
     }
 
     .eyebrow{
@@ -148,75 +155,84 @@
       padding:5px 15px;
       border-radius:30px;
       font-size:.82rem;
-      font-weight:800
+      font-weight:800;
     }
 
     h1{
       font-size:clamp(2rem,5vw,3.45rem);
       line-height:1.35;
       margin:18px 0 12px;
-      font-weight:900
+      font-weight:900;
     }
 
     .hero p{
       font-size:1.08rem;
       color:#e2edf5;
       max-width:650px;
-      margin:0 0 27px
+      margin:0 0 27px;
     }
 
     .hero-actions{
       display:flex;
       gap:12px;
-      flex-wrap:wrap
+      flex-wrap:wrap;
     }
 
     .btn{
       display:inline-flex;
       align-items:center;
       justify-content:center;
-      padding:11px 23px;
+      padding:10px 21px;
       border-radius:12px;
       font-weight:800;
       transition:.2s;
       border:1px solid transparent;
-      cursor:pointer
+      cursor:pointer;
+      font-family:inherit;
     }
 
     .btn:hover{transform:translateY(-2px)}
-    .btn-gold{background:var(--gold);color:#172c40}
-    .btn-outline{border-color:rgba(255,255,255,.55);color:white}
+
+    .btn-gold{
+      background:var(--gold);
+      color:#172c40;
+    }
+
+    .btn-outline{
+      border-color:rgba(255,255,255,.55);
+      color:white;
+    }
 
     section{padding:66px 0}
 
     .section-head{
       text-align:center;
       margin:0 auto 34px;
-      max-width:700px
+      max-width:700px;
     }
 
     .section-head .kicker{
       color:var(--teal);
       font-weight:900;
-      font-size:.85rem
+      font-size:.85rem;
     }
 
     .section-head h2{
       margin:5px 0 8px;
       color:var(--navy);
       font-size:clamp(1.6rem,3vw,2.2rem);
-      font-weight:900
+      font-weight:900;
     }
 
     .section-head p{
       margin:0;
-      color:var(--muted)
+      color:var(--muted);
     }
 
     .cards{
       display:grid;
       grid-template-columns:repeat(3,1fr);
-      gap:20px
+      gap:20px;
     }
 
     .card{
@@ -224,7 +240,13 @@
       border:1px solid var(--line);
       border-radius:18px;
       padding:24px;
-      box-shadow:var(--shadow)
+      box-shadow:var(--shadow);
+      transition:transform .2s,box-shadow .2s;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 42px rgba(16,43,70,.13);
     }
 
     .card-icon{
@@ -236,77 +258,57 @@
       background:#e8f7f6;
       color:var(--teal);
       font-size:1.55rem;
-      margin-bottom:13px
+      margin-bottom:13px;
     }
 
     .card h3{
       margin:0 0 7px;
       color:var(--navy);
-      font-size:1.12rem
+      font-size:1.12rem;
     }
 
     .card p{
-      margin:0;
+      margin:0 0 18px;
       color:var(--muted);
-      font-size:.93rem
+      font-size:.93rem;
     }
 
-    /* خلفيات الأقسام */
-    .teacher-section{background:#fff}
-    .games-section{background:#edf3f7}
-    .activities-section{background:#fff}
-    .intellectual-section{background:#edf3f7}
-
-    /* بطاقات البرامج */
     .program-card{
       padding:0;
       overflow:hidden;
       display:flex;
       flex-direction:column;
-      transition:transform .25s,box-shadow .25s
-    }
-
-    .program-card:hover{
-      transform:translateY(-5px);
-      box-shadow:0 18px 40px rgba(16,43,70,.13)
     }
 
     .program-top{
-      padding:25px 24px 18px;
-      background:linear-gradient(135deg,#e9f7f6,#f5f8fb)
+      padding:23px 24px 16px;
+      background:linear-gradient(135deg,#e9f7f6,#f5f8fb);
     }
 
     .program-top.gold{
-      background:linear-gradient(135deg,#fff4dc,#f8f6ef)
+      background:linear-gradient(135deg,#fff4dc,#f8f6ef);
     }
 
     .program-top.navy{
-      background:linear-gradient(135deg,#e8eef5,#f5f8fb)
+      background:linear-gradient(135deg,#e8eef7,#f5f8fb);
     }
 
-    .program-top .card-icon{
-      margin:0;
-      background:rgba(255,255,255,.8)
-    }
+    .program-top .card-icon{margin:0}
 
     .program-body{
       padding:20px 24px 24px;
       display:flex;
       flex-direction:column;
-      flex:1
-    }
-
-    .program-body h3{margin:0 0 7px}
-
-    .program-body p{
       flex:1;
-      margin:0 0 18px
     }
+
+    .program-body p{flex:1}
 
     .program-body .btn{
       width:100%;
       background:var(--navy);
-      color:#fff
+      color:white;
+      margin-top:5px;
     }
 
     .program-body .btn:hover{background:var(--teal)}
@@ -314,44 +316,49 @@
     .program-label{
       display:inline-block;
       width:fit-content;
-      background:#e8f7f6;
-      color:#168b87;
-      padding:4px 12px;
-      border-radius:20px;
       font-size:.76rem;
       font-weight:800;
-      margin-bottom:10px
+      padding:3px 11px;
+      border-radius:20px;
+      margin-bottom:9px;
+    }
+
+    .teal-label{
+      color:#087e79;
+      background:#e3f5f3;
     }
 
     .gold-label{
-      background:#fff4dc;
-      color:#9b7024
+      color:#93651c;
+      background:#fff3d9;
     }
 
     .navy-label{
-      background:#e8eef5;
-      color:var(--navy)
+      color:var(--navy);
+      background:#e9eef5;
     }
 
-    /* بطاقة قريباً */
+    .tools-section{background:#edf3f7}
+    .games-section{background:#edf3f7}
+    .activities-section{background:#fff}
+
     .coming-soon{
-      background:#f7f9fb;
-      border:1px dashed #c7d3df;
-      box-shadow:none
-    }
-
-    .coming-soon .program-body .btn{
+      display:inline-flex;
+      justify-content:center;
+      width:100%;
+      padding:10px;
+      border-radius:12px;
       background:#e8eef3;
       color:#536779;
-      cursor:default;
-      pointer-events:none
+      font-weight:800;
+      margin-top:5px;
     }
 
     .about{
       display:grid;
       grid-template-columns:1.15fr .85fr;
       gap:30px;
-      align-items:center
+      align-items:center;
     }
 
     .about-panel{
@@ -359,18 +366,18 @@
       border:1px solid var(--line);
       border-radius:20px;
       padding:28px;
-      box-shadow:var(--shadow)
+      box-shadow:var(--shadow);
     }
 
     .about-panel h2{
       color:var(--navy);
       margin:0 0 10px;
-      font-size:1.8rem
+      font-size:1.8rem;
     }
 
     .about-panel p{
       color:var(--muted);
-      margin:0
+      margin:0;
     }
 
     .quote{
@@ -378,14 +385,14 @@
       color:white;
       border-radius:20px;
       padding:30px;
-      text-align:center
+      text-align:center;
     }
 
     .quote strong{
       display:block;
       color:#f2ca79;
       font-size:1.2rem;
-      margin-bottom:8px
+      margin-bottom:8px;
     }
 
     .quote span{color:#e0eaf2}
@@ -393,43 +400,43 @@
     .contact{
       background:var(--navy);
       color:white;
-      text-align:center
+      text-align:center;
     }
 
     .contact h2{
       font-size:1.9rem;
-      margin:0 0 8px
+      margin:0 0 8px;
     }
 
     .contact p{
       color:#d5e2ed;
-      margin:0 0 22px
+      margin:0 0 22px;
     }
 
     .social{
       display:flex;
       justify-content:center;
       gap:12px;
-      flex-wrap:wrap
+      flex-wrap:wrap;
     }
 
     .social a{
       border:1px solid rgba(255,255,255,.35);
       border-radius:10px;
       padding:8px 18px;
-      font-weight:700
+      font-weight:700;
     }
 
     .social a:hover{
       background:var(--teal);
-      border-color:var(--teal)
+      border-color:var(--teal);
     }
 
     .visitor-counter{
       background:#f5f8fb;
       padding:30px 12px;
       text-align:center;
-      border-top:1px solid var(--line)
+      border-top:1px solid var(--line);
     }
 
     .visitor-counter-inner{
@@ -439,7 +446,7 @@
       border:1px solid var(--line);
       border-radius:16px;
       padding:18px 20px;
-      box-shadow:var(--shadow)
+      box-shadow:var(--shadow);
     }
 
     .visitor-counter-title{
@@ -447,16 +454,13 @@
       color:var(--navy);
       font-size:1rem;
       font-weight:800;
-      line-height:1.8;
-      direction:rtl;
-      unicode-bidi:plaintext
     }
 
     .visitor-counter img{
       display:inline-block;
       max-width:100%;
       height:auto;
-      vertical-align:middle
+      vertical-align:middle;
     }
 
     footer{
@@ -464,10 +468,10 @@
       color:#b9c9d7;
       text-align:center;
       padding:18px;
-      font-size:.83rem
+      font-size:.83rem;
     }
 
-    @media(max-width:800px){
+    @media(max-width:900px){
       .links{gap:11px;font-size:.8rem}
       .cards{grid-template-columns:repeat(2,1fr)}
       .about{grid-template-columns:1fr}
@@ -478,21 +482,29 @@
         align-items:flex-start;
         padding:12px 0;
         flex-direction:column;
-        gap:8px
+        gap:8px;
       }
 
       .links{
         width:100%;
         overflow-x:auto;
         flex-wrap:nowrap;
-        padding-bottom:4px
+        padding:5px 2px 9px;
+        scrollbar-width:thin;
       }
 
-      .links a{white-space:nowrap}
+      .links a{
+        white-space:nowrap;
+        flex:0 0 auto;
+      }
+
       .hero{padding:56px 0}
       .cards{grid-template-columns:1fr}
+      .card{padding:21px}
+      .program-card{padding:0}
       section{padding:50px 0}
       .brand img{width:46px;height:46px}
+      .hero p{font-size:1rem}
     }
   </style>
 </head>
@@ -513,8 +525,8 @@
 
       <nav class="links" aria-label="القائمة الرئيسية">
         <a href="#home">الرئيسية</a>
-        <a href="#teacher">أدوات المعلم</a>
-        <a href="#games">الألعاب التعليمية</a>
+        <a href="#tools">أدوات المعلم</a>
+        <a href="#games">الألعاب</a>
         <a href="#activities">الأنشطة</a>
         <a href="#intellectual">التربية الفكرية</a>
         <a href="#about">عن الموقع</a>
@@ -529,7 +541,6 @@
     <!-- الواجهة الرئيسية -->
     <section class="hero" id="home">
       <div class="container">
-
         <div class="hero-inner">
 
           <span class="eyebrow">التربية الخاصة • التربية الفكرية</span>
@@ -537,13 +548,12 @@
           <h1>العبود للتعليم</h1>
 
           <p>
-            منصة تعليمية تجمع أدوات المعلم والألعاب والأنشطة والموارد
-            المتخصصة في التربية الخاصة والتربية الفكرية؛
-            لتقديم خبرات تعلم ممتعة وهادفة.
+            مساحة تعليمية تجمع أدوات المعلم والألعاب والأنشطة التفاعلية
+            والموارد التعليمية؛ لتقديم خبرات تعلم ممتعة وواضحة ومتاحة للجميع.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-gold" href="#teacher">اكتشف أدوات المعلم</a>
+            <a class="btn btn-gold" href="#tools">اكتشف أدوات المعلم</a>
             <a class="btn btn-outline" href="#activities">تصفح الأنشطة</a>
           </div>
 
@@ -551,17 +561,15 @@
       </div>
     </section>
 
-    <!-- 1: أدوات المعلم -->
-    <section class="teacher-section" id="teacher">
-
+    <!-- أدوات المعلم -->
+    <section class="tools-section" id="tools">
       <div class="container">
 
         <div class="section-head">
-          <span class="kicker">خدمات للمعلم</span>
+          <span class="kicker">حلول وأدوات تعليمية</span>
           <h2>أدوات المعلم</h2>
           <p>
-            أدوات وبرامج تقنية تساعد المعلم في التخطيط التربوي
-            وتنظيم العمل ومتابعة تقدم الطلاب.
+            أدوات رقمية تساعد المعلم في إعداد وتنظيم العملية التعليمية.
           </p>
         </div>
 
@@ -569,24 +577,23 @@
 
           <article class="card program-card">
 
-            <div class="program-top gold">
+            <div class="program-top navy">
               <div class="card-icon">📋</div>
             </div>
 
             <div class="program-body">
 
-              <span class="program-label gold-label">برنامج تربوي</span>
+              <span class="program-label navy-label">التخطيط التربوي</span>
 
               <h3>إعداد الخطة التربوية الفردية</h3>
 
               <p>
-                برنامج يساعد المعلم على تقييم الطالب وإعداد
-                الخطة التربوية الفردية وبناء الأهداف،
-                وإعداد أوراق العمل وتقارير ولي الأمر والإدارة.
+                أداة تساعد المعلم على إعداد الخطة التربوية الفردية
+                وتنظيم الأهداف والمهارات ومتابعة تقدم الطالب.
               </p>
 
               <a class="btn" href="iep-plan.html" target="_blank" rel="noopener">
-                افتح البرنامج
+                افتح الأداة
               </a>
 
             </div>
@@ -596,23 +603,20 @@
       </div>
     </section>
 
-    <!-- 2: الألعاب التعليمية -->
+    <!-- الألعاب التعليمية -->
     <section class="games-section" id="games">
-
       <div class="container">
 
         <div class="section-head">
           <span class="kicker">تعلّم والعب</span>
           <h2>الألعاب التعليمية</h2>
           <p>
-            ألعاب تعليمية ومسابقات تفاعلية تجمع بين المتعة
-            وتنمية المهارات والتفكير.
+            ألعاب وتحديات تفاعلية تجعل التعلم أكثر متعة وتشويقاً.
           </p>
         </div>
 
         <div class="cards">
 
-          <!-- لعبة الرياضيات -->
           <article class="card program-card">
 
             <div class="program-top">
@@ -621,13 +625,13 @@
 
             <div class="program-body">
 
-              <span class="program-label">لعبة تعليمية</span>
+              <span class="program-label teal-label">الرياضيات</span>
 
               <h3>تحدي الرياضيات</h3>
 
               <p>
                 لعبة تعليمية للتدرب على المهارات الرياضية
-                والحسابية بطريقة تفاعلية وممتعة.
+                بطريقة تفاعلية وممتعة.
               </p>
 
               <a class="btn" href="math-challenge.html" target="_blank" rel="noopener">
@@ -637,7 +641,6 @@
             </div>
           </article>
 
-          <!-- لعبة أبطال الجفر -->
           <article class="card program-card">
 
             <div class="program-top gold">
@@ -646,7 +649,7 @@
 
             <div class="program-body">
 
-              <span class="program-label gold-label">مسابقة تفاعلية</span>
+              <span class="program-label gold-label">المسابقات</span>
 
               <h3>أبطال الجفر – تحدي الأبطال</h3>
 
@@ -656,8 +659,30 @@
               </p>
 
               <a class="btn" href="abtal-aljafr.html" target="_blank" rel="noopener">
-                ابدأ التحدي
+                ابدأ اللعب
               </a>
+
+            </div>
+          </article>
+
+          <article class="card program-card">
+
+            <div class="program-top navy">
+              <div class="card-icon">✨</div>
+            </div>
+
+            <div class="program-body">
+
+              <span class="program-label navy-label">قريباً</span>
+
+              <h3>المزيد من الألعاب التعليمية</h3>
+
+              <p>
+                نعمل على إضافة ألعاب وتحديات جديدة
+                لدعم التعلم داخل الصف وخارجه.
+              </p>
+
+              <span class="coming-soon">قريباً</span>
 
             </div>
           </article>
@@ -666,17 +691,16 @@
       </div>
     </section>
 
-    <!-- 3: الأنشطة التعليمية -->
+    <!-- الأنشطة التعليمية -->
     <section class="activities-section" id="activities">
-
       <div class="container">
 
         <div class="section-head">
-          <span class="kicker">تعلّم بالممارسة</span>
+          <span class="kicker">تعلّم بالتفاعل والتطبيق</span>
           <h2>الأنشطة التعليمية</h2>
           <p>
-            أوراق عمل وأنشطة تفاعلية تساعد الطلاب
-            على اكتساب المهارات والتدرب عليها.
+            أوراق عمل تفاعلية وأنشطة تساعد الطلاب على تنمية المهارات
+            والتعلم بالممارسة.
           </p>
         </div>
 
@@ -686,18 +710,18 @@
           <article class="card program-card">
 
             <div class="program-top">
-              <div class="card-icon">📝</div>
+              <div class="card-icon">📖</div>
             </div>
 
             <div class="program-body">
 
-              <span class="program-label">اللغة العربية</span>
+              <span class="program-label teal-label">اللغة العربية</span>
 
-              <h3>أوراق عمل تفاعلية – اللغة العربية</h3>
+              <h3>ورقة عمل تفاعلية – اللغة العربية</h3>
 
               <p>
-                أنشطة وتدريبات تفاعلية لتنمية المهارات
-                اللغوية والقراءة والكتابة.
+                أنشطة تفاعلية لدعم مهارات اللغة العربية
+                والتدريب على القراءة والمهارات اللغوية.
               </p>
 
               <a class="btn" href="arabic-worksheet.html" target="_blank" rel="noopener">
@@ -718,41 +742,41 @@
 
               <span class="program-label gold-label">الرياضيات</span>
 
-              <h3>ورقة عمل تفاعلية رياضيات</h3>
+              <h3>ورقة عمل تفاعلية – الرياضيات</h3>
 
               <p>
-                أنشطة رياضية تفاعلية تساعد الطلاب
-                على التدريب وتنمية المهارات الحسابية.
+                أنشطة رياضية تفاعلية تساعد الطلاب على
+                التدريب وتنمية المهارات الحسابية.
               </p>
 
-              <a class="btn"
-                 href="ورقة%20عمل%20تفاعلية%20رياضيات.html"
-                 target="_blank" rel="noopener">
+              <a class="btn" href="ورقة%20عمل%20تفاعلية%20رياضيات.html" target="_blank" rel="noopener">
                 افتح النشاط
               </a>
 
             </div>
           </article>
 
-          <!-- أنشطة مستقبلية -->
-          <article class="card program-card coming-soon">
+          <!-- ورقة المهارات الحياتية -->
+          <article class="card program-card">
 
             <div class="program-top navy">
-              <div class="card-icon">🎯</div>
+              <div class="card-icon">🌱</div>
             </div>
 
             <div class="program-body">
 
-              <span class="program-label navy-label">قريباً</span>
+              <span class="program-label navy-label">المهارات الحياتية</span>
 
-              <h3>أنشطة وأوراق عمل جديدة</h3>
+              <h3>ورقة عمل تفاعلية – مهارات حياتية</h3>
 
               <p>
-                سيتم إضافة المزيد من الأنشطة وأوراق العمل
-                في مختلف المواد والمهارات التعليمية.
+                أنشطة تفاعلية لتنمية المهارات الحياتية
+                والاستقلالية والاعتماد على النفس لدى الطلاب.
               </p>
 
-              <span class="btn">قريباً</span>
+              <a class="btn" href="lifeskills-worksheet.html" target="_blank" rel="noopener">
+                افتح النشاط
+              </a>
 
             </div>
           </article>
@@ -761,95 +785,49 @@
       </div>
     </section>
 
-    <!-- 4: التربية الفكرية -->
-    <section class="intellectual-section" id="intellectual">
-
+    <!-- التربية الفكرية -->
+    <section class="tools-section" id="intellectual">
       <div class="container">
 
         <div class="section-head">
-          <span class="kicker">معرفة وتطوير</span>
+          <span class="kicker">مجال تخصصنا</span>
           <h2>التربية الفكرية</h2>
           <p>
-            محتوى معرفي متخصص يساهم في نشر المعرفة
-            وتبادل الخبرات في مجال التربية الفكرية.
+            موارد ومحتويات تعليمية تهتم بتنمية المهارات
+            الأساسية والاستقلالية لدى الطلاب.
           </p>
         </div>
 
         <div class="cards">
 
-          <!-- المقالات -->
-          <article class="card program-card">
-
-            <div class="program-top">
-              <div class="card-icon">📚</div>
-            </div>
-
-            <div class="program-body">
-
-              <span class="program-label">مقالات تربوية</span>
-
-              <h3>المقالات والموضوعات</h3>
-
-              <p>
-                مقالات وأفكار تربوية متخصصة تخدم المعلمين
-                والمهتمين بالتربية الفكرية.
-              </p>
-
-              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">
-                قريباً
-              </span>
-
-            </div>
+          <article class="card">
+            <div class="card-icon">🧩</div>
+            <h3>المهارات الأساسية</h3>
+            <p>
+              محتوى تعليمي لدعم المهارات المعرفية
+              والأكاديمية الأساسية.
+            </p>
+            <span class="coming-soon">قريباً</span>
           </article>
 
-          <!-- المفاهيم -->
-          <article class="card program-card">
-
-            <div class="program-top gold">
-              <div class="card-icon">💡</div>
-            </div>
-
-            <div class="program-body">
-
-              <span class="program-label gold-label">مفاهيم تعليمية</span>
-
-              <h3>المفاهيم والمهارات</h3>
-
-              <p>
-                شرح مبسط للمفاهيم والمهارات الأساسية
-                وأساليب تعليمها وتطبيقها.
-              </p>
-
-              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">
-                قريباً
-              </span>
-
-            </div>
+          <article class="card">
+            <div class="card-icon">🌟</div>
+            <h3>المهارات الاستقلالية</h3>
+            <p>
+              أنشطة وأفكار لتنمية الاعتماد على النفس
+              والمهارات اليومية.
+            </p>
+            <span class="coming-soon">قريباً</span>
           </article>
 
-          <!-- موارد مستقبلية -->
-          <article class="card program-card">
-
-            <div class="program-top navy">
-              <div class="card-icon">🧩</div>
-            </div>
-
-            <div class="program-body">
-
-              <span class="program-label navy-label">موارد متخصصة</span>
-
-              <h3>مصادر التربية الفكرية</h3>
-
-              <p>
-                موارد وأفكار ووسائل تعليمية متخصصة
-                لدعم المعلم والطالب.
-              </p>
-
-              <span class="btn" style="background:#e8eef3;color:#536779;cursor:default">
-                قريباً
-              </span>
-
-            </div>
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>المقالات والموارد</h3>
+            <p>
+              موضوعات تربوية وأفكار ومصادر
+              تخدم معلمي التربية الفكرية.
+            </p>
+            <span class="coming-soon">قريباً</span>
           </article>
 
         </div>
@@ -858,7 +836,6 @@
 
     <!-- عن الموقع -->
     <section id="about">
-
       <div class="container about">
 
         <div class="about-panel">
@@ -868,10 +845,9 @@
           <h2>عن العبود للتعليم</h2>
 
           <p>
-            مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار
-            والبرامج والأنشطة التي تخدم المعلمين والمتعلمين،
-            مع اهتمام خاص بالتربية الخاصة والتربية الفكرية،
-            وتوظيف التقنية والألعاب في دعم التعلم.
+            مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار والأنشطة
+            التي تخدم المعلمين والمتعلمين، مع اهتمام بالتربية الخاصة
+            والتربية الفكرية، وتوظيف التقنية والألعاب في دعم التعلم.
           </p>
 
         </div>
@@ -891,14 +867,12 @@
 
     <!-- التواصل -->
     <section class="contact" id="contact">
-
       <div class="container">
 
         <h2>تابع العبود للتعليم</h2>
 
         <p>
-          تابع الحسابات للاطلاع على الأنشطة والموارد
-          والبرامج والتحديثات الجديدة.
+          تابع الحسابات للاطلاع على الأنشطة والموارد والتحديثات الجديدة.
         </p>
 
         <div class="social">
@@ -916,13 +890,12 @@
           </a>
 
         </div>
-
       </div>
     </section>
 
   </main>
 
-  <!-- عداد زوار الموقع -->
+  <!-- عداد الزيارات -->
   <div class="visitor-counter" aria-label="عداد زوار الموقع">
 
     <div class="visitor-counter-inner">
@@ -939,7 +912,6 @@
     </div>
   </div>
 
-  <!-- التذييل -->
   <footer>
     © 2026 العبود للتعليم — جميع الحقوق محفوظة
   </footer>
