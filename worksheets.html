@@ -1,1 +1,424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة أوراق العمل | العبود للتعليم</title>
+  <!-- استدعاء خط تجوال العربي من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0f2537;       /* الكحلي الداكن */
+      --navy-light: #1a3c58;
+      --turquoise: #17a2b8;  /* التركوازي */
+      --turquoise-dark: #138496;
+      --gold: #c9a227;       /* الذهبي الهادئ */
+      --bg-color: #f4f7f9;
+      --text-main: #1e293b;
+      --text-muted: #5a6c7d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* رأس الصفحة */
+    .main-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-title {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-subtitle {
+      font-size: 16px;
+      color: #dce4ec;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      margin-top: 15px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--turquoise);
+    }
+
+    /* القسم الرئيسي لأوراق العمل */
+    .worksheets-section {
+      max-width: 1150px;
+      width: 100%;
+      margin: 35px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    /* أدوات البحث والتصفية */
+    .filter-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 20px;
+      border: 2px solid #dce4ec;
+      border-radius: 30px;
+      font-size: 15px;
+      font-family: inherit;
+      background-color: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 4px rgba(23, 162, 184, 0.15);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      background-color: #ffffff;
+      color: var(--navy);
+      border: 1px solid #dce4ec;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: #e2e8f0;
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* شبكة البطاقات */
+    .worksheets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .worksheet-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border-top: 5px solid var(--turquoise);
+      box-shadow: 0 6px 18px rgba(15, 37, 55, 0.07);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .worksheet-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(15, 37, 55, 0.12);
+    }
+
+    .card-badge {
+      display: inline-block;
+      background-color: rgba(201, 162, 39, 0.15);
+      color: #8c6d0f;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card-title {
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn-preview, .btn-download {
+      flex: 1;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-preview {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-preview:hover {
+      background-color: var(--navy-light);
+    }
+
+    .btn-download {
+      background-color: var(--turquoise);
+      color: #ffffff;
+    }
+
+    .btn-download:hover {
+      background-color: var(--turquoise-dark);
+    }
+
+    .no-results {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 17px;
+      padding: 40px;
+      display: none;
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border-radius: 12px;
+    }
+
+    /* تذييل الصفحة */
+    .main-footer {
+      background-color: var(--navy);
+      color: #dce4ec;
+      text-align: center;
+      padding: 22px 15px;
+      margin-top: 50px;
+      font-size: 14px;
+      border-top: 3px solid var(--turquoise);
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- رأس الصفحة -->
+  <header class="main-header">
+    <h1 class="brand-title">العبود <span>للتعليم</span></h1>
+    <p class="brand-subtitle">مبادرات وأدوات تعليمية مبتكرة لدعم طلاب التربية الفكرية</p>
+    <div class="nav-links">
+      <a href="index.html">🏠 العودة للصفحة الرئيسية</a>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي -->
+  <main class="worksheets-section">
+    <div class="section-header">
+      <h2 class="section-title">مكتبة أوراق العمل المصورة (PDF)</h2>
+      <p class="section-desc">اختر المادة أو ابحث باسم المهارة لمعاينة وطباعة أوراق العمل مباشرة</p>
+    </div>
+
+    <!-- شريط البحث وأزرار التصفية -->
+    <div class="filter-controls">
+      <div class="search-box">
+        <input type="text" id="worksheetSearch" class="search-input" placeholder="🔍 ابحث باسم ورقة العمل أو المهارة..." onkeyup="filterWorksheets()">
+      </div>
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="setCategory('all', this)">الكل</button>
+        <button class="filter-btn" onclick="setCategory('الرياضيات', this)">الرياضيات</button>
+        <button class="filter-btn" onclick="setCategory('العلوم', this)">العلوم</button>
+        <button class="filter-btn" onclick="setCategory('لغتي', this)">لغتي</button>
+        <button class="filter-btn" onclick="setCategory('المهارات الحياتية', this)">المهارات الحياتية</button>
+      </div>
+    </div>
+
+    <!-- شبكة البطاقات -->
+    <div class="worksheets-grid" id="worksheetsGrid">
+
+      <!-- البطاقة 1 -->
+      <div class="worksheet-card" data-category="الرياضيات">
+        <div>
+          <span class="card-badge">الرياضيات</span>
+          <h3 class="card-title">ورقة عمل: الأشكال الهندسية الأساسية</h3>
+          <p class="card-desc">نشاط بصري لتعزيز مهارة التمييز والمطابقة للأشكال الهندسية (المربع، الدائرة، المثلث) بأسلوب مبسط.</p>
+        </div>
+        <div class="card-actions">
+          <a href="pdfs/math-sheet-1.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
+          <a href="pdfs/math-sheet-1.pdf" download="ورقة-عمل-الأشكال-الهندسية.pdf" class="btn-download">⬇️ تحميل PDF</a>
+        </div>
+      </div>
+
+      <!-- البطاقة 2 -->
+      <div class="worksheet-card" data-category="العلوم">
+        <div>
+          <span class="card-badge">العلوم</span>
+          <h3 class="card-title">ورقة عمل: المخاليط والمحاليل</h3>
+          <p class="card-desc">تدريب مصور للتمييز بين المخلوط والمحلول مع أمثلة من البيئة المحيطة بالطالب.</p>
+        </div>
+        <div class="card-actions">
+          <a href="pdfs/science-sheet-2.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
+          <a href="pdfs/science-sheet-2.pdf" download="ورقة-عمل-المخاليط-والمحاليل.pdf" class="btn-download">⬇️ تحميل PDF</a>
+        </div>
+      </div>
+
+      <!-- البطاقة 3 -->
+      <div class="worksheet-card" data-category="لغتي">
+        <div>
+          <span class="card-badge">لغتي</span>
+          <h3 class="card-title">ورقة عمل: مطابقة الكلمة بالصورة</h3>
+          <p class="card-desc">تدريب قرائي بصري لتنمية الحصيلة اللغوية وربط الكلمات البصرية بمدلولاتها.</p>
+        </div>
+        <div class="card-actions">
+          <a href="pdfs/arabic-sheet-1.pdf" target="_blank" class="btn-preview">👁️ معاينة</a>
+          <a href="pdfs/arabic-sheet-1.pdf" download="ورقة-عمل-مطابقة-الكلمة.pdf" class="btn-download">⬇️ تحميل PDF</a>
+        </div>
+      </div>
+
+      <!-- رسالة عدم وجود نتائج -->
+      <div id="noResultsMessage" class="no-results">لا توجد أوراق عمل مطابقة لبحثك حالياً.</div>
+    </div>
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="main-footer">
+    <p>إعداد وتطوير: <strong>أ. علي العبود</strong></p>
+    <div class="footer-links">
+      <a href="https://wa.me/966569366696" target="_blank">📱 واتساب: 0569366696</a>
+      <a href="https://x.com/3li7nox" target="_blank">𝕏 منصة إكس: @3li7nox</a>
+    </div>
+  </footer>
+
+  <!-- كود البرمجة للبحث والتصفية -->
+  <script>
+    let currentCategory = 'all';
+
+    function setCategory(category, btnElement) {
+      currentCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      filterWorksheets();
+    }
+
+    function filterWorksheets() {
+      const searchText = document.getElementById('worksheetSearch').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('.worksheet-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        const cardTitle = card.querySelector('.card-title').innerText.toLowerCase();
+        const cardDesc = card.querySelector('.card-desc').innerText.toLowerCase();
+
+        const matchesCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+        const matchesSearch = (cardTitle.includes(searchText) || cardDesc.includes(searchText));
+
+        if (matchesCategory && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResultsMessage').style.display = (visibleCount === 0) ? 'block' : 'none';
+    }
+  </script>
+
+</body>
+</html>
 
