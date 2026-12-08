@@ -433,34 +433,63 @@
     }
 
     .visitor-counter{
-      background:#f5f8fb;
-      padding:30px 12px;
+      padding:16px 20px 22px;
       text-align:center;
-      border-top:1px solid var(--line);
     }
 
     .visitor-counter-inner{
-      width:min(520px,92%);
+      display:grid;
+      grid-template-columns:40px minmax(0,1fr) auto;
+      align-items:center;
+      gap:12px;
+      width:min(100%,400px);
       margin:auto;
-      background:#fff;
+      background:var(--white);
       border:1px solid var(--line);
+      border-inline-start:3px solid var(--teal);
       border-radius:16px;
-      padding:18px 20px;
+      padding:12px 14px;
       box-shadow:var(--shadow);
+      text-align:start;
+    }
+
+    .visitor-counter-icon{
+      display:grid;
+      place-items:center;
+      width:40px;
+      height:40px;
+      color:var(--navy);
+      background:#fbf2df;
+      border-radius:12px;
     }
 
     .visitor-counter-title{
-      margin:0 0 12px;
+      margin:0;
       color:var(--navy);
-      font-size:1rem;
+      font-size:.95rem;
       font-weight:800;
+      line-height:1.5;
+    }
+
+    .visitor-counter-caption{
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:.75rem;
+      line-height:1.45;
     }
 
     .visitor-counter img{
-      display:inline-block;
+      display:block;
+      width:auto;
+      height:24px;
       max-width:100%;
-      height:auto;
-      vertical-align:middle;
+      font:700 .75rem Cairo,Tahoma,Arial,sans-serif;
+      color:var(--navy);
+    }
+
+    @media(max-width:360px){
+      .visitor-counter{padding-inline:12px}
+      .visitor-counter-inner{gap:8px;padding-inline:10px}
     }
 
     footer{
@@ -906,20 +935,26 @@
   </main>
 
   <!-- عداد الزيارات -->
-  <div class="visitor-counter" aria-label="عداد زوار الموقع">
-
-    <div class="visitor-counter-inner">
-
-      <p class="visitor-counter-title" lang="ar" dir="rtl">
-        إجمالي زيارات الموقع
-      </p>
-
+  <div class="visitor-counter">
+    <section class="visitor-counter-inner" aria-labelledby="visitor-counter-title">
+      <span class="visitor-counter-icon" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+          <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/>
+          <circle cx="12" cy="12" r="2.5"/>
+        </svg>
+      </span>
+      <div>
+        <h2 class="visitor-counter-title" id="visitor-counter-title">عدد الزيارات</h2>
+        <p class="visitor-counter-caption">اليوم والإجمالي</p>
+      </div>
       <img
-        src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Feducational-projects%2F&label=%D8%B2%D9%88%D8%A7%D8%B1+%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%AF+%D9%84%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85&icon=eye&color=%23031633&message=&style=flat&tz=Asia%2FRiyadh"
-        alt="عداد زوار العبود للتعليم"
+        src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fali7nox-cmd.github.io%2Feducational-projects%2F&amp;color=%23031633&amp;style=flat&amp;tz=Asia%2FRiyadh"
+        alt="عدد زيارات اليوم ثم الإجمالي"
+        height="24"
+        dir="ltr"
+        referrerpolicy="no-referrer"
       >
-
-    </div>
+    </section>
   </div>
 
   <footer>
