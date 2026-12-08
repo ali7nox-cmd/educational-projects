@@ -567,8 +567,10 @@
     .edu-dock a{min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--navy);font-weight:900;border-radius:12px;padding:4px;text-align:center}
     .edu-dock a:hover{background:#f5f8fb}
     .edu-dock a[aria-current="page"]{background:#e8f7f6;border:1px solid #95cfcb;color:var(--navy)}
-    .edu-back{display:flex;padding-top:13px}
+    .edu-back{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:13px}
     .edu-back a{min-height:44px;display:inline-flex;align-items:center;padding:5px 11px;border-radius:10px;border:1px solid var(--line);background:var(--white);color:var(--navy);font-weight:800;font-size:.87rem}
+    .edu-back a[data-edu-home]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+    .edu-back a:hover{text-decoration:underline;text-underline-offset:3px}
     .edu-home-cards .card p{margin-bottom:9px}
     .edu-home-cards .card strong{color:var(--navy)}
     .edu-follow{margin-top:18px;text-align:center;font-weight:800;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
@@ -622,7 +624,10 @@
   </header>
 
   <main id="edu-main" tabindex="-1">
-    <div class="edu-back container" id="edu-back" hidden><a href="#home">عودة إلى الرئيسية</a></div>
+    <nav class="edu-back container" id="edu-back" aria-label="التنقل بين الصفحات" hidden>
+      <a href="#home" data-edu-back><span aria-hidden="true">→&nbsp;</span> رجوع</a>
+      <a href="#home" data-edu-home>الرئيسية</a>
+    </nav>
 
     <!-- الواجهة الرئيسية -->
     <section class="hero" id="home">
@@ -680,11 +685,6 @@
           <a class="edu-route-card" href="#worksheets">
             <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6"/></svg></span>
             <span><strong>أوراق العمل</strong><small>اختَر تدريبًا في العربية أو الرياضيات أو المهارات الحياتية.</small></span>
-            <span class="edu-arrow" aria-hidden="true">‹</span>
-          </a>
-          <a class="edu-route-card" href="https://ali7nox-cmd.github.io/rafeeq-alqiraa/">
-            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z"/></svg></span>
-            <span><strong>رفيق القراءة</strong><small>ابدأ رحلة القراءة واحفظ تقدمك في الكتب.</small></span>
             <span class="edu-arrow" aria-hidden="true">‹</span>
           </a>
         </div>
@@ -1140,7 +1140,7 @@
       const defaultRole={tools:'teacher',intellectual:'teacher',games:'student',activities:'teacher',worksheets:'student','home-learning':'family'};
       const roleLinks=[...document.querySelectorAll('[data-edu-role]')];
       const back=document.getElementById('edu-back');
-      const backLink=back.querySelector('a');
+      const backLink=back.querySelector('[data-edu-back]');
       let last='';
       const current=()=>location.hash.slice(1);
       const roleFor=key=>roleLabels.has(key)?key:roleLabels.has(history.state?.eduRole)?history.state.eduRole:defaultRole[key]||'';
@@ -1153,10 +1153,11 @@
           if(el.dataset.eduRole===role)el.setAttribute('aria-current','page');
           else el.removeAttribute('aria-current');
         });
-        const sub=key!=='home'&&!roleLabels.has(key);
-        back.hidden=!sub;
-        backLink.href=role?'#'+role:'#home';
-        backLink.textContent=role?'عودة إلى '+roleLabels.get(role):'عودة إلى الرئيسية';
+        back.hidden=key==='home';
+        const previous=history.state?.eduPrevious;
+        const fallback=roleLabels.has(key)?'home':role||'home';
+        backLink.href='#'+(pages.has(previous)&&previous!==key?previous:fallback);
+        backLink.setAttribute('aria-label','رجوع إلى الصفحة السابقة');
         last=key+'|'+role;
         if(focus){
           const title=view.querySelector('h1,h2')||view;
@@ -1173,8 +1174,13 @@
         if(key==='edu-main'){e.preventDefault();main.focus();return;}
         if(!pages.has(key))return;
         e.preventDefault();
+        const previous=pages.has(current())?current():'home';
+        if(a.hasAttribute('data-edu-back')&&key===history.state?.eduPrevious&&key!==previous){
+          history.back();
+          return;
+        }
         const next=key==='home'?'':roleLabels.has(key)?key:roleFor(current())||defaultRole[key]||'';
-        if(key!==current()||next!==history.state?.eduRole)history.pushState({eduRole:next},'','#'+key);
+        if(key!==previous)history.pushState({eduRole:next,eduPrevious:previous},'','#'+key);
         render(key,true);
       });
       function onNavigation(){
