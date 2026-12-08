@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#102b46">
   <meta name="description" content="العبود للتعليم: أدوات للمعلم، ألعاب تعليمية، أنشطة تفاعلية وموارد في التربية الخاصة والتربية الفكرية.">
   <title>العبود للتعليم | تعليم يصنع الفرص</title>
@@ -535,13 +535,74 @@
       .brand img{width:46px;height:46px}
       .hero p{font-size:1rem}
     }
+    /* واجهة المسارات، بألوان وهوية الموقع الحالية */
+    :root{--dock-space:77px}
+    [hidden]{display:none!important}
+    body{padding-bottom:calc(var(--dock-space) + env(safe-area-inset-bottom))}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .edu-skip{position:fixed;top:6px;inset-inline-start:8px;background:var(--white);color:var(--navy);z-index:80;transform:translateY(-220%);padding:8px 12px}
+    .edu-skip:focus{transform:none}
+    .edu-nav-top .nav{min-height:70px;gap:12px}
+    .edu-nav-top .links{gap:12px;flex-wrap:nowrap}
+    .edu-nav-top .links a{white-space:nowrap;padding:8px 0;display:inline-flex;align-items:center;min-height:44px}
+    .edu-nav-top .brand img{width:48px;height:48px}
+    .hero .eyebrow{font-size:.77rem}
+    .hero p.edu-note{margin:16px 0 0;padding:12px 15px;max-width:480px;background:#ffffff12;border:1px solid #ffffff26;border-radius:13px;color:var(--white);font-size:.93rem;font-weight:700}
+    .edu-icon{width:23px;height:23px;display:block;flex-shrink:0}
+    .edu-role{padding:28px 0 40px;min-height:305px}
+    .edu-view-head{margin-bottom:17px}
+    .edu-view-head .kicker{color:#0e7170;font-weight:900;font-size:.82rem}
+    .edu-view-head h2{color:var(--navy);font-size:clamp(1.55rem,5vw,2.18rem);line-height:1.4;margin:3px 0 6px}
+    .edu-view-head p{color:#46596c;margin:0;font-size:.94rem;max-width:52ch}
+    .edu-route-grid{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .edu-route-card{display:grid;grid-template-columns:46px minmax(0,1fr) 16px;column-gap:12px;align-items:center;min-height:85px;padding:12px;background:var(--white);border:1px solid var(--line);border-inline-start:3px solid var(--teal);border-radius:15px;box-shadow:var(--shadow);color:var(--navy)}
+    .edu-route-card:hover{border-color:var(--teal);background:#fefefe}
+    .edu-route-card strong{display:block;line-height:1.4;font-size:1rem}
+    .edu-route-card small{display:block;margin-top:3px;color:#46596c;font-size:.82rem;line-height:1.45}
+    .edu-route-icon{width:46px;height:46px;display:grid;place-items:center;background:#e8f7f6;color:#0d6260;border-radius:12px}
+    .edu-route-card:nth-child(2n) .edu-route-icon{background:#f9efdb;color:#745410}
+    .edu-arrow{font-size:1.8rem;color:var(--navy);line-height:1}
+    .edu-dock{position:fixed;inset:auto 0 0;background:var(--white);z-index:30;padding:5px 12px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,43,70,.06)}
+    .edu-dock-inner{width:min(100%,570px);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .edu-dock a{min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--navy);font-weight:900;border-radius:12px;padding:4px;text-align:center}
+    .edu-dock a:hover{background:#f5f8fb}
+    .edu-dock a[aria-current="page"]{background:#e8f7f6;border:1px solid #95cfcb;color:var(--navy)}
+    .edu-back{display:flex;padding-top:13px}
+    .edu-back a{min-height:44px;display:inline-flex;align-items:center;padding:5px 11px;border-radius:10px;border:1px solid var(--line);background:var(--white);color:var(--navy);font-weight:800;font-size:.87rem}
+    .edu-home-cards .card p{margin-bottom:9px}
+    .edu-home-cards .card strong{color:var(--navy)}
+    .edu-follow{margin-top:18px;text-align:center;font-weight:800;color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+    .edu-enhanced #home{margin-bottom:0}
+    @media(max-width:650px){
+      .edu-nav-top .nav{flex-direction:row;align-items:center;padding:7px 0;min-height:64px}
+      .edu-nav-top .links{width:auto;overflow:visible;padding:0;gap:10px;font-size:.75rem}
+      .edu-nav-top .brand{gap:7px}
+      .edu-nav-top .brand-name{font-size:.94rem}
+      .edu-nav-top .brand-name small{display:none}
+      .edu-nav-top .brand img{width:40px;height:40px}
+      .hero{padding:32px 0 35px}
+      .hero h1{font-size:clamp(1.85rem,7vw,2.5rem);margin:12px 0 7px}
+      .hero p{margin-bottom:0}
+      .edu-role{padding:20px 0 28px;min-height:0}
+      .edu-route-grid{grid-template-columns:1fr}
+      .edu-dock a{flex-direction:column;gap:3px;font-size:.79rem}
+      .edu-dock .edu-icon{width:21px;height:21px}
+      .edu-enhanced main>section:not(.hero):not(.edu-role){padding:21px 0 30px}
+      .edu-enhanced main>section:not(.hero) .section-head{margin-bottom:17px}
+      .edu-enhanced .program-top{min-height:0;padding:10px 15px}
+      .edu-enhanced .program-body{padding:13px 15px}
+      .edu-enhanced .program-top .card-icon{margin:0}
+    }
+    @media(max-width:350px){.edu-nav-top .links{gap:8px}.edu-nav-top .links a{font-size:.69rem}.edu-route-card{column-gap:9px}.edu-route-card strong{font-size:.94rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.edu-route-card,.btn{transition:none}}
   </style>
 </head>
 
 <body>
 
   <!-- القائمة الرئيسية -->
-  <header>
+  <a class="edu-skip" href="#edu-main">تخطّ إلى المحتوى</a>
+  <header class="edu-nav-top">
     <div class="container nav">
 
       <a class="brand" href="#home" aria-label="العودة إلى الرئيسية">
@@ -552,12 +613,7 @@
         </span>
       </a>
 
-      <nav class="links" aria-label="القائمة الرئيسية">
-        <a href="#home">الرئيسية</a>
-        <a href="#tools">أدوات المعلم</a>
-        <a href="#games">الألعاب</a>
-        <a href="#activities">الأنشطة</a>
-        <a href="#intellectual">التربية الفكرية</a>
+      <nav class="links" aria-label="روابط الموقع">
         <a href="#about">عن الموقع</a>
         <a href="#contact">تواصل</a>
       </nav>
@@ -565,7 +621,8 @@
     </div>
   </header>
 
-  <main>
+  <main id="edu-main" tabindex="-1">
+    <div class="edu-back container" id="edu-back" hidden><a href="#home">عودة إلى الرئيسية</a></div>
 
     <!-- الواجهة الرئيسية -->
     <section class="hero" id="home">
@@ -576,17 +633,123 @@
 
           <h1>العبود للتعليم</h1>
 
-          <p>
-            مساحة تعليمية تجمع أدوات المعلم والألعاب والأنشطة التفاعلية
-            والموارد التعليمية؛ لتقديم خبرات تعلم ممتعة وواضحة ومتاحة للجميع.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#tools">اكتشف أدوات المعلم</a>
-            <a class="btn btn-outline" href="#activities">تصفح الأنشطة</a>
-          </div>
+          <p>تعليم يصنع الفرص. موارد وألعاب وأنشطة في التربية الخاصة والتربية الفكرية.</p>
+          <p class="edu-note">من الشريط في الأسفل، اختر «معلم» أو «طالب» أو «ولي أمر» عشان توصل للي يناسبك.</p>
 
         </div>
+      </div>
+    </section>
+
+    <section class="edu-role" id="teacher" aria-labelledby="teacher-title">
+      <div class="container">
+        <div class="edu-view-head"><span class="kicker">العبود للتعليم</span><h2 id="teacher-title">مسار المعلم</h2><p>جهّز خطتك واختر النشاط أو ورقة العمل المناسبة لطلابك.</p></div>
+        <div class="edu-route-grid">
+          <a class="edu-route-card" href="iep-plan.html">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v16h14V4h-3M9 15l2 2 4-4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg></span>
+            <span><strong>الخطة التربوية الفردية</strong><small>افتح النموذج الحالي لإعداد الخطة.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="#activities">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+            <span><strong>الأنشطة التعليمية</strong><small>تدريبات تفاعلية في العربية والرياضيات والمهارات الحياتية.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="#worksheets">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6"/></svg></span>
+            <span><strong>أوراق العمل</strong><small>أوراق تفاعلية وأخرى جاهزة للطباعة.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="#intellectual">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z"/></svg></span>
+            <span><strong>موارد التربية الفكرية</strong><small>اطّلع على مواد التربية الفكرية في الموقع.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-role" id="student" aria-labelledby="student-title">
+      <div class="container">
+        <div class="edu-view-head"><span class="kicker">العبود للتعليم</span><h2 id="student-title">مسار الطالب</h2><p>اختر تحدّيًا أو نشاطًا، وتعلّم على راحتك.</p></div>
+        <div class="edu-route-grid">
+          <a class="edu-route-card" href="#games">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0V3zM8 5H4v2c0 3 2 4 5 4m7-6h4v2c0 3-2 4-5 4m-3 1v5m-4 3h8l-1-3h-6z"/></svg></span>
+            <span><strong>المسابقات</strong><small>جرّب تحدي الرياضيات أو مسابقة أبطال الجفر.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="#worksheets">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6"/></svg></span>
+            <span><strong>أوراق العمل</strong><small>اختَر تدريبًا في العربية أو الرياضيات أو المهارات الحياتية.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="https://ali7nox-cmd.github.io/rafeeq-alqiraa/">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1z"/></svg></span>
+            <span><strong>رفيق القراءة</strong><small>ابدأ رحلة القراءة واحفظ تقدمك في الكتب.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-role" id="family" aria-labelledby="family-title">
+      <div class="container">
+        <div class="edu-view-head"><span class="kicker">العبود للتعليم</span><h2 id="family-title">مسار ولي الأمر</h2><p>للأهل وأولياء أمور طلاب التربية الفكرية: ابدأوا بمهارة يومية في البيت، ثم اختاروا نشاطًا يناسب طفلكم.</p></div>
+        <div class="edu-route-grid">
+          <a class="edu-route-card" href="#home-learning">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg></span>
+            <span><strong>تعلّم في البيت</strong><small>خطوات قصيرة لتدريب طفلكم على مهارات الاستقلال.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="#worksheets">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6"/></svg></span>
+            <span><strong>أوراق العمل</strong><small>اختاروا ورقة تفاعلية أو نسخة للطباعة.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="#games">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v5a4 4 0 0 1-8 0V3zM8 5H4v2c0 3 2 4 5 4m7-6h4v2c0 3-2 4-5 4m-3 1v5m-4 3h8l-1-3h-6z"/></svg></span>
+            <span><strong>المسابقات</strong><small>اختاروا لعبة أو تحدّيًا تلعبونه معًا.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-role" id="worksheets" aria-labelledby="worksheets-title">
+      <div class="container">
+        <div class="edu-view-head"><span class="kicker">تدرّب بطريقتك</span><h2 id="worksheets-title">أوراق العمل</h2><p>اختَر نشاطًا تحلّه على الجوال، أو ورقة تنزّلها للطباعة.</p></div>
+        <div class="edu-route-grid">
+          <a class="edu-route-card" href="#activities">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+            <span><strong>أوراق عمل تفاعلية</strong><small>العربية، الرياضيات والمهارات الحياتية.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+          <a class="edu-route-card" href="worksheets.html">
+            <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 5h6m-6 4h6"/></svg></span>
+            <span><strong>مكتبة أوراق العمل للطباعة</strong><small>ملفات PDF من مكتبة العبود للتعليم.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="edu-role" id="home-learning" aria-labelledby="home-learning-title">
+      <div class="container">
+        <div class="edu-view-head"><span class="kicker">لأولياء الأمور · مهارات الاستقلال</span><h2 id="home-learning-title">تعلّم في البيت</h2><p>اختاروا نشاطًا واحدًا وجرّبوه في نحو خمس دقائق، بأشياء موجودة في البيت. ما يحتاج تسجيل أو بيانات الطفل.</p></div>
+        <div class="cards edu-home-cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎒</div><h3>أرتّب حقيبتي</h3>
+            <p><strong>جرّبوا:</strong> وقت تجهيز الحقيبة، اطلبوا من طفلكم فتحها، ووضع دفتره فيها، ثم إغلاقها.</p><p><strong>لتسهيلها:</strong> افتحوا الحقيبة له وخلّوه يحطّ الدفتر فقط. أضيفوا خطوة ثانية لما تصير الأولى أسهل.</p><p><strong>لاحظوا:</strong> أي خطوة سواها بنفسه؟ وأي خطوة احتاج فيها تلميحًا؟</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">👟</div><h3>أحط حذائي في مكانه</h3>
+            <p><strong>جرّبوا:</strong> بعد الرجوع للبيت، حطّوا فردة حذاء في مكانها. خلّوا طفلكم يحطّ الفردة الثانية بجانبها.</p><p><strong>لتسهيلها:</strong> قرّبوا الحذاء من مكانه وأشيروا للمساحة الفارغة إذا احتاج.</p><p><strong>لاحظوا:</strong> في المرة التالية، هل عرف مكان الحذاء قبل ما تشيرون؟</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🧺</div><h3>أحط ملابسي في السلة</h3>
+            <p><strong>جرّبوا:</strong> وقت تبديل الملابس، أعطوا طفلكم قطعة واحدة واطلبوا منه وضعها في السلة.</p><p><strong>لتسهيلها:</strong> خلّوا السلة مفتوحة وقريبة. إذا وقف، أشيروا للسلة وانتظروا شوي.</p><p><strong>لاحظوا:</strong> هل وضع القطعة بعد الطلب، أو احتاج منكم إشارة؟</p>
+          </article>
+        </div>
+        <div class="edu-follow"><a href="lifeskills-worksheet.html">جرّبوا ورقة المهارات الحياتية التفاعلية</a></div>
       </div>
     </section>
 
@@ -961,5 +1124,68 @@
     © 2026 العبود للتعليم — جميع الحقوق محفوظة
   </footer>
 
+  <nav class="edu-dock" aria-label="المسارات الرئيسية">
+    <div class="edu-dock-inner">
+      <a href="#teacher" data-edu-role="teacher"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v16h14V4h-3M9 15l2 2 4-4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg><span>معلم</span></a>
+      <a href="#student" data-edu-role="student"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v6"/></svg><span>طالب</span></a>
+      <a href="#family" data-edu-role="family"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg><span>ولي أمر</span></a>
+    </div>
+  </nav>
+  <script>
+    (() => {
+      'use strict';
+      const main=document.getElementById('edu-main');
+      const pages=new Map([...main.querySelectorAll(':scope > section[id]')].map(el=>[el.id,el]));
+      const roleLabels=new Map([['teacher','مسار المعلم'],['student','مسار الطالب'],['family','مسار ولي الأمر']]);
+      const defaultRole={tools:'teacher',intellectual:'teacher',games:'student',activities:'teacher',worksheets:'student','home-learning':'family'};
+      const roleLinks=[...document.querySelectorAll('[data-edu-role]')];
+      const back=document.getElementById('edu-back');
+      const backLink=back.querySelector('a');
+      let last='';
+      const current=()=>location.hash.slice(1);
+      const roleFor=key=>roleLabels.has(key)?key:roleLabels.has(history.state?.eduRole)?history.state.eduRole:defaultRole[key]||'';
+      function render(key,focus=false){
+        if(!pages.has(key))key='home';
+        const role=key==='home'?'':roleFor(key);
+        const view=pages.get(key);
+        pages.forEach((el,id)=>el.hidden=id!==key);
+        roleLinks.forEach(el=>{
+          if(el.dataset.eduRole===role)el.setAttribute('aria-current','page');
+          else el.removeAttribute('aria-current');
+        });
+        const sub=key!=='home'&&!roleLabels.has(key);
+        back.hidden=!sub;
+        backLink.href=role?'#'+role:'#home';
+        backLink.textContent=role?'عودة إلى '+roleLabels.get(role):'عودة إلى الرئيسية';
+        last=key+'|'+role;
+        if(focus){
+          const title=view.querySelector('h1,h2')||view;
+          title.setAttribute('tabindex','-1');
+          title.focus({preventScroll:true});
+          window.scrollTo({top:0,behavior:'instant'});
+        }
+      }
+      document.addEventListener('click',e=>{
+        if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+        const a=e.target.closest?.('a[href^="#"]');
+        if(!a)return;
+        const key=a.getAttribute('href').slice(1);
+        if(key==='edu-main'){e.preventDefault();main.focus();return;}
+        if(!pages.has(key))return;
+        e.preventDefault();
+        const next=key==='home'?'':roleLabels.has(key)?key:roleFor(current())||defaultRole[key]||'';
+        if(key!==current()||next!==history.state?.eduRole)history.pushState({eduRole:next},'','#'+key);
+        render(key,true);
+      });
+      function onNavigation(){
+        const key=pages.has(current())?current():'home';
+        if(key+'|'+(key==='home'?'':roleFor(key))!==last)render(key,true);
+      }
+      window.addEventListener('popstate',onNavigation);
+      window.addEventListener('hashchange',onNavigation);
+      document.body.classList.add('edu-enhanced');
+      render(current());
+    })();
+  </script>
 </body>
 </html>
