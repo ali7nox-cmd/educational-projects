@@ -563,7 +563,7 @@
     .edu-route-card:nth-child(2n) .edu-route-icon{background:#f9efdb;color:#745410}
     .edu-arrow{font-size:1.8rem;color:var(--navy);line-height:1}
     .edu-dock{position:fixed;inset:auto 0 0;background:var(--white);z-index:30;padding:5px 12px calc(5px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(16,43,70,.06)}
-    .edu-dock-inner{width:min(100%,760px);margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .edu-dock-inner{width:min(100%,760px);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
     .edu-dock a{min-height:58px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--navy);font-weight:900;border-radius:12px;padding:4px;text-align:center}
     .edu-dock a:hover{background:#f5f8fb}
     .edu-dock a[aria-current="page"]{background:#e8f7f6;border:1px solid #95cfcb;color:var(--navy)}
@@ -641,11 +641,7 @@
           <h1>العبود للتعليم</h1>
 
           <p>تعليم يصنع الفرص. موارد وألعاب وأنشطة في التربية الخاصة والتربية الفكرية.</p>
-          <p class="edu-note">اختر مسارك من الشريط السفلي، أو استكشف الوسائل التعليمية وواحة التحديات للكبار.</p>
-<div class="edu-route-grid" style="margin-top:20px;max-width:760px">
-<a class="edu-route-card" href="educational-store.html"><span class="edu-route-icon" aria-hidden="true">🛒</span><span><strong>دليل الوسائل والألعاب التعليمية</strong><small>وسائل مقترحة للمعلمين والأسر · روابط تسويقية</small></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
-<a class="edu-route-card" href="challenges.html"><span class="edu-route-icon" aria-hidden="true">🏆</span><span><strong>واحة التحديات للكبار</strong><small>ألغاز ومسابقات وتحديات تفاعلية</small></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
-</div>
+          <p class="edu-note">اختر مسارك من الشريط السفلي: المعلم، الطالب، أو ولي الأمر.</p>
         </div>
       </div>
     </section>
@@ -653,7 +649,7 @@
     <section class="edu-role" id="teacher" aria-labelledby="teacher-title">
       <div class="container">
         <div class="edu-view-head"><span class="kicker">العبود للتعليم</span><h2 id="teacher-title">مسار المعلم</h2><p>جهّز خطتك واختر النشاط أو ورقة العمل المناسبة لطلابك.</p></div>
-        <div class="edu-route-grid"><a class="edu-route-card" href="educational-store.html"><span class="edu-route-icon" aria-hidden="true">🛒</span><span><strong>دليل الوسائل والألعاب التعليمية</strong><small>وسائل مقترحة للمعلمين والأسر · روابط تسويقية</small></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
+        <div class="edu-route-grid">
           <a class="edu-route-card" href="iep-plan.html">
             <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v16h14V4h-3M9 15l2 2 4-4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg></span>
             <span><strong>الخطة التربوية الفردية</strong><small>افتح النموذج الحالي لإعداد الخطة.</small></span>
@@ -704,7 +700,7 @@
     <section class="edu-role" id="family" aria-labelledby="family-title">
       <div class="container">
         <div class="edu-view-head"><span class="kicker">العبود للتعليم</span><h2 id="family-title">مسار ولي الأمر</h2><p>للأهل وأولياء أمور طلاب التربية الفكرية: ابدأوا بمهارة يومية في البيت، ثم اختاروا نشاطًا يناسب طفلكم.</p></div>
-        <div class="edu-route-grid"><a class="edu-route-card" href="educational-store.html"><span class="edu-route-icon" aria-hidden="true">🛒</span><span><strong>دليل الوسائل والألعاب التعليمية</strong><small>وسائل مقترحة للمعلمين والأسر · روابط تسويقية</small></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
+        <div class="edu-route-grid"><a class="edu-route-card" href="educational-store.html"><span class="edu-route-icon" aria-hidden="true">🛒</span><span><strong>دليل الوسائل والألعاب التعليمية</strong><small>وسائل وألعاب مقترحة لطفلك · روابط تسويقية</small></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
           <a class="edu-route-card" href="#home-learning">
             <span class="edu-route-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg></span>
             <span><strong>تعلّم في البيت</strong><small>خطوات قصيرة لتدريب طفلكم على مهارات الاستقلال.</small></span>
@@ -1076,11 +1072,13 @@
 
           <h2>عن العبود للتعليم</h2>
 
-          <p>
-            مبادرة تعليمية تهدف إلى مشاركة الموارد والأفكار والأنشطة
-            التي تخدم المعلمين والمتعلمين، مع اهتمام بالتربية الخاصة
-            والتربية الفكرية، وتوظيف التقنية والألعاب في دعم التعلم.
-          </p>
+          <p>منصة تعليمية متخصصة في التربية الخاصة، تهدف إلى دعم المعلم وولي الأمر والطالب، مع التركيز على التربية الفكرية وتوظيف التقنية في التعليم.</p>
+<p><strong>إعداد وتطوير الأستاذ علي محمد العبود</strong><br>معلم تربية فكرية، بخبرة 15 عاماً في مجال التعليم.</p>
+<h3>ماذا نقدم؟</h3>
+<p><strong>للمعلم:</strong> قسم متخصص لإعداد الخطط التربوية الفردية، وأوراق عمل تفاعلية، وبطاقات ووسائل تعليمية، ومقالات ومفاهيم تربوية.</p>
+<p><strong>لولي الأمر:</strong> أنشطة منزلية وإرشادات تربوية ودليل للوسائل والألعاب التعليمية المقترحة لتنمية مهارات طفله ودعم تعلمه.</p>
+<p><strong>للطالب:</strong> ألعاب تعليمية وأنشطة تفاعلية تراعي الفروق الفردية وتسهم في تنمية المهارات المعرفية والأكاديمية والحياتية.</p>
+<h3>رؤيتنا</h3><p>توظيف التقنية في خدمة التربية الخاصة، وتوفير بيئة تعليمية رقمية سهلة الوصول تسهم في تمكين المعلم ودعم الأسرة وتنمية قدرات الطالب.</p>
 
         </div>
 
@@ -1159,8 +1157,6 @@
       <a href="#teacher" data-edu-role="teacher"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v16h14V4h-3M9 15l2 2 4-4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg><span>معلم</span></a>
       <a href="#student" data-edu-role="student"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v6"/></svg><span>طالب</span></a>
       <a href="#family" data-edu-role="family"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg><span>ولي أمر</span></a>
-      <a href="educational-store.html"><span aria-hidden="true">🛒</span><span>وسائل</span></a>
-      <a href="challenges.html"><span aria-hidden="true">🏆</span><span>تحديات</span></a>
     </div>
   </nav>
   <script>
