@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحدي الرياضيات</title>
+<style>
+:root{--ink:#1d1b3a;--gold:#ffc83d;--ok:#1fb374;--bad:#ef4d5e}
+*{box-sizing:border-box}
+html{font-size:clamp(15px,1.6vw,20px)}
+html.big{font-size:clamp(20px,2.4vw,32px)}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#fff;background:radial-gradient(60rem 40rem at 90% -10%,#5b45d6,transparent),radial-gradient(50rem 40rem at 0 110%,#0e9f9f,transparent),#191c47;overflow-x:hidden}
+.sym{position:fixed;top:0;font-size:3rem;font-weight:900;opacity:.09;animation:fl 16s linear infinite;pointer-events:none}
+@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+.wrap{max-width:62rem;margin:0 auto;padding:1rem;position:relative}
+h1{font-size:clamp(2.2rem,7vw,4rem);margin:.3em 0 .1em;color:var(--gold);text-align:center;text-shadow:0 .08em 0 #0006}
+.sub{text-align:center;margin:0 0 1rem;opacity:.9}
+.panel{background:#fff;color:var(--ink);border-radius:1.5rem;padding:1.2rem;box-shadow:0 1rem 2rem #0005;animation:pop .35s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.9rem}
+label{display:block;font-weight:700;margin-bottom:.3rem}
+select,input[type=text]{width:100%;font:inherit;padding:.7rem;border:.15rem solid #d9d6f5;border-radius:.9rem;background:#f7f6ff;color:var(--ink)}
+button{font:inherit;font-weight:800;border:0;border-radius:1rem;padding:.8rem 1.3rem;cursor:pointer;color:#fff;background:#5b45d6;box-shadow:0 .25rem 0 #0003}
+button:active{transform:translateY(.15rem)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:.2rem solid var(--gold);outline-offset:.15rem}
+.go{background:var(--ok);font-size:1.4rem;padding:1rem 2rem}
+.sec{background:#8e8ab8}
+.ghost{background:#ffffff26}
+.teamrow{display:flex;gap:.5rem;align-items:center}
+input[type=color]{width:3.2rem;height:3rem;padding:0;border:0;background:none;flex:none}
+.sb{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin:.8rem 0}
+.chip{flex:1;min-width:8rem;border-radius:1.2rem;padding:.6rem 1rem;text-align:center;font-weight:800;opacity:.72;border:.2rem solid transparent;transition:.25s}
+.chip.on{opacity:1;transform:scale(1.07);border-color:#fff;box-shadow:0 0 1.5rem #fff8}
+.chip b{display:block;font-size:2rem}
+.top{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar{height:.9rem;background:#e8e6fa;border-radius:1rem;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:100%}
+.q{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:800;margin:1rem 0;line-height:1.6}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem}
+.opt{font-size:clamp(1.2rem,3vw,1.9rem);background:#f1efff;color:var(--ink);border:.2rem solid #cfc9ff;padding:1rem;box-shadow:none}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.pts{display:inline-block;background:var(--gold);color:var(--ink);border-radius:2rem;padding:.2rem 1rem;font-weight:900}
+.msg{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:900;text-align:center;margin:.8rem 0 0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.lv1{background:var(--ok)}.lv2{background:#f59f0b}.lv3{background:var(--bad)}
+.lvb{font-size:1.5rem;padding:1.2rem 1.6rem}
+.rank{display:flex;align-items:center;gap:.8rem;margin:.5rem 0;padding:.7rem 1rem;border-radius:1rem;color:#fff;font-weight:800;font-size:1.3rem}
+.rank span{margin-inline-start:auto}
+.conf{position:fixed;top:-2rem;width:.7rem;height:1.2rem;animation:cf 3s linear forwards;z-index:9;pointer-events:none}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.sym,.panel,.conf{animation:none}}
+.site-return{display:inline-flex;align-items:center;min-height:44px;padding:.38rem .7rem;border:1px solid #ffffff6b;border-radius:.55rem;background:#1d1b3a;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+.site-return:focus-visible,.site-return:hover{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="setup">
+  <a class="site-return" href="./#games">→&nbsp; رجوع إلى مسابقات العبود للتعليم</a>
+  <h1>🧮 تحدي الرياضيات</h1>
+  <p class="sub">مسابقة جماعية للصفوف الثالث والرابع والخامس الابتدائي</p>
+  <div class="panel">
+    <b style="font-size:1.3rem">⚙️ لوحة المعلم</b>
+    <div class="grid" style="margin-top:.8rem">
+      <div><label for="g">الصف الدراسي</label><select id="g" onchange="upd()"></select></div>
+      <div><label for="tp">الموضوع</label><select id="tp" onchange="upd()"></select></div>
+      <div><label for="lv">مستوى الصعوبة</label><select id="lv" onchange="upd()"></select></div>
+      <div><label for="nt">عدد الفرق</label><select id="nt" onchange="upd()"></select></div>
+      <div><label for="tm">زمن الإجابة</label><select id="tm" onchange="upd()"></select></div>
+      <div><label for="nq">عدد الأسئلة</label><select id="nq" onchange="upd()"></select></div>
+    </div>
+    <label style="margin-top:1rem">الفرق وألوانها</label>
+    <div class="grid" id="teams"></div>
+    <div class="row">
+      <label style="margin:0;display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="sn" onchange="upd()"> 🔊 الأصوات</label>
+      <button class="sec" onclick="fs()">🖥️ وضع عرض الفصل</button>
+    </div>
+    <div class="row">
+      <button class="go" onclick="start()">ابدأ اللعبة 🚀</button>
+      <button id="resume" class="lv2 hide" onclick="resume()">متابعة اللعبة السابقة</button>
+    </div>
+  </div>
+</section>
+
+<section id="game" class="hide">
+  <div class="top">
+    <button class="ghost" onclick="home()">🏠 القائمة</button>
+    <b id="prog" style="font-size:1.2rem"></b>
+    <span><button class="ghost" id="sb2" onclick="togSnd()">🔊</button> <button class="ghost" onclick="fs()">🖥️</button></span>
+  </div>
+  <div class="sb" id="sb"></div>
+  <div class="panel" id="card"></div>
+  <div class="row">
+    <button class="ghost" onclick="resetPts()">♻️ تصفير النقاط</button>
+    <button class="ghost" onclick="fin()">🏁 إنهاء اللعبة</button>
+  </div>
+</section>
+
+<section id="end" class="hide">
+  <div class="panel" style="text-align:center" id="endc"></div>
+</section>
+
+</div>
+
+<script>
+const $=s=>document.querySelector(s),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>(+(+n).toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2});
+const L=s=>'\u2066'+s+'\u2069';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+//#GEN
+/* ---------- مولّد الأسئلة: كل الإجابات تُحسب برمجياً لضمان صحتها ---------- */
+function mk(q,a,w){a=String(a);w=[...new Set(w.map(String))].filter(x=>x!==a).slice(0,3);let k=2;
+  while(w.length<3){const x=fmt(r(2,99)*k++);if(x!==a&&!w.includes(x))w.push(x)}
+  const o=sh([a,...w]);return{q,o,a:o.indexOf(a)}}
+function nd(a,d,u=''){const s=new Set(),t=fmt(a)+u;let i=0;
+  while(s.size<3&&i++<200){const x=a+pick([-1,1])*r(1,4)*d;if(x>=0&&fmt(x)+u!==t)s.add(fmt(x)+u)}return[...s]}
+const mkN=(q,a,d,u='')=>mk(q,fmt(a)+u,nd(a,d,u));
+const L3=[100,500,1000],M=[[100,500,1000],[1000,5000,10000],[10000,100000,1000000]];
+const NM=[['سعد',1],['خالد',1],['فهد',1],['عمر',1],['نورة',0],['سارة',0],['ريم',0],['منى',0]];
+const P=['الآحاد','العشرات','المئات','الآلاف','عشرات الآلاف','مئات الآلاف'];
+const G={};
+
+G.add=(g,l)=>{const m=M[g-3][l-1];let a=r(m/10,m-1),b=r(m/10,m-1),d=pick([1,10,100]);
+  if(Math.random()<.5)return mkN(`ما ناتج ${L(fmt(a)+' + '+fmt(b))} ؟`,a+b,d);
+  if(a<b)[a,b]=[b,a];return mkN(`ما ناتج ${L(fmt(a)+' − '+fmt(b))} ؟`,a-b,d)};
+
+G.mul=(g,l)=>{const R=[[[2,9,2,9],[2,9,11,30],[3,9,31,99]],[[2,9,11,99],[3,9,100,500],[11,30,12,40]],[[11,25,12,60],[12,40,100,400],[20,60,101,999]]][g-3][l-1];
+  const a=r(R[0],R[1]),b=r(R[2],R[3]);
+  if(Math.random()<.5)return mkN(`ما ناتج ${L(fmt(a)+' × '+fmt(b))} ؟`,a*b,pick([a,b,10]));
+  return mkN(`ما ناتج ${L(fmt(a*b)+' ÷ '+fmt(a))} ؟`,b,pick([1,2,10]))};
+
+G.place=(g,l)=>{const n=g+(l>1),ds=sh([1,2,3,4,5,6,7,8,9]).slice(0,n),N=+ds.join(''),k=r(0,n-1),d=+String(N)[n-1-k];
+  if(l>1&&Math.random()<.5)return mk(`ما الرقم في منزلة ${P[k]} في العدد ${L(fmt(N))} ؟`,d,ds.filter(x=>x!==d));
+  const w=[...Array(n+1).keys()].filter(j=>j!==k);
+  return mk(`ما قيمة الرقم ${d} في العدد ${L(fmt(N))} ؟`,fmt(d*10**k),sh(w).slice(0,3).map(j=>fmt(d*10**j)))};
+
+G.cmp=(g,l)=>{const n=g+(l>1),lo=10**(n-1),b=r(lo*2,lo*8),sp=[0,10**(n-2),10**(n-3)][l-1],s=new Set();
+  while(s.size<4)s.add(l===1?r(lo,lo*10-1):b+r(-9,9)*sp);const a=[...s],lst=a.map(fmt).join(' , ');
+  if(l===3&&Math.random()<.5){const c=[...a].sort((x,y)=>x-y),f=x=>L(x.map(fmt).join(' < '));
+    return mk(`رتّب من الأصغر إلى الأكبر: ${L(lst)}`,f(c),[[...c].reverse(),[c[1],c[0],c[2],c[3]],[c[0],c[1],c[3],c[2]]].map(f))}
+  const big=Math.random()<.5,x=big?Math.max(...a):Math.min(...a);
+  return mk(`أي الأعداد الآتية ${big?'الأكبر':'الأصغر'}؟ ${L(lst)}`,fmt(x),a.filter(v=>v!==x).map(fmt))};
+
+G.frac=(g,l)=>{const fr=(a,d)=>L(a+'/'+d);
+  if(g===3){
+    if(l===1){const d=r(2,4),n=d*r(2,6);return mkN(`ما ${['نصف','ثلث','ربع'][d-2]} العدد ${n} ؟`,n/d,pick([1,2]))}
+    if(l===2){const d=r(3,5),a=r(2,d-1),n=d*r(2,5);return mkN(`احسب ${fr(a,d)} من العدد ${n}`,n/d*a,n/d)}
+    const d=r(6,10),x=sh([...Array(d-1).keys()].map(i=>i+1)).slice(0,4),m=Math.max(...x);
+    return mk(`أي الكسور الآتية أكبر؟ (المقامات متساوية: ${d})`,fr(m,d),x.filter(v=>v!==m).map(v=>fr(v,d)))}
+  if(g===4){
+    if(l===1){const d=r(5,12),a=r(1,d-2),b=r(1,d-1-a),s=a+b;return mk(`ما ناتج ${fr(a,d)} + ${fr(b,d)} ؟`,fr(s,d),[fr(s,2*d),fr(s+1,d),fr(s-1,d)])}
+    if(l===2){const d=r(5,12),a=r(3,d-1),b=r(1,a-1),s=a-b;return mk(`ما ناتج ${fr(a,d)} − ${fr(b,d)} ؟`,fr(s,d),[fr(a+b,d),fr(s,2*d),fr(s+1,d)])}
+    if(Math.random()<.5){const n=r(1,9);return mk(`اكتب الكسر ${fr(n,10)} على صورة عدد عشري`,fmt(n/10),[fmt(n/100),fmt(n),fmt(n/10+1)])}
+    const d=r(3,6),a=r(2,d-1),n=d*r(3,8);return mkN(`احسب ${fr(a,d)} من العدد ${n}`,n/d*a,n/d)}
+  if(l===1){const a=r(11,99),b=r(11,99);return mkN(`ما ناتج ${L(fmt(a/10)+' + '+fmt(b/10))} ؟`,(a+b)/10,.1)}
+  if(l===2){const x=r(101,999)/100,p=pick([10,100]);return mk(`ما ناتج ${L(fmt(x)+' × '+p)} ؟`,fmt(x*p),[x*p*10,x*p/10,x*p/100].map(fmt))}
+  const d1=pick([2,3,4,5]),d2=d1*pick([2,3]),b=r(1,d2-d2/d1-1),n=d2/d1+b,k=gcd(n,d2);
+  return mk(`ما ناتج ${fr(1,d1)} + ${fr(b,d2)} ؟ (في أبسط صورة)`,fr(n/k,d2/k),[fr(1+b,d1+d2),fr(1+b,d2),fr(n/k+1,d2/k)])};
+
+G.geo=(g,l)=>{
+  if(g===3&&l===1&&Math.random()<.5){const[n,k]=pick([['المثلث',3],['المربع',4],['المستطيل',4],['الخماسي المنتظم',5],['السداسي المنتظم',6],['الثماني المنتظم',8]]);
+    return mk(`كم ضلعاً في ${n} ؟`,k,[3,4,5,6,8,10].filter(x=>x!==k))}
+  const t=(g-3)*3+l,u=' سم',s2=' سم²';let a,b;
+  switch(t){
+  case 1:a=r(3,12);return mkN(`ما محيط مربع طول ضلعه ${a} سم؟`,4*a,2,u);
+  case 2:a=r(6,15);b=r(2,5);return mkN(`ما محيط مستطيل طوله ${a} سم وعرضه ${b} سم؟`,2*(a+b),2,u);
+  case 3:a=r(3,9);b=r(2,9);return mkN(`ما مساحة مستطيل طوله ${a} سم وعرضه ${b} سم؟`,a*b,a,s2);
+  case 4:a=r(12,45);b=r(5,11);return mkN(`ما محيط مستطيل طوله ${a} سم وعرضه ${b} سم؟`,2*(a+b),pick([2,4,10]),u);
+  case 5:a=r(11,30);b=r(5,12);return mkN(`ما مساحة مستطيل طوله ${a} سم وعرضه ${b} سم؟`,a*b,10,s2);
+  case 6:b=r(4,12);a=r(6,15);return mkN(`مساحة مستطيل ${a*b} سم² وعرضه ${b} سم. ما طوله؟`,a,pick([1,2]),u);
+  case 7:a=r(25,60);b=r(12,40);return mkN(`ما مساحة مستطيل طوله ${a} سم وعرضه ${b} سم؟`,a*b,10,s2);
+  case 8:b=2*r(4,15);a=r(5,20);return mk(`ما مساحة مثلث قاعدته ${b} سم وارتفاعه ${a} سم؟`,fmt(b*a/2)+s2,[b*a,b+a,b*a/2+b].map(x=>fmt(x)+s2));
+  default:a=r(8,30);return mk(`محيط مربع ${4*a} سم. ما مساحته؟`,fmt(a*a)+s2,[4*a,2*a,a*a-a].map(x=>fmt(x)+s2))}};
+
+G.mea=(g,l)=>{const[A,B,f]=pick([['م','سم',100],['كم','م',1000],['كجم','جم',1000],['لتر','مل',1000]]),n=r(2,9),k=pick(f===100?[25,50,75]:[250,500,750]);
+  if(g===3)return l<3?mkN(`كم ${B} في ${n} ${A} ؟`,n*f,f/10):mkN(`كم ${B} في ${n} ${A} و ${k} ${B} ؟`,n*f+k,f/10);
+  if(g===4)return l===1?mkN(`حوّل ${n*f} ${B} إلى ${A}`,n,1):l===2?mkN(`كم ${B} في ${n} ${A} و ${k} ${B} ؟`,n*f+k,f/4):mkN(`كم ${B} في ${n} ${A} ونصف ؟`,n*f+f/2,f/10);
+  if(l===1){const x=r(11,99)/10;return mkN(`كم ${B} في ${fmt(x)} ${A} ؟`,x*f,f/10)}
+  if(l===2)return mkN(`حوّل ${fmt(n*f+k)} ${B} إلى ${A}`,(n*f+k)/f,.1);
+  const b2=r(1,9)*100,c=r(1,9)*100;return mkN(`قطع أحمد ${n} كم و ${b2} م صباحاً، ثم ${c} م مساءً. كم متراً قطع في المجموع؟`,n*1000+b2+c,100)};
+
+G.pat=(g,l)=>{const k=g-2,s=r(1,20)*k,d=r(2,9)*k,A=Array.from({length:6},(_,i)=>s+i*d),j=x=>L(x.join(' , '));
+  if(l===1)return mkN(`ما العدد التالي في النمط: ${j(A.slice(0,5))} ؟`,A[5],pick([1,2,d]));
+  if(l===2){const i=r(1,3);return mkN(`ما العدد الناقص في النمط: ${j(A.slice(0,5).map((v,x)=>x===i?'□':v))} ؟`,A[i],pick([1,2,d]))}
+  if(g>3&&Math.random()<.5){const b=r(1,5),m=r(2,3),Q=Array.from({length:5},(_,i)=>b*m**i);
+    return mk(`ما العدد التالي في النمط: ${j(Q.slice(0,4))} ؟`,Q[4],[Q[3]+m,Q[3]*(m+1),Q[4]+m])}
+  const u=r(2,5)*k,v=r(6,9)*k,B=[s];for(let i=0;i<5;i++)B.push(B[i]+(i%2?v:u));
+  return mk(`ما العدد التالي في النمط: ${j(B.slice(0,5))} ؟`,B[5],[B[4]+v,B[5]+1,B[5]-1])};
+
+G.wrd=(g,l)=>{const k=g-2,[nm,ml]=pick(NM),v=(m,f)=>ml?m:f,x=r(3,9),y=r(4,12)*k,a=r(10,40)*k,b=r(10,40)*k,p=r(2,9)+(g-3)*2,q=r(2,9)+(g-3)*3;
+  const T=[[
+    ()=>mkN(`${v('ادّخر','ادّخرت')} ${nm} ${a} ريالاً في الأسبوع الأول و${b} ريالاً في الثاني. كم ريالاً ${v('ادّخر','ادّخرت')} في الأسبوعين؟`,a+b,10),
+    ()=>mkN(`في حديقة ${x} صفوف من الأشجار، وفي كل صف ${y} شجرة. كم شجرة في الحديقة؟`,x*y,y),
+    ()=>mkN(`وزّع المعلم ${x*y} كتاباً بالتساوي على ${x} طلاب. كم كتاباً لكل طالب؟`,y,2)],
+   [()=>{const m=x*p+r(5,30);return mkN(`${v('اشترى','اشترت')} ${nm} ${x} دفاتر سعر الدفتر ${p} ريالات، و${v('دفع','دفعت')} ${m} ريالاً. كم المبلغ الباقي؟`,m-x*p,p)},
+    ()=>{const c=r(3,8),per=r(10,30)*k,t=c*per,a2=r(5,t-5);return mkN(`في المدرسة ${a2} طالباً في الصف الثالث و${t-a2} في الرابع، وُزّعوا على ${c} فصول بالتساوي. كم طالباً في كل فصل؟`,per,pick([1,2,5]))}],
+   [()=>{const pg=r(5,25)*k;return mkN(`${v('يقرأ','تقرأ')} ${nm} ${pg} صفحة كل يوم. كم صفحة ${v('يقرأ','تقرأ')} في أسبوعين؟`,pg*14,pg)},
+    ()=>{const z=r(2,8);return mkN(`في مزرعة ${x} دجاجات و${z} أبقار. كم عدد أرجل هذه الحيوانات جميعها؟`,x*2+z*4,2)},
+    ()=>mkN(`${v('اشترى','اشترت')} ${nm} ${x} كراسات بسعر ${p} ريالات للكراسة وقلماً بـ ${q} ريالات. كم ريالاً ${v('دفع','دفعت')}؟`,x*p+q,pick([p,q,1]))]];
+  return pick(T[l-1])()};
+
+G.tim=(g,l)=>{const T=m=>{m=((m%720)+720)%720;return(Math.floor(m/60)||12)+':'+String(m%60).padStart(2,'0')};
+  if(Math.random()<.5){const p=r(2,9),q=r(2,9)+(g-3)*5,n=r(2,5);
+    if(l===1)return mkN(`كم هللة في ${p} ريالات؟`,p*100,100);
+    if(l===2)return mkN(`ثمن القلم ${p} ريالات وثمن الدفتر ${q} ريالات. كم ثمن ${n} أقلام ودفتر؟`,n*p+q,p);
+    if(g===3){const t=n*p+q,m=t+r(5,20);return mkN(`دفع طالب ${m} ريالاً ثمن ${n} أقلام (القلم ${p} ريالات) ودفتر بـ ${q} ريالات. كم الباقي له؟`,m-t,pick([1,2,5]))}
+    const u=r(5,30)+pick([.25,.5,.75]),w=r(5,30)+pick([.25,.5,.75]);
+    return mkN(`ثمن كتاب ${fmt(u)} ريالاً وثمن مجلة ${fmt(w)} ريالاً. كم ثمنهما معاً (بالريال)؟`,u+w,.25)}
+  if(l===1){const n=r(2,6);return g===3?mkN(`كم دقيقة في ${n} ساعات؟`,n*60,pick([10,30,60])):mkN(`كم ساعة في ${n} أيام؟`,n*24,pick([2,4,12]))}
+  const S=r(1,10)*60+pick([0,15,30,45]);
+  if(l===2){const d=pick([30,45,60,90,120]);return mk(`تبدأ الحصة الساعة ${L(T(S))} وتستمر ${d} دقيقة. متى تنتهي؟`,T(S+d),sh([15,-15,30,-30,60]).slice(0,3).map(o=>T(S+d+o)))}
+  const d=r(11,48)*5;return mkN(`بدأ فيلم الساعة ${L(T(S))} وانتهى الساعة ${L(T(S+d))}. كم دقيقة استغرق؟`,d,5)};
+
+G.dat=(g,l)=>{const nm=sh(NM).slice(0,4).map(x=>x[0]),j=a=>L(a.join(' , '));
+  const dist=(lo,hi,n)=>sh(Array.from({length:hi-lo+1},(_,i)=>i+lo)).slice(0,n);
+  if(g===3){const v=dist(3,14,4),t=nm.map((n,i)=>`${n}: ${v[i]}`).join('، '),hd=`قرأ الطلاب كتباً كالآتي: ${t}.`,mx=Math.max(...v);
+    if(l===1)return mk(`${hd} من قرأ أكثر عدد من الكتب؟`,nm[v.indexOf(mx)],nm.filter((_,i)=>v[i]!==mx));
+    if(l===2)return mkN(`${hd} كم كتاباً قرأ الطلاب جميعاً؟`,v.reduce((s,x)=>s+x),2);
+    return mkN(`${hd} ما الفرق بين أكبر عدد وأصغر عدد من الكتب؟`,mx-Math.min(...v),1)}
+  if(g===4){const v=dist(10,60,4);
+    if(l===1)return mkN(`ما مجموع الأعداد: ${j(v)} ؟`,v.reduce((s,x)=>s+x),pick([1,10]));
+    if(l===2)return mkN(`ما المدى (أكبر قيمة − أصغر قيمة) للأعداد: ${j(v)} ؟`,Math.max(...v)-Math.min(...v),pick([1,5,10]));
+    return mk(`ما المنوال (القيمة الأكثر تكراراً) للأعداد: ${j(sh([...v,v[1]]))} ؟`,v[1],[v[0],v[2],v[3]])}
+  if(l<3){const n=l===1?4:5,avg=r(15,40),x=r(1,6),y=r(7,12),d=[x,y,-x,-y,0].slice(0,n),v=sh(d.map(e=>avg+e));
+    return mkN(`ما المتوسط الحسابي للأعداد: ${j(v)} ؟`,avg,pick([1,2]))}
+  const v=dist(5,50,5),s=[...v].sort((a,b)=>a-b);
+  return mk(`ما الوسيط للأعداد: ${j(v)} ؟`,s[2],[s[0],s[1],s[3],s[4]].filter(x=>x!==s[2]))};
+
+const TOP=[['all','شامل (كل الموضوعات)'],['add','الجمع والطرح'],['mul','الضرب والقسمة'],['place','القيمة المنزلية'],['cmp','المقارنة والترتيب'],['frac','الكسور'],['geo','الأشكال والمحيط والمساحة'],['mea','وحدات القياس'],['pat','الأنماط العددية'],['wrd','المسائل اللفظية'],['tim','الوقت والنقود'],['dat','البيانات والمتوسط']];
+//#END
+
+/* ---------- الحالة والحفظ ---------- */
+let cfg={g:3,tp:'all',lv:0,nt:2,tm:30,nq:10,snd:1,teams:[{n:'الصقور',c:'#ef4d5e'},{n:'النمور',c:'#14a99b'},{n:'النجوم',c:'#f2a900'},{n:'الأبطال',c:'#8b6cf0'}]},S=null,tmr;
+try{const d=JSON.parse(localStorage.getItem('mq'));if(d){Object.assign(cfg,d.cfg);S=d.S}}catch(e){}
+const save=()=>{try{localStorage.setItem('mq',JSON.stringify({cfg,S}))}catch(e){}};
+const show=id=>['setup','game','end'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
+
+function genQ(l){let q,key;
+  for(let i=0;i<80;i++){const tp=cfg.tp==='all'?pick(Object.keys(G)):cfg.tp;q=G[tp](cfg.g,l);key=q.q+'|'+[...q.o].sort().join();if(!S.used.includes(key))break}
+  S.used.push(key);return q}
+
+/* ---------- الأصوات والاحتفال ---------- */
+let AC;
+function tone(f,t,d,ty='sine',v=.15){if(!cfg.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),T=AC.currentTime+t;
+  o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.001,T+d);o.connect(g);g.connect(AC.destination);o.start(T);o.stop(T+d)}catch(e){}}
+const sOk=()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.25)),
+  sBad=()=>[300,220].forEach((f,i)=>tone(f,i*.2,.35,'sawtooth',.08)),
+  sWin=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.14,.3));
+function conf(n){for(let i=0;i<n;i++){const e=document.createElement('i');e.className='conf';
+  e.style.cssText=`left:${r(0,100)}vw;background:hsl(${r(0,360)} 90% 60%);animation-delay:${Math.random()}s;animation-duration:${2+Math.random()*2}s`;
+  document.body.append(e);setTimeout(()=>e.remove(),5500)}}
+
+/* ---------- الإعدادات ---------- */
+function fill(id,arr,val){const e=$('#'+id);e.innerHTML=arr.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');e.value=val}
+function teamsUI(){$('#teams').innerHTML=cfg.teams.slice(0,cfg.nt).map((t,i)=>
+  `<div class="teamrow"><input type="text" maxlength="14" value="${esc(t.n)}" aria-label="اسم الفريق ${i+1}" oninput="cfg.teams[${i}].n=this.value;save()"><input type="color" value="${t.c}" aria-label="لون الفريق ${i+1}" oninput="cfg.teams[${i}].c=this.value;save()"></div>`).join('')}
+function upd(){cfg.g=+$('#g').value;cfg.tp=$('#tp').value;cfg.lv=+$('#lv').value;const n=+$('#nt').value;if(n!==cfg.nt){cfg.nt=n;teamsUI()}
+  cfg.tm=+$('#tm').value;cfg.nq=+$('#nq').value;cfg.snd=$('#sn').checked?1:0;save()}
+function initSetup(){fill('g',[[3,'الصف الثالث الابتدائي'],[4,'الصف الرابع الابتدائي'],[5,'الصف الخامس الابتدائي']],cfg.g);
+  fill('tp',TOP,cfg.tp);fill('lv',[[0,'مختلط (يختار الفريق)'],[1,'سهل · 100 نقطة'],[2,'متوسط · 200 نقطة'],[3,'صعب · 300 نقطة']],cfg.lv);
+  fill('nt',[[2,'فريقان'],[3,'3 فرق'],[4,'4 فرق']],cfg.nt);fill('tm',[[20,'20 ثانية'],[30,'30 ثانية'],[45,'45 ثانية'],[60,'60 ثانية']],cfg.tm);
+  fill('nq',[5,10,15,20,30].map(n=>[n,n+' سؤالاً']),cfg.nq);$('#sn').checked=!!cfg.snd;teamsUI();
+  $('#resume').classList.toggle('hide',!(S&&S.ph&&S.ph!=='end'&&S.qi<cfg.nq));show('setup')}
+
+/* ---------- سير اللعبة ---------- */
+function start(){upd();S={teams:cfg.teams.slice(0,cfg.nt).map(t=>({n:t.n.trim()||'فريق',c:t.c,s:0})),cur:0,qi:0,used:[],ph:'pick'};show('game');go()}
+function resume(){show('game');go()}
+function go(){clearInterval(tmr);S.ph='pick';cfg.lv?startQ(cfg.lv):(save(),R())}
+function startQ(l){S.lv=l;S.pts=l*100;newQ()}
+function newQ(){clearInterval(tmr);S.q=genQ(S.lv);S.ph='ask';S.sel=null;S.end=Date.now()+cfg.tm*1000;S.lt=0;save();R();tmr=setInterval(tick,200)}
+function tick(){const l=Math.max(0,(S.end-Date.now())/1000),b=$('#bi'),t=$('#tl');if(!b)return;
+  b.style.width=l/cfg.tm*100+'%';t.textContent=Math.ceil(l);
+  if(l<=5){b.style.background='var(--bad)';const c=Math.ceil(l);if(l>0&&c!==S.lt){S.lt=c;tone(880,0,.08,'square',.05)}}
+  if(l<=0)ans(-1,'t')}
+function ans(i,why){if(S.ph!=='ask')return;clearInterval(tmr);const q=S.q,ok=i===q.a;S.sel=i;S.ph='done';S.qi++;S.ok=ok;
+  if(ok){S.teams[S.cur].s+=S.pts;S.msg=pick(['أحسنت!','رائع!','ممتاز!','بطل!'])+' +'+S.pts+' نقطة';sOk();conf(40)}
+  else{S.msg=(why==='t'?'انتهى الوقت! ':why==='p'?'تم تخطي الدور. ':pick(['حاول مرة أخرى!','لا بأس!'])+' ')+'الإجابة الصحيحة: '+q.o[q.a];if(why!=='p')sBad()}
+  save();R()}
+const skip=()=>newQ(),pass=()=>ans(-2,'p');
+function nxt(){S.cur=(S.cur+1)%S.teams.length;S.qi>=cfg.nq?fin():go()}
+function resetPts(){if(confirm('هل تريد إعادة ضبط نقاط جميع الفرق؟')){S.teams.forEach(t=>t.s=0);save();R()}}
+function home(){if(confirm('العودة إلى القائمة الرئيسية؟ سيُحفظ تقدّمك الحالي.')){clearInterval(tmr);initSetup()}}
+function togSnd(){cfg.snd=cfg.snd?0:1;$('#sb2').textContent=cfg.snd?'🔊':'🔇';save()}
+function fs(){document.documentElement.classList.toggle('big');
+  if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}
+
+function R(){const T=S.teams,c=T[S.cur],done=S.ph==='done';
+  $('#sb2').textContent=cfg.snd?'🔊':'🔇';
+  $('#sb').innerHTML=T.map((t,i)=>`<div class="chip ${i===S.cur?'on':''}" style="background:${t.c}">${esc(t.n)}<b>${t.s}</b></div>`).join('');
+  $('#prog').textContent=`السؤال ${Math.min(S.qi+(done?0:1),cfg.nq)} من ${cfg.nq}`;
+  let h='';
+  if(S.ph==='pick')h=`<div class="msg" style="color:${c.c}">دور فريق ${esc(c.n)}</div><div class="msg" style="font-size:1.2rem">اختاروا مستوى السؤال</div>
+    <div class="row"><button class="lvb lv1" onclick="startQ(1)">سهل<br>100</button><button class="lvb lv2" onclick="startQ(2)">متوسط<br>200</button><button class="lvb lv3" onclick="startQ(3)">صعب<br>300</button></div>`;
+  else{const q=S.q;
+    h=`<div class="top"><span class="pts">⭐ ${S.pts} نقطة</span><b style="color:${c.c};font-size:1.3rem">فريق ${esc(c.n)}</b>${done?'':`<span class="pts" id="tl" style="background:#e8e6fa">${cfg.tm}</span>`}</div>
+    ${done?'':'<div class="bar" style="margin-top:.7rem"><i id="bi"></i></div>'}
+    <div class="q">${esc(q.q)}</div>
+    <div class="opts">${q.o.map((o,i)=>`<button class="opt ${done?(i===q.a?'ok':i===S.sel?'no':''):''}" ${done?'disabled':''} onclick="ans(${i})">${esc(o)}</button>`).join('')}</div>`;
+    h+=done?`<div class="msg" style="color:${S.ok?'var(--ok)':'var(--bad)'}">${esc(S.msg)}</div><div class="row"><button class="go" onclick="nxt()">${S.qi>=cfg.nq?'عرض النتيجة 🏆':'الفريق التالي ▶'}</button></div>`
+      :`<div class="row"><button class="sec" onclick="skip()">🔄 سؤال آخر</button><button class="sec" onclick="pass()">⏭ انتقال الدور للفريق التالي</button></div>`}
+  const e=$('#card');e.innerHTML=h}
+
+function fin(){clearInterval(tmr);S.ph='end';save();show('end');
+  const t=[...S.teams].sort((a,b)=>b.s-a.s),top=t[0].s,w=t.filter(x=>x.s===top);
+  $('#endc').innerHTML=`<div style="font-size:4.5rem">🏆</div><h1 style="color:var(--ink);margin:0">${w.length>1?'تعادل رائع!':'الفريق الفائز'}</h1>
+   <div class="msg" style="font-size:2.4rem;color:${w[0].c}">${w.map(x=>esc(x.n)).join(' و ')}</div><div class="msg">🎉 مبارك! 🎉</div>
+   <div style="margin-top:1rem">${t.map((x,i)=>`<div class="rank" style="background:${x.c}">${['🥇','🥈','🥉','4️⃣'][i]} ${esc(x.n)}<span>${x.s} نقطة</span></div>`).join('')}</div>
+   <div class="row"><button class="go" onclick="start()">🔁 إعادة اللعب</button><button class="sec" onclick="initSetup()">🏠 القائمة الرئيسية</button></div>`;
+  sWin();conf(160);setTimeout(()=>conf(80),1500)}
+
+/* خلفية رمزية */
+['+','−','×','÷','π','=','٣','٧','½'].forEach((s,i)=>{const e=document.createElement('span');e.className='sym';e.textContent=s;
+  e.style.cssText=`left:${i*11+2}%;animation-delay:-${i*1.8}s;animation-duration:${14+i*2}s`;document.body.append(e)});
+initSetup();
+</script>
+</body>
+</html>
