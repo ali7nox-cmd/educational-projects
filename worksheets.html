@@ -166,7 +166,7 @@
 
     .worksheets-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,310px), 1fr));
       gap: 24px;
     }
 
@@ -292,7 +292,7 @@
 <body>
 
   <header class="main-header">
-    <h1 class="brand-title">العبود <span>للتعليم</span></h1>
+    <img src="logo.jpg" alt="شعار العبود للتعليم" width="64" height="64" style="object-fit:contain;border-radius:12px;margin-bottom:8px"><h1 class="brand-title">العبود <span>للتعليم</span></h1>
     <p class="brand-subtitle">مبادرات وأدوات تعليمية مبتكرة لدعم طلاب التربية الفكرية</p>
     <div class="nav-links">
       <a href="index.html">🏠 العودة للصفحة الرئيسية</a>
@@ -307,7 +307,7 @@
 
     <div class="filter-controls">
       <div class="search-box">
-        <input type="text" id="worksheetSearch" class="search-input" placeholder="🔍 ابحث باسم ورقة العمل أو المهارة..." onkeyup="filterWorksheets()">
+        <input type="text" id="worksheetSearch" class="search-input" placeholder="🔍 ابحث باسم ورقة العمل أو المهارة..." oninput="filterWorksheets()">
       </div>
       <div class="filter-buttons">
         <button class="filter-btn active" onclick="setCategory('all', this)">الكل</button>
@@ -315,7 +315,9 @@
         <button class="filter-btn" onclick="setCategory('لغتي', this)">لغتي</button>
         <button class="filter-btn" onclick="setCategory('العلوم', this)">العلوم</button>
         <button class="filter-btn" onclick="setCategory('المهارات الحياتية', this)">المهارات الحياتية</button>
-      </div>
+      <button class="filter-btn" onclick="setCategory('التربية الإسلامية', this)">التربية الإسلامية</button>
+<button class="filter-btn" onclick="setCategory('المهارات الإدراكية', this)">المهارات الإدراكية</button>
+<button class="filter-btn" onclick="setCategory('التهيئة للكتابة', this)">التهيئة للكتابة</button></div>
     </div>
 
     <div class="worksheets-grid" id="worksheetsGrid">
@@ -346,7 +348,21 @@
         </div>
       </div>
 
-      <div id="noResultsMessage" class="no-results">لا توجد أوراق عمل مطابقة لبحثك حالياً.</div>
+      <div class="worksheet-card" data-category="الرياضيات"><div><span class="card-badge">الرياضيات</span><h3 class="card-title">الأعداد والعد</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1g_0sZR0cfYzbAmi-L8rtec13N0ixxprd" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="الرياضيات"><div><span class="card-badge">الرياضيات</span><h3 class="card-title">الأشكال الهندسية</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1WYyr0auwFwkOBEhp3am2ec2i7tG-Shyr" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="الرياضيات"><div><span class="card-badge">الرياضيات</span><h3 class="card-title">الأنماط</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1w235z_LvQaQWzbUN-wDcKi4XQHBg3jGW" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="الرياضيات"><div><span class="card-badge">الرياضيات</span><h3 class="card-title">الجمع والطرح</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1HeHRkDyYOiNQ23l0aDSPljWzvaeJEbSJ" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="الرياضيات"><div><span class="card-badge">الرياضيات</span><h3 class="card-title">المقارنة والمفاهيم المكانية</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1xjMUjToeTFQhoPmsWwCyUrILAlRYuxax" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="لغتي"><div><span class="card-badge">لغتي</span><h3 class="card-title">الحروف الهجائية</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1VeI8lyIDS7ZlHDKJ3geMHVU25UO2Btrb" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="لغتي"><div><span class="card-badge">لغتي</span><h3 class="card-title">قراءة الكلمات وكتابتها</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1GioGlcAhQt3_e-CXn5bMPIddTIN6sEjp" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="العلوم"><div><span class="card-badge">العلوم</span><h3 class="card-title">غذاء الحيوانات</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1g-UP41wkXghdJ5WFk9kWnEpiRdZaKXku" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="التربية الإسلامية"><div><span class="card-badge">التربية الإسلامية</span><h3 class="card-title">الحج</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1bfLpsIufE0eyDcxtc1SJuLmf6BbRBV92" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="التربية الإسلامية"><div><span class="card-badge">التربية الإسلامية</span><h3 class="card-title">السيرة النبوية</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1B4OwiHP_akYPSyVTuUg3900gJgvSid8R" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="التربية الإسلامية"><div><span class="card-badge">التربية الإسلامية</span><h3 class="card-title">المناسبات</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1S4gnnbjertZSaM68EkauqzefsYH2Bp4z" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="التربية الإسلامية"><div><span class="card-badge">التربية الإسلامية</span><h3 class="card-title">ذكر الله</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1-ji6cybgTtoc0zdbR29NQEm-wNSKVyAc" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="المهارات الإدراكية"><div><span class="card-badge">المهارات الإدراكية</span><h3 class="card-title">المطابقة</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1ry7Cv28USKleIW9fUZ0nXovgTBQgzvxz" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div class="worksheet-card" data-category="التهيئة للكتابة"><div><span class="card-badge">التهيئة للكتابة</span><h3 class="card-title">مسارات القلم</h3><p class="card-desc">أوراق عمل PDF مستقلة للمعاينة والتحميل والطباعة.</p></div><div class="card-actions"><a class="btn-preview" href="https://drive.google.com/drive/folders/1TplKQQnzUOk3FzExM4Wz1KV-Kqul9un_" target="_blank" rel="noopener noreferrer">عرض أوراق المهارة</a></div></div>
+<div id="noResultsMessage" class="no-results">لا توجد أوراق عمل مطابقة لبحثك حالياً.</div>
     </div>
   </main>
 
