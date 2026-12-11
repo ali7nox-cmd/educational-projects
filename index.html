@@ -600,6 +600,49 @@
    .hero .edu-route-card{color:var(--navy)}
  @media(max-width:650px){.edu-dock a{font-size:.72rem;gap:2px}.edu-dock{padding-inline:5px}.edu-dock-inner{gap:3px}}
 </style>
+<style id="edu-interface-refinement">
+#home.edu-welcome{background:transparent;color:var(--navy);overflow:visible;padding:clamp(20px,4vw,50px) 0 26px;}
+#home.edu-welcome::before,#home.edu-welcome::after{display:none}
+.edu-welcome-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,.95fr);gap:clamp(16px,2.4vw,28px);align-items:stretch}
+.edu-welcome-story{isolation:isolate;overflow:hidden;position:relative;min-height:420px;padding:clamp(26px,4.4vw,54px);border-radius:28px;background:radial-gradient(ellipse at 8% 100%,#17566b 0%,transparent 64%),linear-gradient(136deg,#102b46,#183d5d);color:#fff;display:flex;align-items:flex-start;box-shadow:0 14px 28px #102b4617}
+.edu-welcome-copy{position:relative;z-index:1}
+#home .edu-welcome-story .eyebrow{font-size:.86rem;color:#fae0a5;border-color:#f2ca7961;padding:4px 12px}
+#home .edu-welcome-story h1{font-size:clamp(2.7rem,5.4vw,4.55rem);line-height:1.16;margin:24px 0 14px;}
+.edu-welcome-story h1 em{font-style:normal;color:#90e7db}
+#home .edu-welcome-story p{font-size:1.02rem;line-height:1.75;margin:0;color:#edf7fb;max-width:23ch}
+.edu-welcome-art{position:absolute;inset-inline-end:-15px;bottom:-26px;width:min(62%,350px);pointer-events:none;z-index:-1;}
+.edu-entry-panel{background:#fff;border-radius:28px;padding:clamp(18px,3vw,34px);border:1px solid #dce6ec;box-shadow:0 12px 30px #102b460c;align-content:center}
+.edu-entry-heading{position:static;background:transparent;backdrop-filter:none;border:0;margin:0 0 15px}
+.edu-entry-heading span{color:#08706b;font-weight:900;font-size:.87rem}
+.edu-entry-heading h2{font-size:clamp(1.5rem,3.5vw,2.12rem);line-height:1.3;margin:3px 0 0;color:var(--navy)}
+.edu-entry-grid{display:grid;gap:10px}
+.edu-entry{display:grid;min-height:72px;grid-template-columns:45px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:10px 12px;background:#f5f8fb;border:1px solid #e1eaf0;border-radius:15px;color:var(--navy);transition:background .18s,border-color .18s;}
+.edu-entry:hover{background:#eaf6f4;border-color:#7bc9c2}
+.edu-entry-icon{width:45px;height:45px;display:grid;place-items:center;background:#daf1ef;border-radius:12px;color:#0b6b68}
+.edu-entry-student .edu-entry-icon{background:#e5edf8;color:#214e78}
+.edu-entry-family .edu-entry-icon{background:#f8ecd2;color:#73531a}
+.edu-entry-copy strong,.edu-entry-copy small{display:block;line-height:1.5}
+.edu-entry-copy strong{font-size:1.1rem;font-weight:900}
+.edu-entry-copy small{font-size:.86rem;font-weight:650;color:#465e72}
+.edu-entry-chevron{width:17px;height:17px;color:#536d81}
+.edu-nav-top .links a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:740px){
+  #home.edu-welcome{padding:14px 0 22px;}
+  .edu-welcome-grid{grid-template-columns:1fr;gap:12px}
+  .edu-welcome-story{min-height:0;padding:22px 20px 20px;border-radius:21px}
+  #home .edu-welcome-story h1{font-size:clamp(2.05rem,8.75vw,3.3rem);margin:12px 0 7px;line-height:1.15}
+  #home .edu-welcome-story p{font-size:.95rem;max-width:25ch}
+  .edu-welcome-art{width:51%;opacity:.38;inset-inline-end:-17px;bottom:-22px}
+  .edu-entry-panel{border-radius:20px;padding:13px}
+  .edu-entry-heading{margin-block-end:8px;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+  .edu-entry-heading h2{order:-1}
+  .edu-entry-grid{gap:7px}
+  .edu-entry{min-height:60px;padding:6px 9px;grid-template-columns:39px minmax(0,1fr) 16px;gap:9px}
+  .edu-entry-icon{width:39px;height:39px}
+  .edu-entry-copy strong{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.edu-entry{transition:none}}
+</style>
 </head>
 
 <body>
@@ -632,16 +675,31 @@
     </nav>
 
     <!-- الواجهة الرئيسية -->
-    <section class="hero" id="home">
-      <div class="container">
-        <div class="hero-inner">
-
-          <span class="eyebrow">التربية الخاصة • التربية الفكرية</span>
-
-          <h1>العبود للتعليم</h1>
-
-          <p>تعليم يصنع الفرص. موارد وألعاب وأنشطة في التربية الخاصة والتربية الفكرية.</p>
-          <p class="edu-note">اختر مسارك من الشريط السفلي: المعلم، الطالب، أو ولي الأمر.</p>
+    <section class="hero edu-welcome" id="home" aria-labelledby="edu-welcome-title">
+      <div class="container edu-welcome-grid">
+        <div class="edu-welcome-story">
+          <div class="edu-welcome-copy">
+            <span class="eyebrow">التربية الخاصة · التربية الفكرية</span>
+            <h1 id="edu-welcome-title">تعليم يصنع<br> <em>الفرص.</em></h1>
+            <p>موارد واضحة وعملية للمعلم والطالب والأسرة، في الصف وفي البيت.</p>
+          </div>
+          <svg class="edu-welcome-art" viewBox="0 0 360 260" fill="none" aria-hidden="true">
+            <circle cx="176" cy="129" r="93" stroke="#8cb0c9" stroke-opacity=".35"/>
+            <circle cx="176" cy="129" r="122" stroke="#8cb0c9" stroke-opacity=".20"/>
+            <path d="M32 204h283M79 245h211M49 43h260" stroke="#89aabe" stroke-opacity=".18"/>
+            <path d="M176 185c-28-27-56-34-94-32v-72c40-1 69 9 94 32 25-23 54-33 94-32v72c-38-2-66 5-94 32Z" fill="#163d58" stroke="#75dfd3" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M176 114v70M102 104c24 1 43 7 57 18m-57 3c24 1 43 7 57 18m91-39c-24 1-43 7-57 18m57 3c-24 1-43 7-57 18" stroke="#75dfd3" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+            <path d="M285 46h24m-12-12v24M52 173h18m-9-9v18" stroke="#f4c56a" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="219" cy="49" r="4" fill="#f4c56a"/><circle cx="289" cy="163" r="4" fill="#75dfd3"/><circle cx="105" cy="208" r="4" fill="#f4c56a"/>
+          </svg>
+        </div>
+        <div class="edu-entry-panel">
+          <header class="edu-entry-heading"><span>ابدأ من هنا</span><h2>اختر مسارك</h2></header>
+          <nav class="edu-entry-grid" aria-label="اختر مسارك">
+            <a class="edu-entry edu-entry-teacher" href="#teacher" data-edu-role="teacher"><span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v16h14V4h-3M9 15l2 2 4-4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg></span><span class="edu-entry-copy"><strong>معلم</strong><small>الخطة الفردية وأوراق العمل</small></span><svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a>
+<a class="edu-entry edu-entry-student" href="#student" data-edu-role="student"><span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v6"/></svg></span><span class="edu-entry-copy"><strong>طالب</strong><small>ألعاب ومسابقات وأنشطة</small></span><svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a>
+<a class="edu-entry edu-entry-family" href="#family" data-edu-role="family"><span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg></span><span class="edu-entry-copy"><strong>ولي أمر</strong><small>مهارات وتمارين للتعلّم في البيت</small></span><svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a>
+          </nav>
         </div>
       </div>
     </section>
