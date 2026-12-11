@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./app-icon-192.png">
+  <link rel="apple-touch-icon" href="./app-icon-192.png">
   <meta name="theme-color" content="#102b46">
   <meta name="description" content="العبود للتعليم: أدوات للمعلم، ألعاب تعليمية، أنشطة تفاعلية وموارد في التربية الخاصة والتربية الفكرية.">
   <title>العبود للتعليم | تعليم يصنع الفرص</title>
@@ -643,6 +646,11 @@
 }
 @media(prefers-reduced-motion:reduce){.edu-entry{transition:none}}
 </style>
+<style>
+.edu-app-help{width:min(100% - 28px,480px);border:1px solid var(--line);border-radius:18px;color:var(--ink);padding:20px;box-shadow:var(--shadow)}
+.edu-app-help::backdrop{background:#102b46b9}.edu-app-help h2{margin:0;color:var(--navy);font-size:1.3rem}.edu-app-help ol{padding-inline-start:21px}.edu-app-help li{margin-block:6px}.edu-app-help .btn{background:var(--navy);color:#fff;height:44px}
+.edu-app-footer{border:1px solid #e9c777;background:#fff5dc;border-radius:12px;display:inline-flex;color:#102b46;align-items:center;min-height:44px;padding:6px 15px;font:800 .9rem Cairo,Tahoma,sans-serif;margin-bottom:6px}.edu-app-footer[hidden]{display:none}
+</style>
 </head>
 
 <body>
@@ -1207,7 +1215,15 @@
     </section>
   </div>
 
+  <dialog id="edu-app-help" class="edu-app-help" aria-labelledby="edu-app-heading"><h2 id="edu-app-heading">ثبّت العبود للتعليم</h2>
+    <p>خلّ الموقع على شاشة جوالك وافتحه من أيقونته.</p>
+    <ol><li><strong>أندرويد:</strong> افتحه في Chrome. من قائمة ⋮ اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».</li><li><strong>آيفون:</strong> افتحه في Safari. من المشاركة اختر «إضافة إلى الشاشة الرئيسية».</li></ol>
+    <p>تظل صفحات الموقع والموارد الخارجية بحاجة إلى الإنترنت.</p>
+    <form method="dialog"><button class="btn">تم</button></form>
+  </dialog>
   <footer>
+    <button id="edu-app-install" class="edu-app-footer" type="button" hidden>ثبّت العبود للتعليم</button>
+    <br>
     © 2026 العبود للتعليم — جميع الحقوق محفوظة
   </footer>
 
@@ -1278,6 +1294,22 @@
       window.addEventListener('hashchange',onNavigation);
       document.body.classList.add('edu-enhanced');
       render(current());
+    })();
+    (() => {
+      const button=document.getElementById('edu-app-install');
+      const help=document.getElementById('edu-app-help');
+      const appMode=window.matchMedia('(display-mode: standalone)');
+      let installPrompt=null;
+      const sync=()=>{button.hidden=appMode.matches||navigator.standalone===true;};
+      sync();appMode.addEventListener?.('change',sync);
+      window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
+      window.addEventListener('appinstalled',()=>{installPrompt=null;button.hidden=true;});
+      button.addEventListener('click',async()=>{
+        const prompt=installPrompt;
+        if(!prompt){help.showModal();return;}
+        installPrompt=null;
+        try{await prompt.prompt();}catch(_){help.showModal();}
+      });
     })();
   </script>
 </body>
