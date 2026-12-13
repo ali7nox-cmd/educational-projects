@@ -10,26 +10,79 @@
 <div id="grid"></div></div>
 <div id="lesson" hidden><div class="row"><button id="back">كل المهارات</button><small id="counter"></small><button id="read">اسمع ◖</button></div><div class="bar"><div id="fill"></div></div>
 <h2 id="prompt"></h2><div id="demo"></div><div id="options"></div><div id="feedback" role="status"></div><div class="row" id="actions"></div></div>
-<small id="note" role="status"></small><details><summary>إعدادات الصوت</summary><p><small id="current"></small></p><div class="row"><select id="voices" aria-label="الصوت العربي"></select><select id="rate" aria-label="سرعة القراءة"><option value=".85">واضح وهادئ</option><option value=".7">أبطأ</option><option value="1">عادي</option></select><button id="test">تجربة الصوت</button></div><small>تختلف الأصوات حسب الجهاز. نعطي الأولوية لصوت حامد السعودي عند توفره.</small></details>
+<details id="prefs" style="margin:18px auto;background:white;color:#123454;border:1px solid #c6d9e3;padding:14px;text-align:center;border-radius:16px;max-width:680px">
+<summary style="cursor:pointer;font-weight:bold">الصوت والانتقال التلقائي</summary>
+<style>#prefs label,#prefs small{display:block;margin:10px auto}#prefs select,#prefs button{max-width:100%;font:inherit;background:white;color:#103450;border:1px solid #bcd4dc;padding:8px;border-radius:12px;min-height:44px}#prefs input{width:21px;height:21px;vertical-align:middle;accent-color:teal}#prefs input[type=file]{width:100%;height:auto}</style>
+<label><input type="checkbox" id="autoGo"> الانتقال تلقائيًا بعد النجاح</label>
+<label><input type="checkbox" id="bells"> نغمات التشجيع</label>
+<label>صوت القراءة <select id="speaker"></select></label>
+<small id="voiceInfo"></small><select id="speed" aria-label="سرعة النطق"><option value=".92">هادئ</option><option value=".78">أبطأ</option><option value="1">عادي</option></select>
+<button id="listenTry">تجربة الصوت</button>
+<details><summary style="cursor:pointer;margin-top:12px">استخدام تسجيل بشري من الجهاز</summary>
+<small>اختر تسجيلًا قصيرًا للتشجيع أو لقراءة السؤال المعروض. يُحفظ في هذا المتصفح فقط ويُستخدم بدل النطق الآلي للنص نفسه.</small>
+<select id="clipType" aria-label="نوع التسجيل"><option value="praise">تشجيع عند الإجابة الصحيحة</option><option value="question">قراءة السؤال الحالي</option></select>
+<small id="clipName"></small><input type="file" id="audioFile" accept="audio/*" aria-label="إضافة ملف صوتي"><button id="playClip">سماع التسجيل</button> <button id="removeClip">حذف التسجيل</button>
+<small id="clipStatus" role="status"></small></details></details><small id="voiceError" role="status" style="display:block;text-align:center"></small>
 <footer>إعداد أ. علي العبود • Ali7nox</footer></main>
 <script>
-const $=id=>document.getElementById(id),num=n=>n.toLocaleString('ar-SA'),tts=window.speechSynthesis
-let voices=[],mode='auto',talk=0
-try{mode=localStorage.getItem('alaboodVoice')||'auto'}catch(e){}
-function selected(){return voices.find(v=>v.name===mode)||voices[0]}
-function voiceList(){
- const rank=v=>/hamed|حامد/i.test(v.name)?0:/ar[-_]sa/i.test(v.lang)?(/naayf|نايف|\bmale\b/i.test(v.name)?1:2):3
- voices=(tts?tts.getVoices():[]).filter(v=>/^ar\b|^ar_/i.test(v.lang)).sort((a,b)=>rank(a)-rank(b))
- let s=$('voices');s.innerHTML='';s.add(new Option('اختيار تلقائي','auto'));voices.forEach(v=>s.add(new Option(v.name+' • '+v.lang,v.name)));s.add(new Option('بدون صوت','off'));s.value=voices.some(v=>v.name===mode)||mode==='off'?mode:'auto'
- $('current').textContent=mode==='off'?'الصوت متوقف':selected()?'الصوت المختار: '+selected().name:'لم يعرض الجهاز قائمة أصوات عربية. جرّب النطق الافتراضي.'
+const $=id=>document.getElementById(id),num=n=>n.toLocaleString('ar-SA');
+if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent="";this.append(...nodes)};
+const coach=(()=>{
+const by=id=>document.getElementById(id),synth=window.speechSynthesis
+const read=(k,d)=>{try{return localStorage.getItem('edu-'+k)||d}catch(e){return d}}
+const save=(k,v)=>{try{localStorage.setItem('edu-'+k,v)}catch(e){}}
+let timer,ctx,voices=[],audio,url,token=0,question='',db,mode=read('voice','auto')
+function cancel(){clearTimeout(timer)}
+function stop(){token++;if(synth)synth.cancel();if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=null}by('voiceError').textContent=''}
+function clear(){cancel();stop();setText('')}
+function next(fn,delay=1650){cancel();if(by('autoGo').checked)timer=setTimeout(fn,delay)}
+for(const id of ['autoGo','bells']){const b=by(id);b.checked=read(id,'yes')==='yes';b.onchange=()=>{save(id,b.checked?'yes':'no');if(id==='autoGo')cancel()}}
+by('speed').value=read('rate','.92');by('speed').onchange=e=>save('rate',e.target.value)
+function chosen(){return voices.find(v=>v.name===mode)||voices[0]}
+function list(){
+const rank=v=>/zariyah|زارية/i.test(v.name)?0:/hamed|حامد/i.test(v.name)?1:/^ar[-_]sa/i.test(v.lang)?2:3
+voices=(synth?synth.getVoices():[]).filter(v=>/^ar([-_]|$)/i.test(v.lang)).sort((a,b)=>rank(a)-rank(b))
+let b=by('speaker');b.innerHTML='';b.add(new Option('تلقائي • أولوية للسعودي','auto'));voices.forEach(v=>b.add(new Option(v.name+' · '+v.lang,v.name)));b.add(new Option('بدون قراءة صوتية','off'));b.value=mode==='off'||voices.some(v=>v.name===mode)?mode:'auto'
+by('voiceInfo').textContent=mode==='off'?'القراءة متوقفة':chosen()?'صوت آلي من الجهاز: '+chosen().name+' · '+chosen().lang:'لم يظهر صوت عربي محدد. سيُجرّب صوت الجهاز الافتراضي.'
 }
-if(tts)tts.onvoiceschanged=voiceList;voiceList()
-function stop(){talk++;if(tts)tts.cancel();$('note').textContent=''}
-function say(text){stop();if(mode==='off')return;let token=talk;function fail(){if(token===talk)$('note').textContent='تعذّر النطق. جرّب صوتًا عربيًا آخر من الإعدادات.'}
-try{let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(selected()){u.voice=selected();u.lang=u.voice.lang}u.rate=+$('rate').value;u.onerror=fail;tts.speak(u)}catch(e){fail()}}
-$('voices').onchange=e=>{mode=e.target.value;try{localStorage.setItem('alaboodVoice',mode)}catch(e){}stop();voiceList();if(mode!=='off')$('test').click()}
-$('test').onclick=()=>say('أهلًا بك في العبود للتعليم. اختر الكرة القريبة من البيت.')
-$('read').onclick=()=>{if(mode==='off')$('note').textContent='فعّل الصوت من الإعدادات.';else say($('prompt').textContent)}
+if(synth)synth.onvoiceschanged=list;list()
+by('speaker').onchange=e=>{mode=e.target.value;save('voice',mode);stop();list();if(mode!=='off')by('listenTry').click()}
+function init(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch(e){}}
+document.addEventListener('click',()=>{if(by('bells').checked)init()},true)
+function reward(i){
+stop()
+if(by('bells').checked&&ctx)try{
+let notes=i===5?[523,659,784,1047,1319]:[[523,659,784],[659,784,988],[587,740,880,1175]][i%3]
+notes.forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.44)})
+}catch(e){}
+if(mode!=='off')play('praise',token,()=>{})
+}
+function storeClip(key,op,data){return new Promise((resolve,reject)=>{
+function run(){try{const tx=db.transaction('clips',op==='get'?'readonly':'readwrite'),s=tx.objectStore('clips'),r=op==='put'?s.put(data,key):s[op](key);tx.oncomplete=()=>resolve(r.result);tx.onabort=tx.onerror=reject}catch(e){reject(e)}}
+if(db)return run()
+let req=indexedDB.open('alabood-recordings',1);req.onupgradeneeded=()=>req.result.createObjectStore('clips');req.onerror=reject;req.onsuccess=()=>{db=req.result;run()}
+})}
+function key(){return by('clipType').value==='praise'?'praise':question?'q:'+question:''}
+function setText(t){question=t;by('clipName').textContent=by('clipType').value==='praise'?'مثال: أحسنت يا بطل':question||'افتح سؤالًا أولًا';by('clipStatus').textContent='';by('audioFile').disabled=!key()}
+by('clipType').onchange=()=>setText(question);setText('')
+by('audioFile').onchange=async e=>{const f=e.target.files[0],k=key();e.target.value='';if(!k||!f)return;try{if(f.size>5000000||!f.type.startsWith('audio/'))throw Error();await storeClip(k,'put',f);by('clipStatus').textContent='حُفظ التسجيل على هذا الجهاز.'}catch(e){by('clipStatus').textContent='تعذّر الحفظ. اختر ملفًا صوتيًا أقل من ٥ ميغابايت.'}}
+by('removeClip').onclick=async()=>{if(!key())return;stop();try{await storeClip(key(),'delete');by('clipStatus').textContent='تم حذف التسجيل.'}catch(e){by('clipStatus').textContent='تعذّر الحذف.'}}
+async function play(k,n,fallback){try{let blob=await storeClip(k,'get');if(token!==n)return;if(!blob)return fallback();url=URL.createObjectURL(blob);audio=new Audio(url);await audio.play()}catch(e){if(token===n)fallback()}}
+by('playClip').onclick=()=>{stop();play(key(),token,()=>by('clipStatus').textContent='لا يوجد تسجيل قابل للتشغيل.')}
+function speak(text){
+stop();if(mode==='off')return
+const n=token
+function fail(){if(n===token)by('voiceError').textContent='تعذّرت القراءة. جرّب صوتًا آخر من الإعدادات.'}
+function fallback(){try{let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(chosen()){u.voice=chosen();u.lang=u.voice.lang}u.rate=+by('speed').value;u.onerror=fail;synth.speak(u)}catch(e){fail()}}
+if(text===question)play('q:'+text,n,fallback);else fallback()
+}
+by('listenTry').onclick=()=>speak('أهلًا بك في العبود للتعليم. اختَر الكرة القريبة من البيت.')
+window.addEventListener('pagehide',()=>{cancel();stop()})
+return {cancel,clear,stop,next,reward,setText,speak}
+})()
+;
+const say=coach.speak,stop=coach.stop
+$('read').onclick=()=>say($('prompt').textContent)
 const bg=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#90d9ff"/><stop offset="1" stop-color="#effcff"/></linearGradient><radialGradient id="red" cx=".3" cy=".2" r=".8"><stop stop-color="#ff8b60"/><stop offset="1" stop-color="#d02335"/></radialGradient></defs><rect width="900" height="380" fill="url(#sky)"/><circle cx="97" cy="72" r="40" fill="#fff5ac" stroke="#ffdb63" stroke-width="9"/><path fill="white" d="M246 89q-33-41 18-46q23-60 76-13q43-6 45 26q38 5 20 33Z"/><path fill="#99dcac" d="M0 202Q115 90 310 197Q440 102 690 183L900 103V380H0"/><path fill="#77c892" d="M0 201Q350 142 900 209V380H0"/><path fill="#ffedc5" d="M0 237H900V352H0Z"/><path fill="#edcf99" d="M0 346H900V353H0Z"/>`;
 const house=`<g stroke="#703f3c" stroke-width="6" stroke-linejoin="round"><path fill="#fff2d1" d="M686 136L779 56L872 136V289H686Z"/><path fill="#ee6446" d="M655 144L779 33L897 144L878 159L779 74L673 159Z"/><path fill="#a65b38" d="M701 289V202a33 33 0 0 1 66 0V289Z"/><circle cx="752" cy="239" r="6" fill="#ffd967" stroke="none"/><rect x="790" y="175" width="61" height="64" rx="7" fill="#73d5ed"/><path d="M820 176V239M790 207H851M779 111v24" stroke-width="5"/><circle cx="779" cy="128" r="16" fill="#ffcf59"/></g>`;
 const boy=`<g stroke-linecap="round" stroke-width="20" stroke="#233b69"><path class="leg back" d="M-10-46L-14-9h9"/><path class="leg" d="M10-46L14-9h10"/></g><rect x="-31" y="-107" width="63" height="69" rx="19" fill="#00887f"/><path d="M-15-90l-12 32" stroke="#ffbb84" stroke-width="16" stroke-linecap="round"/><circle cy="-141" r="47" fill="#ffbf8d"/><path fill="#382739" d="M-44-114Q-73-184-18-192Q33-214 50-165Q30-153 0-167L-27-141L-29-119Z"/><circle cx="-35" cy="-130" r="12" fill="#ffbb84"/><ellipse cx="20" cy="-140" rx="5" ry="8" fill="#302339"/><path d="M14-120q10 12 21-1" fill="none" stroke="#8d3e31" stroke-width="5" stroke-linecap="round"/>`;
@@ -64,16 +117,22 @@ if(j>=5){if(j===7)pool=[1,2,3,4,5,6].slice(0,[3,4,6][l]);else pool=pool.slice(0,
 return {text,item,ans,values:j?shuffle(values):values}
 }
 function action(label,fn,secondary=false){let b=document.createElement('button');b.textContent=label;b.className=secondary?'':'primary';b.onclick=fn;$('actions').append(b)}
-function clean(){clearTimeout(demoTimer);stop();for(let id of ['actions','feedback','options','demo'])$(id).textContent='';$('options').hidden=true}
+function clean(){coach.clear();clearTimeout(demoTimer);stop();for(let id of ['actions','feedback','options','demo'])$(id).textContent='';$('options').hidden=true}
 function start(j){clean();k=j;index=wrong=0;questions=shuffle(Array.from({length:6},(_,i)=>make(j,level,i)));$('home').hidden=true;$('lesson').hidden=false;window.scrollTo(0,0);if(k)return show();$('counter').textContent='شاهد المثال';$('fill').style.width='0%';demo(false);action('قريب',()=>demo(false),true);action('بعيد',()=>demo(true),true);action('ابدأ الأسئلة',show)}
-function demo(f){clearTimeout(demoTimer);stop();let x=f?100:560;$('prompt').textContent=f?'الولد يبتعد عن البيت':'الولد يقترب من البيت';say($('prompt').textContent);$('demo').innerHTML=svg(bg+house+'<g transform="translate(0 294)"><g class="walk" style="--a:'+(660-x)+'px;--b:'+x+'px;transform:translateX('+x+'px)">'+group(0,0,1,'<g transform="scale('+(f?-1:1)+' 1)">'+boy+'</g>')+'</g></g>',900,380);demoTimer=setTimeout(()=>{$('prompt').textContent=f?'الولد بعيد عن البيت':'الولد قريب من البيت';say($('prompt').textContent)},2350)}
-function show(){clean();locked=missed=false;$('fill').style.width=100*index/6+'%';$('counter').textContent=labels[k]+' • '+num(index)+' / ٦'
-if(index===6){$('prompt').textContent='أحسنت! أكملت المهارة';$('feedback').textContent='إجابات صحيحة من أول محاولة: '+num(6-wrong)+' من ٦';say($('prompt').textContent);action('أعد التدريب',()=>start(k));if(level<2)action('المستوى التالي',()=>{setLevel(level+1);start(k)},true);return}
-let q=questions[index],area=$('options');area.hidden=false;$('prompt').textContent=q.text;$('counter').textContent=labels[k]+' • '+num(index+1)+' من ٦';say(q.text)
+function demo(f){coach.cancel();clearTimeout(demoTimer);stop();let x=f?100:560;$('prompt').textContent=f?'الولد يبتعد عن البيت':'الولد يقترب من البيت';say($('prompt').textContent);$('demo').innerHTML=svg(bg+house+'<g transform="translate(0 294)"><g class="walk" style="--a:'+(660-x)+'px;--b:'+x+'px;transform:translateX('+x+'px)">'+group(0,0,1,'<g transform="scale('+(f?-1:1)+' 1)">'+boy+'</g>')+'</g></g>',900,380);demoTimer=setTimeout(()=>{$('prompt').textContent=f?'الولد بعيد عن البيت':'الولد قريب من البيت';say($('prompt').textContent);coach.next(f?show:()=>demo(true),2700)},2350)}
+function show(){clean();window.scrollTo(0,0);locked=missed=false;$('fill').style.width=100*index/6+'%';$('counter').textContent=labels[k]+' • '+num(index)+' / ٦'
+if(index===6){$('prompt').textContent='أحسنت! أكملت المهارة';$('feedback').textContent='إجابات صحيحة من أول محاولة: '+num(6-wrong)+' من ٦';say($('prompt').textContent);if(k<labels.length-1){
+const jump=()=>start(k+1)
+action('المهارة التالية • '+labels[k+1],jump)
+coach.next(jump,6500)
+action('البقاء على النتيجة',()=>{coach.cancel();$('feedback').textContent+=' ✓'},true)
+}
+action('أعد التدريب',()=>start(k));if(level<2)action('المستوى التالي',()=>{setLevel(level+1);start(k)},true);return}
+let q=questions[index],area=$('options');area.hidden=false;$('prompt').textContent=q.text;coach.setText(q.text);$('counter').textContent=labels[k]+' • '+num(index+1)+' من ٦';say(q.text)
 if(!k)area.innerHTML=svg(bg+house+q.values.map((n,j)=>`<g class="pick" tabindex="0" role="button" aria-label="الخيار ${num(j+1)}" transform="translate(${98+n*242} 228)"><ellipse cy="69" rx="87" ry="14" fill="#ab794c66"/>${group(0,0,1.08,art[q.item])}<rect x="-97" y="-104" width="194" height="207" fill="transparent"/></g>`).join(''),900,380)
 let buttons=q.values.map((n,j)=>{let b;if(k){b=document.createElement('button');b.innerHTML=svg(tile(k,n,q.item));b.setAttribute('aria-label','الخيار '+num(j+1));area.append(b)}else{b=area.querySelectorAll('.pick')[j];b.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();b.onclick()}}}
 b.onclick=()=>{if(locked)return;if(n!==q.ans){if(!missed)wrong++;missed=true;b.classList.add('bad');let hint='حاول مرة أخرى';if(!level){buttons[q.values.indexOf(q.ans)].classList.add('help');hint+=k?'، انظر إلى الإطار الذهبي':'، انظر إلى العلامة الخضراء'}$('feedback').textContent=hint;say(hint);return}
-locked=true;b.classList.remove('help');b.classList.add('good');$('fill').style.width=100*(index+1)/6+'%';$('feedback').textContent='★ أحسنت! إجابة صحيحة';say('أحسنت');action(index===5?'اعرض النتيجة':'السؤال التالي',()=>{index++;show()})};return b})
+locked=true;b.classList.remove('help');b.classList.add('good');$('fill').style.width=100*(index+1)/6+'%';$('feedback').textContent='★ أحسنت! إجابة صحيحة';coach.reward(index);const advance=()=>{if(!locked)return;index++;show()};action(index===5?'اعرض النتيجة':'السؤال التالي',advance);coach.next(advance)};return b})
 }
 $('back').onclick=()=>{clean();$('home').hidden=false;$('lesson').hidden=true}
 </script></html>
