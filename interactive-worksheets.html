@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="أوراق عمل تفاعلية متدرجة في الرياضيات واللغة العربية والمهارات الحياتية.">
+<title>أوراق العمل التفاعلية | العبود للتعليم</title>
+<link rel="icon" href="app-icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
+<style>
+:root{--navy:#102b46;--dark:#092035;--ink:#16324c;--muted:#496176;--teal:#006c68;--mint:#e2f7f3;--gold:#f8cc74;--bg:#f3f7f9;--line:#cbd9e2;--white:#fff;--shadow:0 12px 35px #102b4610}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;font-size:16px;line-height:1.65}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--teal)}button:focus-visible,a:focus-visible{outline:3px solid #096bb2;outline-offset:4px}[hidden]{display:none!important}
+header{background:var(--navy);color:white;border-bottom:3px solid #47c5b8}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-height:65px;padding-block:.55rem}.wrap{width:min(100% - 24px,880px);margin-inline:auto}.brand{display:flex;align-items:center;gap:.55rem;color:white;text-decoration:none;font-weight:900;line-height:1.2}.brand img{height:36px;width:36px;object-fit:contain;border-radius:8px;background:white}
+.navlink{display:grid;place-items:center;min-height:44px;padding:.2rem .65rem;border:1px solid #b6d9df70;border-radius:12px;color:white;font-size:.82rem;text-decoration:none}
+main{padding:1rem 0 2rem}.hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(125deg,var(--navy),#153e56 65%,#126765);padding:clamp(17px,5vw,34px);color:white;margin-bottom:1rem}.hero>*{position:relative}.hero::after{content:"";position:absolute;inset-inline-end:-52px;top:-80px;width:265px;height:265px;border-radius:50%;border:1px solid #c2ffff36;box-shadow:0 0 0 28px #c2ffff12,0 0 0 56px #c2ffff0b;pointer-events:none}.badge{display:inline-flex;align-items:center;font-weight:800;background:var(--gold);color:var(--dark);border-radius:30px;padding:.12rem .7rem;font-size:.81rem}
+h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.32;margin:.5rem 0}.hero p{color:#e0f5f4;max-width:35em}.box{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(12px,3vw,24px);box-shadow:var(--shadow)}.box h2{font-size:1.2rem;margin-bottom:.45rem}
+.steps,.bar,.actions,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.steps{margin-bottom:.8rem}.steps span{border-radius:50px;background:#ecf2f6;color:var(--muted);padding:.18rem .65rem;font-size:.82rem}.steps [aria-current=step]{color:white;background:var(--teal);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}.grid button,.opt{min-height:58px;border:1px solid var(--line);border-radius:13px;background:#f9fcfd;color:var(--ink);font-weight:800;padding:.6rem .55rem;overflow-wrap:anywhere}.grid button:hover,.opt:hover:not(:disabled){background:#effbf8;border-color:#36968f}.subjects button{display:flex;gap:.5rem;align-items:center;text-align:start}.subject-icon{display:grid;place-items:center;border-radius:10px;background:var(--mint);color:var(--teal);width:34px;height:34px;flex:none;font-size:1.15rem}.level small{display:block;color:var(--muted);font-weight:600}.level .subject-icon{margin-inline:auto;margin-bottom:.22rem}
+.button,.subtle{min-height:46px;padding:.48rem .9rem;border-radius:11px;border:1px solid var(--line);font-weight:800}.button{background:var(--teal);color:white;border-color:var(--teal)}.button:disabled{background:#dbe8e8;border-color:#dbe8e8;color:#526a70;cursor:default}.subtle{background:white;color:var(--ink)}.button:hover:not(:disabled){background:#005650}.subtle:hover{background:#ecf8f6}.back{margin-bottom:.65rem}.bar{justify-content:space-between;margin-bottom:.45rem}.kicker{font-size:.86rem;color:var(--teal);font-weight:900}.muted{color:var(--muted)}.progress{height:8px;background:#e1e9ef;border-radius:99px;overflow:hidden;margin-bottom:.8rem}.progress span{height:100%;display:block;background:var(--teal);border-radius:inherit}.prompt{font-size:clamp(1.14rem,4vw,1.45rem);line-height:1.55;font-weight:900}
+.visual{margin:.55rem 0;background:#eef7f8;border:1px solid #dae9eb;border-radius:14px;text-align:center;padding:.5rem .8rem;font-size:clamp(1.4rem,5vw,2rem);font-weight:800;overflow-wrap:anywhere}.visual.longText{font-size:clamp(1.06rem,4vw,1.45rem);text-align:start}.sequence{display:flex;gap:.52ch;justify-content:center;flex-wrap:wrap}.group{display:flex;gap:.12em;justify-content:center;flex-wrap:wrap}.group + .group{border-top:1px dashed #a6bcc4;margin-top:.22rem;padding-top:.18rem}.symbol{color:#03645d;display:inline-grid;place-items:center;min-width:1.05em;line-height:1.24}.crossed{opacity:.48;text-decoration:line-through;text-decoration-color:#9a3527;text-decoration-thickness:3px}.scene{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));direction:ltr;align-items:center;font-size:clamp(1.12rem,5.7vw,2.25rem);position:relative;padding:.45rem 0}.scene span{min-height:1.5em;z-index:1;background:#eef7f8}.scene::after{content:"";position:absolute;top:50%;width:100%;border-top:2px dotted #a0bdbc}
+.opts{margin-top:.6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.opt[aria-pressed=true]{border:2px solid #10857d;background:#e1f6f2}.opt[aria-pressed=true]:disabled{opacity:1}.opt:disabled{cursor:default;opacity:.67}.opts.tiles{grid-template-columns:repeat(auto-fit,minmax(42px,1fr))}.tiles .opt{font-size:1.35rem}.opts.steps-options{grid-template-columns:1fr}.order-tray{margin-top:.55rem;padding:.45rem;border:1px dashed #86a8b6;border-radius:10px;min-height:52px;display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;color:var(--muted)}.chip{display:inline-flex;background:#e5f4f1;color:var(--teal);border-radius:8px;padding:.15rem .5rem;font-weight:800;align-items:center;gap:.25rem}.order-tray.word .chip{font-size:1.24rem}.seq-label{font-size:.84rem;color:var(--muted)}
+.tools,.actions{margin-top:.65rem}.actions .button{min-width:120px}.feedback{font-weight:800;margin-top:.5rem}.feedback:empty{display:none}.feedback[data-style=good]{background:#dff6e8;color:#125d42;padding:.4rem .7rem;border-radius:9px}.feedback[data-style=retry]{background:#fff2dc;color:#694414;padding:.4rem .7rem;border-radius:9px}.result{font-size:clamp(1.5rem,6vw,2.2rem);font-weight:900;color:var(--teal);margin:.45rem 0}.foot{font-size:.84rem;color:var(--muted);text-align:center;margin-top:1rem}.foot a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects,.levels{grid-template-columns:1fr}.level{text-align:start}.level .subject-icon{display:inline-grid;margin:0 0 0 .35rem;vertical-align:middle}.level small{padding-inline-start:2.6rem}.navlink{font-size:.78rem}.opt{padding:.5rem .38rem}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .13s,border-color .13s}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./"><img src="logo.jpg" alt=""><span>العبود للتعليم</span></a><a class="navlink" href="./#worksheets">العودة لأوراق العمل</a></div></header>
+<main class="wrap">
+<section class="hero" id="hero"><span class="badge">١٨ مهارة · ٣ مستويات</span><h1>أوراق العمل التفاعلية</h1><p>اختر المهارة اللي تبي تتدرّب عليها. في كل ورقة ٦ تمارين، وتقدر تتدرّب على راحتك وبدون مؤقّت.</p></section>
+<section class="box" id="picker"></section>
+<section class="box" id="exercise" hidden></section>
+<p class="foot"><a href="worksheets.html">تبي ورقة تطبعها؟ افتح مكتبة أوراق العمل PDF</a><br>تدريب بلا تسجيل أو طلب بيانات الطالب.</p>
+<noscript><p>فعّل JavaScript في المتصفح لتعمل التمارين التفاعلية.</p></noscript>
+</main>
+<script>
+
+const nums=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const Q=(p,a,b,c,d)=>({p,a,choices:[a,b,c,d].filter(x=>x!==undefined).map(String),type:"choice"});
+const Order=(p,steps,extra,join)=>({p,a:steps,choices:extra?[...steps,extra]:steps,type:"order",join});
+const letterSets=[["ب","ت","ث","ن","ي","ج"],["ج","ح","خ","د","ذ","ر"],["س","ش","ص","ض","ط","ظ"]];
+const visuals=[
+["🍎","تفاح","موز","برتقال","فراولة","أضعه في سلة الفاكهة"],
+["📚","كتب","أقلام","مساطر","حقائب","أقرأ منها قصة"],
+["🔑","مفتاح","جرس","مصباح","هاتف","أفتح به القفل"],
+["☂️","مظلة","حقيبة","منشفة","قبعة","أحتمي بها من المطر"],
+["🧹","مكنسة","ملعقة","فرشاة","مقص","أنظّف بها الأرض"],
+["🕰️","ساعة","مرآة","سماعة","كاميرا","أعرف بها الوقت"]
+];
+const starts=[
+["🍌 موز","م","ن","ب","ل"],["🚪 باب","ب","د","ت","ن"],["🐟 سمكة","س","ش","ص","ث"],["☀️ شمس","ش","س","ص","ض"],["🌙 قمر","ق","ف","ك","غ"],["🐱 قط","ق","ف","ك","غ"],
+["حليب","ح","خ","ج","ع"],["خبز","خ","ج","ح","ع"],["جمل","ج","ح","خ","ش"],["زيت","ز","ر","ذ","د"],["بيت","ب","ت","ن","ي"],["تفاح","ت","ب","ث","ن"],
+["ضفدع","ض","ص","ظ","ط"],["ظرف","ظ","ط","ض","ذ"],["صيدلية","ص","ض","س","ش"],["ثوب","ث","ت","ب","ن"],["غيمة","غ","ع","خ","ح"],["صندوق","ص","ض","س","ش"]
+];
+const ends=[
+["🥛 حليب","ب","ت","ن","ي"],["🌙 قمر","ر","ز","د","ذ"],["☀️ شمس","س","ص","ش","ث"],["🐟 حوت","ت","ب","ث","ن"],["🐘 فيل","ل","ن","ي","ب"],["📕 كتاب","ب","ت","ث","ن"],
+["موز","ز","ر","ذ","د"],["بيت","ت","ب","ث","ن"],["ورد","د","ذ","ر","ز"],["سمك","ك","ق","ف","غ"],["حصان","ن","ت","ث","ي"],["مفتاح","ح","ج","خ","ع"],
+["مقص","ص","ض","س","ش"],["ريش","ش","س","ص","ض"],["قميص","ص","ض","س","ش"],["مطبخ","خ","ج","ح","غ"],["صندوق","ق","ف","ك","غ"],["برتقال","ل","ن","ت","ي"]
+];
+const buildWords=[
+["🚪 باب",["ب","ا","ب"]],["🌙 قمر",["ق","م","ر"]],["☀️ شمس",["ش","م","س"]],["🍌 موز",["م","و","ز"]],["🍑 خوخ",["خ","و","خ"]],["🐘 فيل",["ف","ي","ل"]],
+["📖 كتاب",["ك","ت","ا","ب"]],["🐟 سمكة",["س","م","ك","ة"]],["🏠 منزل",["م","ن","ز","ل"]],["👟 حذاء",["ح","ذ","ا","ء"]],["🌴 نخلة",["ن","خ","ل","ة"]],["🖊️ أقلام",["أ","ق","ل","ا","م"]],
+["🔑 مفتاح",["م","ف","ت","ا","ح"]],["🎒 حقيبة",["ح","ق","ي","ب","ة"]],["🍎 تفاحة",["ت","ف","ا","ح","ة"]],["🪟 نافذة",["ن","ا","ف","ذ","ة"]],["🧺 سلّة",["س","لّ","ة"]],["🪁 طائرة",["ط","ا","ئ","ر","ة"]]
+];
+const reading=[
+["شرب علي الماء.","ماذا شرب علي؟","الماء","الحليب","العصير","الشاي"],
+["لبست سارة معطفًا.","ماذا لبست سارة؟","معطفًا","قبعةً","قفازًا","حذاءً"],
+["نام القط تحت الكرسي.","أين نام القط؟","تحت الكرسي","فوق السرير","خلف الباب","فوق الطاولة"],
+["فتح عمر الباب.","ماذا فتح عمر؟","الباب","النافذة","الحقيبة","العلبة"],
+["في الصندوق ثلاث كرات.","كم كرة في الصندوق؟","ثلاث","واحدة","اثنتان","أربع"],
+["عاد حسن إلى البيت.","إلى أين عاد حسن؟","البيت","الحديقة","المكتبة","السوق"],
+["وضع سالم القلم في الدرج ثم خرج.","أين القلم الآن؟","في الدرج","في الحقيبة","على الكرسي","خارج الغرفة"],
+["قرأت نور قصة يوم السبت وقصة يوم الأحد.","كم قصة قرأت نور؟","قصتين","قصة واحدة","ثلاث قصص","أربع قصص"],
+["زرع فهد بذرة وسقاها بالماء.","ماذا فعل بعد أن زرع البذرة؟","سقاها بالماء","قطفها","قطعها","ألقى التراب بعيدًا"],
+["اشترت مها خبزًا وجبنًا. أكلت الخبز أولًا.","ماذا أكلت مها أولًا؟","الخبز","الجبن","التفاح","التمر"],
+["ذهبت مريم للمكتبة وأعادت كتابًا ثم استعارت آخر.","ماذا فعلت بعد أن أعادت الكتاب؟","استعارت كتابًا","عادت للبيت فورًا","اشترت قلمًا","فتحت حقيبتها"],
+["في الصباح رتب خالد غرفته، وبعد الظهر لعب بالكرة.","متى رتّب الغرفة؟","في الصباح","بعد الظهر","في المساء","بعد العشاء"],
+["خرجت ريم فرأت المطر. عادت إلى الباب وأخذت مظلة.","لماذا أخذت ريم مظلة؟","لتحتمي من المطر","لتكتب بها","لتضيء الطريق","لتجمع الكتب"],
+["أراد مازن أن يكتب. لم يجد قلمه، فاستعار قلمًا من زميله.","ما المشكلة التي حلّها مازن؟","لم يجد قلمه","لم يجد كتابه","نسي مكان الفصل","لم يعرف السؤال"],
+["لم يسمع راشد الشرح من آخر الفصل، فجلس قريبًا من المعلم.","لماذا غيّر راشد مكانه؟","ليسمع الشرح بوضوح","ليفتح النافذة","لينظر إلى الباب","ليكون خلف زملائه"],
+["كتبت ندى قائمة قبل الذهاب للسوق. راجعتها عند كل رف.","لماذا راجعت القائمة؟","حتى لا تنسى ما تحتاج إليه","لتتدرّب على الرسم","لتعرف وقت الإغلاق","لتختار لونًا للرف"],
+["نسي بدر أن يغلق صنبور الماء. لاحظ أخوه صوت الماء فأغلقه.","كيف عرف أخوه أن الصنبور مفتوح؟","سمع صوت الماء","رأى المنشفة","قرأ رسالة","شم رائحة صابون"],
+["رفض باب المكتبة أن يُفتح. قرأت ليلى على اللوحة أنها مغلقة يوم الجمعة.","لماذا لم تدخل ليلى؟","لأن المكتبة مغلقة يوم الجمعة","لأنها نسيت عنوانها","لأنها لا تحب القراءة","لأن الصفحة ممزقة"]
+];
+const life={
+clean:[
+["يداك متّسختان بعد اللعب. ماذا تستخدم مع الماء؟","الصابون","قلم رصاص","ورقة","كرة",["أبلّل يديّ","أفرك بالصابون","أشطف يديّ"],"رجعت من الحديقة ووقت الأكل قرب. ماذا تفعل قبل لمس الطعام؟","أغسل يديّ بالماء والصابون","أمسح يديّ على ملابسي","أغسل الملعقة فقط","أبدأ الأكل فورًا"],
+["بعد غسل اليدين، كيف تجفّفهما؟","بمنشفة نظيفة","بكتاب","بلعبة","بالحذاء",["أشطف الصابون","أغلق الصنبور","أجفّف يديّ"],"ما زال الصابون على يديك. ماذا تفعل قبل التجفيف؟","أشطفه بالماء","أضع صابونًا أكثر","أجفّف يديّ دون الشطف","ألمس مقابض الأبواب"],
+["أي أداة تستخدم لتنظيف أسنانك؟","فرشاة الأسنان","مشط الشعر","ملعقة","فرشاة الرسم",["أضع المعجون على الفرشاة","أنظّف أسناني","أنظّف الفرشاة بعد الاستخدام"],"وجدت فرشاة تشبه فرشاتك لكن ليست لك. ماذا تفعل؟","أستخدم فرشاتي فقط","أستخدم أي فرشاة","أبدّلها مع أخي","أستخدم قطعة ورق"],
+["ماذا تستخدم لتمشيط شعرك؟","المشط","الطبق","المسطرة","المفتاح",["أحضر مشطي","أمشّط شعري","أعيد المشط إلى مكانه"],"تشابك شعرك وصعب تمشيطه. ماذا تفعل؟","أطلب المساعدة بلطف","أشدّه بقوة","أستخدم المقص وحدي","أستعير فرشاة الأسنان"],
+["أين تضع الملابس المتّسخة؟","في سلة الغسيل","على سرير نظيف","في حقيبة المدرسة","على طاولة الطعام",["أخلع الثوب المتّسخ","أضعه في سلة الغسيل","ألبس ثوبًا نظيفًا"],"انسكب العصير على قميصك في البيت. أين تضع القميص بعد تبديله؟","في سلة الغسيل","مع الملابس النظيفة","في درج الكتب","تحت الطاولة"],
+["ماذا تستخدم لتغطية فمك عند العطس؟","منديلًا","دفترًا","كوبًا","حذاءً",["أستخدم منديلًا عند العطس","أرمي المنديل في السلة","أغسل يديّ"],"ستعطس وليس عندك منديل. ما التصرف المناسب؟","أغطي الفم والأنف بثنية المرفق","أعطس نحو زميلي","أغطي عينيّ فقط","ألمس الطعام"]
+],
+school:[
+["أين تضع الدفتر عند تجهيز الحقيبة؟","داخل الحقيبة","تحت الكرسي","على الأرض","في الثلاجة",["أفتح الحقيبة","أضع الدفتر بداخلها","أغلق الحقيبة"],"غدًا عندك رياضيات. كيف تعرف ما تضعه في الحقيبة؟","أراجع جدول الغد","أحمل كل ما في الغرفة","أضع كرات اللعب فقط","أتركها فارغة"],
+["بماذا تكتب في الدفتر؟","بقلم","بكوب","بملعقة","بمنشفة",["أفتح المقلمة","أخرج القلم","أكتب في الدفتر"],"تعطّل قلمك أثناء النشاط. ما الخطوة المناسبة؟","أطلب قلمًا بديلًا","آخذ قلم زميلي دون إذن","أتلف الورقة","أرمي المقلمة"],
+["أين تحفظ القلم بعد الكتابة؟","في المقلمة","في سلة المهملات","داخل علبة الطعام","على أرض الفصل",["أكمل الكتابة","أعيد القلم للمقلمة","أغلق المقلمة"],"أردت استعارة مسطرة. ماذا تفعل أولًا؟","أستأذن صاحبها","أخفيها في الحقيبة","آخذها وهو بعيد","أتركها على الأرض"],
+["أين تضع الورقة المستعملة المخصّصة للرمي؟","في السلة","في علبة الغداء","على الأرض","في صندوق الأقلام",["أجمع قصاصاتي","أضعها في السلة المناسبة","أعود إلى طاولتي"],"عندك ورقة واجب وورقة مخصّصة للرمي. كيف تتصرّف؟","أحفظ الواجب وأرمي الورقة الأخرى","أرمي الورقتين معًا","أتركهما على الأرض","أحفظ الورقتين في سلة المهملات"],
+["عند جرس الاستراحة، ماذا تنتظر؟","إذن الخروج","إطفاء أنوار البيت","وصول الحافلة","نفاد الماء",["أسمع الجرس","أنتظر الإذن","أخرج بهدوء"],"تجمّع الطلاب عند الباب. كيف تخرج؟","أنتظر دوري دون دفع","أدفع الزملاء","أجري بين الطلاب","أغلق الباب عليهم"],
+["ماذا تفعل بأدوات مشتركة بعد استخدامها؟","أعيدها لمكانها","آخذها للبيت","أخفيها","أرميها",["أستأذن لأخذ الأداة","أستخدم الأداة","أعيد الأداة لمكانها"],"انتهيت من ألوان الفصل وزميلك يحتاجها. ماذا تعمل؟","أعيدها أو أسلّمها له بإذن","آخذها معي دون إذن","أتركها مفتوحة على الأرض","أخفي اللون الذي أحبه"]
+],
+talk:[
+["عطشان. ما العبارة المناسبة؟","أبغى ماء","أبغى قلمًا","أين حذائي؟","انتهيت",["أنتبه أنني عطشان","أقول أو أشير: أبغى ماء","أنتظر الاستجابة"],"ليس أمامك كوب وتحتاج ماءً. كيف توضّح طلبك؟","أقول أو أشير: أبغى ماء","أقول: أبغى دفترًا","أدفع الكرسي","أخفي الزجاجة"],
+["لم تعرف حلّ المهمة. ماذا تقول؟","أحتاج مساعدة","أنا عطشان","أريد الخروج للتوّ","انتهيت",["أحدّد ما صعب عليّ","أقول أو أشير: أحتاج مساعدة","أجرّب الخطوة مع المساعدة"],"ساعدك المعلم لكن بقيت خطوة غير واضحة. ماذا تفعل؟","أشير للخطوة وأطلب شرحها","أقول انتهيت","أمزّق الورقة","آخذ ورقة زميلي"],
+["تعبت وتحتاج توقفًا قصيرًا. ماذا تقول؟","أحتاج استراحة","أحتاج قلمًا","أحتاج كتابًا","أريد أجلس مكان زميلي",["ألاحظ أنني متعب","أطلب استراحة","أستريح في المكان المتفق عليه"],"صار المكان مزعجًا لك وتريد هدوءًا قليلًا. ما الطلب الأنسب؟","أحتاج استراحة في مكان أهدأ","أعطني كتابًا جديدًا","أريد أن أكتب الآن","انتهيت من الواجب"],
+["أكملت النشاط. ماذا تقول؟","انتهيت","أحتاج بداية جديدة","لم أبدأ","أبغى ماء",["أعمل على النشاط","أراجع أنني أكملته","أقول أو أشير: انتهيت"],"رفعت بطاقة «انتهيت» ثم لاحظت سؤالًا فارغًا. ماذا يمكنك فعلُه؟","أوضح ذلك وأكمل السؤال","أخفي الورقة","أقول إني قرأت كتابًا","آخذ قلمًا دون إذن"],
+["تبي تلعب مع زملائك. ماذا تقول؟","هل أقدر ألعب معكم؟","متى أذهب للسوق؟","أغلقوا النافذة","هذا قلمي",["أقترب من المجموعة بهدوء","أطلب المشاركة","أنتظر الرد"],"قال لك زملاؤك: انتظر الجولة التالية. ماذا تستطيع أن تفعل؟","أنتظر الجولة التالية وأسأل عن دوري","أقطع اللعب عليهم","آخذ الكرة دون إذن","أدفع من أمامي"],
+["لم تسمع التعليمات. ما الطلب المناسب؟","ممكن تعيد الكلام؟","أبغى ماء","وين حقيبتي؟","انتهيت",["ألاحظ أنني لم أسمع","أطلب إعادة الكلام","أصغي للتعليمات"],"سمعت أول خطوة فقط. كيف تطلب ما تحتاجه بدقة؟","ممكن تعيد الخطوة الثانية؟","أقول: انتهيت","أطلب كوب ماء","أغيّر موضوع الحديث"]
+],
+sort:[
+["أين يكون الطبق عادةً؟","في المطبخ","في المقلمة","في خزانة الأحذية","في حقيبة الرياضة",["آخذ الطبق بعد الأكل","أذهب إلى المطبخ","أضعه في المكان المتفق عليه"],"معك صحن ودفتر. ماذا تضع في المطبخ؟","الصحن","الدفتر","كلاهما","لا شيء منهما"],
+["أين توضع الأحذية عادةً؟","على رفّ الأحذية","في الثلاجة","فوق وسادة النوم","في درج الملاعق",["أخلع الحذاء","أجمع الفردتين","أضعهما على الرفّ"],"تركت فردة قرب الباب والثانية عند الكرسي. كيف ترتّبها؟","أجمع الفردتين على رفّ الأحذية","أضع فردة في الثلاجة","أرمي الفردتين","أضعها مع الملاعق"],
+["أين تحفظ الحليب الذي يحتاج تبريدًا؟","في الثلاجة","على رف الأحذية","داخل الحقيبة","على سرير النوم",["آخذ علبة الحليب","أفتح الثلاجة","أضع الحليب ثم أغلقها"],"أخرجت حليبًا مبردًا وصببت منه كوبًا. أين تعيد العلبة؟","إلى الثلاجة","إلى خزانة الملابس","إلى رفّ النعال","إلى حقيبة المدرسة"],
+["ما المكان المناسب لكتاب القراءة في البيت؟","رفّ الكتب","حوض المغسلة","داخل الفرن","سلة الغسيل",["أكمل القراءة","أغلق الكتاب","أعيده إلى رفّ الكتب"],"وجدت كتاب القراءة تحت كأس ماء. أين تنقله لحمايته؟","إلى رفّ الكتب الجاف","إلى حوض الماء","إلى سلة الملابس","إلى الثلاجة"],
+["أين تضع منشفة الاستحمام بعد استخدامها حتى تجف؟","على علّاقة المنشفة","في حقيبة المدرسة","داخل الخزانة المغلقة وهي مبلّلة","على ورقة الواجب",["أنتهي من التجفيف","أعلّق المنشفة","أتركها حتى تجف"],"المكان المتفق عليه للمنشفة فارغ، والمنشفة مبللة على السرير. أين تضعها؟","على علّاقة المنشفة","على كومة دفاتر","في المقلمة","تحت الوسادة"],
+["أين نضع القمامة؟","سلة المهملات","رف الكتب","فوق الطعام","درج الملابس",["أجمع القمامة المسموح لي بلمسها","أضعها في سلة المهملات","أغسل يديّ"],"وجدت غلافًا لرميه وعلبة أقلام سليمة. ماذا ترمي؟","الغلاف المخصص للرمي فقط","علبة الأقلام فقط","كليهما","لا شيء منهما"]
+],
+safe:[
+["ما معنى إشارة «خروج»؟","هنا طريق الخروج","هنا مكان الأكل","هنا مكان النوم","هنا مكان الشراء",["أحتاج إلى الخروج","أبحث عن إشارة الخروج","أتبع الطريق مع المرافق"],"أنت في المكتبة وتبحث عن الباب المؤدي إلى الخارج. أي إشارة تتبعها مع المرافق؟","خروج","دورة المياه","ممنوع الدخول","صامت"],
+["ما معنى «ممنوع الدخول»؟","لا تدخل من هنا","ادخل بسرعة","اجلس هنا","خذ كتابًا",["أقرأ الإشارة","أتوقف ولا أدخل","أسأل عن الطريق المسموح"],"وجدت بابًا مفتوحًا عليه «ممنوع الدخول». ما التصرف المناسب؟","لا أدخل وأسأل عن المدخل المسموح","أدخل لأن الباب مفتوح","أزيل اللوحة","أدعو زملائي للدخول"],
+["أي مكان تختار لعبور الشارع مع مرافق؟","ممرّ المشاة","خلف سيارة متوقفة دون رؤية","وسط منعطف","من بين سيارتين",["أقف عند ممر المشاة مع المرافق","أتأكد مع المرافق أن الطريق آمن","أعبر مع المرافق"],"وصلت إلى ممر المشاة والسيارات تتحرك. ماذا تفعل؟","أنتظر مع المرافق حتى يصبح العبور آمنًا","أركض فورًا","أغمض عينيّ وأعبر","أتبع سيارة تمشي"],
+["رأيت علامة «أرضية مبللة». ماذا تتوقع؟","قد تكون الأرض زلقة","مكانًا للركض","طريقًا للسيارات","مكانًا للأكل",["ألاحظ علامة التحذير","أتوقف قبل المكان المبلل","أختار طريقًا جافًا آمنًا"],"معك زميل يوشك أن يجري عند أرضية مبللة. ماذا تقول؟","انتبه، الأرض مبللة وقد تنزلق","اركض أسرع","هذه علامة خروج","امشِ وعيناك مغمضتان"],
+["أين تتوقف إذا رأيت جسمًا حادًا مكسورًا في طريقك؟","قبل الجسم وعلى مسافة آمنة","فوق الجسم","بجواره لتلمسه","بعد أن تمسكه",["أرى الجسم الحاد","أبتعد ولا ألمسه","أخبر شخصًا بالغًا مسؤولًا"],"رأيت زجاجًا مكسورًا في الفصل. ما التصرف المناسب؟","أبتعد وأخبر المعلم","أجمعه بيدي","ألعب بالقطع","أدفعه بقدمي نحو زميلي"],
+["أي علامة تساعدك في إيجاد دورة المياه؟","دورة المياه","ممنوع الدخول","خروج","مكتبة",["أحتاج دورة المياه","أبحث عن الإشارة المناسبة","أتّجه إليها بإذن المرافق عند الحاجة"],"احتجت دورة المياه في مكان جديد ولم تر الإشارة. ماذا تعمل؟","أسأل الشخص المسؤول عن مكانها","أدخل أي غرفة ممنوعة","أخرج من المبنى وحدي","أنتظر دون أن أطلب مساعدة"]
+],
+market:[
+["بماذا تحمل الأشياء التي اخترتها في السوق؟","بسلة التسوق","بكتاب","بوسادة","بالمسطرة",["آخذ السلة","أضع السلعة المختارة فيها","أذهب إلى المحاسب"],"قائمتك فيها خبز وحليب فقط. ماذا تختار؟","الخبز والحليب","كرة ودفترًا","خبزًا ولعبة","حليبًا وكرة"],
+["أين تدفع ثمن السلعة؟","عند المحاسب","عند الباب قبل الدخول","في ممرّ المواقف","عند رف الأحذية",["أختار السلعة","أذهب إلى المحاسب","أدفع الثمن مع المرافق"],"وجدت السلعة التي تبحث عنها. متى تخرج بها؟","بعد دفع الثمن","قبل المرور بالمحاسب","بعد إخفائها","بمجرد أن أمسكها"],
+["أين تجد سعر السلعة عادةً؟","على بطاقة السعر","على ساعة اليد","على علبة مناديل بعيدة","على باب البيت",["أختار السلعة","أقرأ السعر","أقارن السعر بما معي"],"معك ٥ ريالات وسعر السلعة ٧ ريالات. كيف تتصرف إذا ما تقدر تزيد المبلغ؟","أختار شيئًا لا يتجاوز ٥ ريالات","آخذها بلا دفع","أدفع ٥ وأخرج دون سؤال","أتجاهل السعر"],
+["عند الطابور، ما التصرف المناسب؟","أنتظر دوري","أتجاوز الناس","أدفع من أمامي","أقف خلف المحاسب",["أقف آخر الطابور","أنتظر حتى يصل دوري","أتقدّم للمحاسب"],"وصلت إلى المحاسب وكان أمامك شخص ينتظر. أين تقف؟","خلفه في الطابور","أمامه مباشرة","بينه وبين المحاسب","مكان المحاسب"],
+["ما اسم الورقة التي تُظهر ما اشتريت؟","الفاتورة","الواجب","الخريطة","القصة",["أدفع الثمن","آخذ الفاتورة","أراجعها مع المرافق عند الحاجة"],"تريد التأكد من أسعار الأشياء بعد الدفع. ماذا تراجع؟","الفاتورة","قائمة الواجب","بطاقة الخروج","برنامج المدرسة"],
+["نسيت أين منتج تبحث عنه. ماذا تقول للبائع؟","أين أجد هذا المنتج؟","كم الساعة في البيت؟","أين دفتري المدرسي؟","هل انتهى الدرس؟",["أحدّد اسم المنتج","أسأل موظف المتجر","أذهب إلى المكان الذي دلّني عليه"],"لم تفهم مكان الرف بعد شرح الموظف. ماذا تقول؟","ممكن توضّح لي مكان الرف؟","أقول إنني اشتريت المنتج","أترك المرافق وأخرج","آخذ أي شيء من أقرب رف"]
+]};
+
+const cats=[
+{id:"math",label:"الرياضيات",icon:"＋",skills:[["count","عدّ الأشياء"],["compare","أكبر وأصغر"],["add","الجمع"],["subtract","الطرح"],["patterns","الأنماط"],["distance","قريب وبعيد"]]},
+{id:"arabic",label:"اللغة العربية",icon:"أ",skills:[["match","مطابقة الحروف"],["first","أول الكلمة"],["last","آخر الكلمة"],["build","تركيب الكلمات"],["meaning","الكلمة ومعناها"],["reading","فهم المقروء"]]},
+{id:"life",label:"المهارات الحياتية",icon:"✓",skills:[["clean","العناية بالنفس"],["school","روتين المدرسة"],["talk","أعبّر عن احتياجي"],["sort","أرتّب أغراضي"],["safe","الإشارات والسلامة"],["market","التسوّق"]]}
+];
+const levels=[["١","تمهيدي","مثال واضح وخيارات قليلة"],["٢","تدريب","خطوات أكثر وخيارات متقاربة"],["٣","تطبيق","مواقف جديدة وتحدٍّ أكبر"]];
+const symbols=["★","●","◆","▲","■","♥"];
+const picture=(q,kind,data)=>({...q,picture:{kind,data}});
+function numeric(p,a,distractors,l){
+ return Q(p,nums(a),...Array.from(new Set(distractors.filter(n=>n!==a&&n>=0))).slice(0,l+1).map(nums));
+}
+function make(id,l,i){
+ const a=i+1, [x,y,z]=[symbols[i],symbols[(i+1)%6],symbols[(i+2)%6]];
+ switch(id){
+ case "count":{
+  const n=[[2,1,4,3,5,6],[7,9,6,10,8,5],[11,13,12,16,14,15]][l][i];
+  return picture(numeric("كم شكلًا ترى؟",n,[n+1,n-1,n+2],l),"groups",l===2?[[x,5],[x,5],[x,n-10]]:[[x,n]]);
+ }
+ case "compare":{
+  const pairs=[[[2,4],[5,1],[1,3],[5,2],[3,4],[4,2]],[[9,6],[12,8],[7,10],[15,11],[12,14],[10,6]],[[19,20],[27,23],[34,43],[39,40],[51,49],[58,59]]][l];
+  const [u,v]=pairs[i], wantMax=i%2===0;
+  const p=l===2?"أي عدد "+(wantMax?"أكبر؟":"أصغر؟"):"أي مجموعة "+(wantMax?"فيها أشكال أكثر؟":"فيها أشكال أقل؟");
+  const correct=(wantMax?u>v:u<v)?0:1;
+  return l===2 ? Q(p,nums([u,v][correct]),nums([v,u][correct])) : picture(Q(p,["مجموعة النجوم","مجموعة الدوائر"][correct],["مجموعة الدوائر","مجموعة النجوم"][correct]),"groups",[["★",u],["●",v]]);
+ }
+ case "add":{
+  const [u,v]=[[[1,1],[2,1],[1,3],[3,2],[4,1],[2,4]],[[4,3],[5,3],[6,4],[7,5],[8,3],[6,7]],[[12,5],[14,6],[8,9],[15,7],[13,6],[16,8]]][l][i];
+  const p=l===2?["عندك # أقلام. أخذت # أقلام إضافية. كم قلمًا معك الآن؟","على الرف # كتابًا، وأضفت # كتب. كم كتابًا صار على الرف؟","مع فريقك # نقاط، وربح # نقاط أخرى. كم صار المجموع؟","في صندوق # كرة، وأضفت إليه # كرات. كم كرة فيه الآن؟","جمعت # ملصقًا اليوم و# ملصقات أمس. كم ملصقًا جمعت؟","ركب الحافلة # طالبًا، ثم ركب # طلاب آخرون. كم طالبًا ركب؟"][i].replace("#",nums(u)).replace("#",nums(v)):nums(u)+" زائد "+nums(v)+" يساوي كم؟";
+  const q=numeric(p,u+v,[u+v-1,u+v+1,u+v+2],l);
+  return l===0?picture(q,"groups",[[x,u],[x,v]]):q;
+ }
+ case "subtract":{
+  const [u,v]=[[[3,1],[4,1],[4,2],[5,3],[6,2],[5,4]],[[8,3],[10,4],[9,2],[12,6],[13,4],[11,8]],[[14,5],[17,8],[20,7],[19,6],[15,9],[22,8]]][l][i];
+  const p=l===2?["معك # ملصقًا وأعطيت زميلك # ملصقات. كم بقي معك؟","في الفصل # طالبًا. خرج منهم # طلاب. كم بقي؟","في صندوق # قلمًا. أخذت منه # أقلام. كم قلمًا بقي؟","على الطاولة # بطاقة. نقلت # بطاقات. كم بطاقة بقيت على الطاولة؟","معك # ريالًا. دفعت # ريالات. كم بقي معك؟","على الرف # كتابًا. استعرت منها المجموعة # كتب. كم بقي؟"][i].replace("#",nums(u)).replace("#",nums(v)):nums(u)+" ناقص "+nums(v)+" يساوي كم؟";
+  const q=numeric(p,u-v,[u-v+1,u-v-1,u-v+2],l);
+  return l===0?picture(q,"cross",[x,u,v]):q;
+ }
+ case "patterns":{
+  const seq=l===0?[x,y,x,y,x]:l===1?[x,x,y,x,x,y,x]:[x,y,z,x,y,z,...[[],[x],[x,y]][i%3]];
+  const expect=l===0?y:l===1?x:[x,y,z][i%3];
+  return picture(Q("أي شكل يأتي بعد هذه الأشكال؟",expect,...(l===0?[x]:l===1?[y,z]:[x,y,z,symbols[(i+3)%6]].filter(v=>v!==expect))),"sequence",seq);
+ }
+ case "distance":{
+  const pairs=[[1,4],[6,1],[1,5],[4,1],[3,6],[6,2]], [u,v]=pairs[i];
+  const shifted=l>0&&i%2!==0;const t=shifted?7:0;
+  const askNear=l===0||i%2===0;
+  const opts=["النجمة","الدائرة","المثلث"];
+  const places=l===2?[u,v, i%2?3:2].map((v,j,arr)=>arr.indexOf(v)===j?v:[1,2,3,4,5,6].find(n=>!arr.includes(n))):[u,v];
+  const sorted=places.map((n,j)=>[Math.abs(t-n),j]).sort((a,b)=>a[0]-b[0]);
+  const answer=opts[sorted[askNear?0:sorted.length-1][1]];
+  return picture(Q("أي شكل "+(askNear?"أقرب إلى":"أبعد عن")+" البيت؟",answer,...opts.slice(0,places.length).filter(v=>v!==answer)),"scene",{t,places});
+ }
+ case "match":{
+  const letters=letterSets[l], target=letters[i];
+  return picture(Q("اختر الحرف المطابق.",target,...[1,2,3].slice(0,l+1).map(j=>letters[(i+j)%6])),"text",target);
+ }
+ case "first":
+ case "last":{
+  const [w,...ch]=(id==="first"?starts:ends)[l*6+i];
+  return picture(Q("ما الحرف "+(id==="first"?"الأول":"الأخير")+" في الكلمة؟",...ch.slice(0,l+2)),"text",w);
+ }
+ case "build":{
+  const [w,tiles]=buildWords[l*6+i];
+  if(l===0){
+    return picture(Q("ما الحرف الناقص؟",tiles[1],...Array.from(new Set([tiles[0],tiles[2],"ص"])).filter(v=>v!==tiles[1]).slice(0,2)),"sequence",[tiles[0],"؟",tiles[2]]);
+  }
+  const q=Order("اضغط على الحروف بالترتيب لتكوّن الكلمة.",tiles,l===2?(tiles.includes("ج")?"س":"ج"):null,true);
+  return picture(q,"text",l===1?w:[
+    "🔑 شيء نفتح به القفل.","🎒 نضع فيها كتب المدرسة.","🍎 فاكهة قد يكون لونها أحمر.","🪟 نفتحها لدخول الهواء والضوء.","🧺 وعاء نضع فيه الملابس.","🪁 تطير في الهواء ونمسكها بخيط."
+  ][i]);
+ }
+ case "meaning":{
+  const [emoji,word,u,v,w,usage]=visuals[i];
+  if(l===0)return picture(Q("أي كلمة تناسب الصورة؟",word,u),"text",emoji);
+  if(l===1)return picture(Q("اقرأ الوصف واختر الكلمة.",word,u,v),"text",usage);
+  return picture(Q("اختر الاستخدام المناسب.",usage,...[1,2,3].map(j=>visuals[(i+j)%6][5])),"text",word);
+ }
+ case "reading":{
+  const [p,ask,...o]=reading[6*l+i];
+  return picture(Q(ask,...o.slice(0,l+2)),"text",p);
+ }
+ default:{
+  const [p,a,b,c,d,steps,p2,a2,b2,c2,d2]=life[id][i];
+  if(l===0)return Q(p,a,b);
+  if(l===1)return Order("رتّب الخطوات من البداية للنهاية.",steps,null,false);
+  return Q(p2,a2,b2,c2,d2);
+ }
+ }
+}
+
+const $=s=>document.getElementById(s);
+const P=$("picker"), E=$("exercise"), H=$("hero");
+const el=(tag,cls,content)=>{const n=document.createElement(tag); if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n};
+const button=(label,cls,fn)=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
+const heading=(container,label)=>{const h=el("h2",null,label);h.tabIndex=-1;container.append(h);return h};
+let cat=null,skill=null,level=0,index=0,score=0,seed=0,selection=[],choice=-1,locked=false,tries=0;
+const scrambled=(arr,s)=>{
+ const out=arr.slice();let x=(s+919)>>>0;
+ for(let j=out.length-1;j>0;j--){x=(Math.imul(x,1664525)+1013904223)>>>0;const k=x%(j+1);[out[j],out[k]]=[out[k],out[j]]}
+ return out;
+};
+const stopVoice=()=>{try{window.speechSynthesis?.cancel()}catch{}};
+function pick(stage,focus=true){
+ stopVoice(); H.hidden=false; P.hidden=false; E.hidden=true; P.replaceChildren();
+ const nav=el("div","steps");nav.setAttribute("aria-label","خطوات اختيار الورقة");
+ ["١ المادة","٢ المهارة","٣ المستوى"].forEach((t,i)=>{const b=el("span",null,t);if(i===stage)b.setAttribute("aria-current","step");nav.append(b)});P.append(nav);
+ if(stage>0)P.append(button(stage===1?"رجوع للمواد":"رجوع للمهارات","subtle back",()=>pick(stage-1)));
+ const head=heading(P,stage===0?"اختر مادة":stage===1?"اختر مهارة في "+cat.label:"اختر مستوى: "+skill[1]);
+ const grid=el("div","grid "+["subjects","skills","levels"][stage]);P.append(grid);
+ if(stage===0)cats.forEach(c=>{const b=button("","",()=>{cat=c;pick(1)});const icon=el("span","subject-icon",c.icon);icon.setAttribute("aria-hidden","true");b.append(icon,el("span",null,c.label));grid.append(b)});
+ if(stage===1)cat.skills.forEach(s=>grid.append(button(s[1],"",()=>{skill=s;pick(2)})));
+ if(stage===2)levels.forEach(([n,name,hint],i)=>{const b=button("","level",()=>start(i));const icon=el("span","subject-icon",n);icon.setAttribute("aria-hidden","true");b.append(icon,el("strong",null,name),el("small",null,i===0?"صور أو خيارات أقل":hint));grid.append(b)});
+ if(focus)head.focus();
+}
+function start(l){level=l;index=0;score=0;seed++;show();}
+function visualOf(pic){
+ const box=el("div","visual");
+ if(pic.kind==="text"){box.textContent=pic.data;if(pic.data.length>28)box.classList.add("longText")}
+ if(pic.kind==="sequence"){box.classList.add("sequence");pic.data.forEach(x=>box.append(el("span","symbol",x)));}
+ if(pic.kind==="groups"){pic.data.forEach(([sym,num])=>{const row=el("div","group");for(let i=0;i<num;i++)row.append(el("span","symbol",sym));box.append(row)});}
+ if(pic.kind==="cross"){const [sym,num,n]=pic.data,row=el("div","group");for(let i=0;i<num;i++)row.append(el("span","symbol"+(i>=num-n?" crossed":""),sym));box.append(row);}
+ if(pic.kind==="scene"){
+  const {t,places}=pic.data,row=el("div","scene");row.setAttribute("role","img");row.setAttribute("aria-label","مشهد فيه بيت وأشكال على صف واحد بمسافات مختلفة.");
+  for(let i=0;i<8;i++){const k=places.indexOf(i);row.append(el("span",null,i===t?"🏠":k<0?" ":["★","●","▲"][k]));}box.append(row);
+ }
+ return box;
+}
+function say(q,fb){
+ try{
+  if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")throw Error();
+  stopVoice();
+  const context=q.picture?.kind==="text"?q.picture.data.replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").trim():"";
+  const u=new SpeechSynthesisUtterance([context,q.p].filter(Boolean).join(". "));u.lang="ar-SA";u.rate=.86;
+  const voice=speechSynthesis.getVoices().find(v=>v.lang==="ar-SA")||speechSynthesis.getVoices().find(v=>v.lang.startsWith("ar"));
+  if(voice)u.voice=voice;
+  const err=()=>{if(!fb.textContent){fb.textContent="القراءة الصوتية غير متاحة الآن على هذا الجهاز.";fb.dataset.style="retry";}};
+  u.onerror=e=>{if(!["canceled","interrupted"].includes(e.error))err();};
+  speechSynthesis.speak(u);
+ }catch{if(!fb.textContent){fb.textContent="القراءة الصوتية غير متاحة الآن على هذا الجهاز.";fb.dataset.style="retry";}}
+}
+function show(){
+ stopVoice();H.hidden=true;P.hidden=true;E.hidden=false;E.replaceChildren();selection=[];choice=-1;locked=false;tries=0;
+ const nav=el("div","bar");nav.append(el("span","kicker",cat.label+" · "+levels[level][1]),button("رجوع للمستويات","subtle",()=>pick(2)));E.append(nav);
+ const h=heading(E,skill[1]);
+ const p=el("p","muted","السؤال "+nums(index+1)+" من ٦");E.append(p);
+ const prog=el("div","progress");prog.setAttribute("role","progressbar");prog.setAttribute("aria-label","التقدّم في الورقة");prog.setAttribute("aria-valuemin","0");prog.setAttribute("aria-valuemax","6");prog.setAttribute("aria-valuenow",String(index));const fill=el("span");fill.style.width=(index*100/6)+"%";prog.append(fill);E.append(prog);
+ const q=make(skill[0],level,index), isOrder=q.type==="order";
+ E.append(el("p","prompt",q.p));if(q.picture)E.append(visualOf(q.picture));
+ const tray=isOrder?el("div","order-tray"+(q.join?" word":"")):null;
+ if(tray){tray.setAttribute("aria-live","polite");E.append(tray);}
+ const opts=el("div","opts"+(isOrder?(q.join?" tiles":" steps-options"):""));opts.setAttribute("role","group");opts.setAttribute("aria-label",isOrder?"عناصر الترتيب":"خيارات الإجابة");E.append(opts);
+ const choices=scrambled(q.choices,seed*13+level*37+index*121+(skill[0].charCodeAt(0)||0));const btns=[];
+ const fb=el("p","feedback");fb.setAttribute("role","status");E.append(fb);
+ const actions=el("div","actions");
+ const undo=isOrder?button("تراجع خطوة","subtle",()=>{const last=selection.pop();update();if(last!==undefined)btns[last].focus()}):null;
+ const correctText=()=>isOrder?(q.join?q.a.join(""):q.a.join(" ← ")):String(q.a);
+ const check=button("تحقّق","button",()=>{
+   if(locked){if(index===5)finish();else{index++;show()}return;}
+   if(isOrder?selection.length!==q.a.length:choice<0)return;
+   const correct=isOrder?selection.every((k,i)=>choices[k]===q.a[i]):choices[choice]===String(q.a);
+   tries++;
+   if(!correct&&tries===1){
+    fb.dataset.style="retry";fb.textContent=isOrder?"جرّب مرة ثانية. فكر في أول خطوة أو حرف قبل البقية.":"جرّب مرة ثانية. ارجع للسؤال واختر إجابة أخرى.";
+    if(isOrder){selection=[];}else{choice=-1;}
+    update();btns[0].focus();return;
+   }
+   if(correct&&tries===1)score++;
+   locked=true;fb.dataset.style=correct?"good":"retry";
+   fb.textContent=correct?(tries===1?"صحيح!":"صحيح بعد المحاولة الثانية."):("الإجابة: "+correctText());
+   prog.setAttribute("aria-valuenow",String(index+1));fill.style.width=((index+1)*100/6)+"%";
+   check.textContent=index===5?"شوف نتيجتك":"السؤال التالي";update();check.focus();
+ });
+ actions.append(check);if(undo)actions.append(undo);
+ if("speechSynthesis" in window)actions.append(button("اسمع السؤال","subtle",()=>say(q,fb)));
+ E.append(actions);
+ function update(){
+  btns.forEach((b,i)=>{
+   const picked=isOrder?selection.includes(i):choice===i;
+   b.setAttribute("aria-pressed",String(picked));
+   b.disabled=locked||(isOrder&&(picked||selection.length>=q.a.length));
+  });
+  if(tray){
+   tray.replaceChildren();
+   if(!selection.length)tray.append(el("span",null,"اختياراتك تظهر هنا"));
+   selection.forEach((i,j)=>{const chip=el("span","chip");if(!q.join)chip.append(el("span","seq-label",nums(j+1)+". "));chip.append(document.createTextNode(choices[i]));tray.append(chip);});
+  }
+  if(undo)undo.disabled=locked||selection.length===0;
+  check.disabled=!locked&&(isOrder?selection.length!==q.a.length:choice<0);
+ }
+ choices.forEach((c,i)=>{const b=button(c,"opt",()=>{
+  if(locked)return;
+  if(isOrder){selection.push(i);}else{choice=i;}
+  update();
+  if(isOrder){(selection.length===q.a.length?check:btns.find(x=>!x.disabled))?.focus();}
+ });if(q.picture?.kind==="sequence"&&symbols.includes(c))b.setAttribute("aria-label",["نجمة","دائرة","معيّن","مثلث","مربع","قلب"][symbols.indexOf(c)]);btns.push(b);opts.append(b)});
+ update();h.focus();
+}
+function finish(){
+ stopVoice();E.replaceChildren();
+ const h=heading(E,"أكملت الورقة!");
+ E.append(el("p","muted",skill[1]+" · "+levels[level][1]),el("p","result",nums(score)+" من ٦"),el("p",null,"إجابات صحيحة من أول محاولة. تقدر تعيد الورقة أو تختار مستوى ثاني."));
+ const actions=el("div","actions");actions.append(button("أعد الورقة","button",()=>start(level)),button("اختر مستوى آخر","subtle",()=>pick(2)),button("اختر مهارة أخرى","subtle",()=>pick(1)));E.append(actions);h.focus();
+}
+pick(0,false);
+</script>
+</body>
+</html>
