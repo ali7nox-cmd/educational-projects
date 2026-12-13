@@ -24,12 +24,44 @@ h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,5vw,2.4rem);line-height:1.32;margin:.
 .tools,.actions{margin-top:.65rem}.actions .button{min-width:120px}.feedback{font-weight:800;margin-top:.5rem}.feedback:empty{display:none}.feedback[data-style=good]{background:#dff6e8;color:#125d42;padding:.4rem .7rem;border-radius:9px}.feedback[data-style=retry]{background:#fff2dc;color:#694414;padding:.4rem .7rem;border-radius:9px}.result{font-size:clamp(1.5rem,6vw,2.2rem);font-weight:900;color:var(--teal);margin:.45rem 0}.foot{font-size:.84rem;color:var(--muted);text-align:center;margin-top:1rem}.foot a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subjects,.levels{grid-template-columns:1fr}.level{text-align:start}.level .subject-icon{display:inline-grid;margin:0 0 0 .35rem;vertical-align:middle}.level small{padding-inline-start:2.6rem}.navlink{font-size:.78rem}.opt{padding:.5rem .38rem}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .13s,border-color .13s}}
+
+/* Illustration-first surfaces and touch targets */
+:root{--ink:#173751;--muted:#405a70;--line:#cbdbe3}
+main{padding-top:clamp(10px,2.5vw,22px)}.hero{margin-bottom:1rem;min-height:170px;display:grid;align-content:center}.hero p{max-width:29em}.hero .badge{justify-self:start}.hero .hero-art{position:absolute;inset:auto auto -17px 5%;width:154px;height:124px;opacity:1;pointer-events:none}.hero .hero-art .art{position:absolute;width:92px;height:92px;filter:drop-shadow(0 6px 8px #061b2565)}.hero .hero-art .art:first-child{left:45px;top:-14px;transform:rotate(-8deg)}.hero .hero-art .art:nth-child(2){left:0;top:37px;transform:rotate(12deg)}.hero .hero-art .art:last-child{left:76px;top:46px;transform:rotate(-10deg)}
+.box{padding:clamp(12px,3.7vw,26px)}.box h2{font-size:clamp(1.26rem,4.4vw,1.62rem)}.prompt{font-size:clamp(1.25rem,5vw,1.64rem);max-width:46ch;line-height:1.5}.caption{font-weight:800;font-size:.84rem;line-height:1.5;color:var(--teal);margin-top:.5rem}.steps{gap:.34rem}.steps span{font-size:.85rem}
+.art{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.subjects button{min-height:93px;display:flex;align-items:center;gap:.6rem;text-align:start;font-size:1.12rem;padding:.35rem .55rem}.subjects button .art{width:64px;height:64px;flex:none;background:#e6f2f0;border-radius:13px;padding:4px}
+.skills button{min-height:68px;font-size:1.03rem}.level{min-height:74px}.level .subject-icon{font-size:1.04rem}.progress{height:8px}
+.illustrated{margin:.6rem 0;border:1px solid #cbdfe8;border-radius:17px;background:#f0f7f8;overflow:hidden;position:relative}
+.scene-art{position:relative;display:flex;justify-content:center;align-items:center;gap:clamp(4px,2vw,14px);min-height:clamp(112px,28vw,180px);padding:8px 10px}
+.scene-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scene-art>.art{z-index:1;width:clamp(66px,21vw,131px);height:clamp(66px,21vw,131px);filter:drop-shadow(0 5px 3px #35566818)}
+.scene-art>.art:only-of-type{width:clamp(92px,30vw,154px);height:clamp(92px,30vw,154px)}
+.art-caption{z-index:1;position:relative;display:block;padding:.3rem .8rem;background:#fff;font-size:clamp(1.18rem,5vw,1.66rem);line-height:1.6;text-align:center;font-weight:900}
+.story-text{position:relative;z-index:1;margin:0;padding:.66rem .8rem;background:#fff;line-height:1.7;font-size:clamp(1.15rem,4.5vw,1.45rem);font-weight:700}
+.word-picture{display:grid;grid-template-columns:minmax(86px,1fr) minmax(0,1.35fr);align-items:center;justify-items:center;background:linear-gradient(135deg,#f6fbfb,#e0f0ee);padding:.4rem .6rem;gap:.5rem;min-height:108px}
+.word-picture:has(.art:only-child){grid-template-columns:1fr}.word-picture>.art{width:clamp(76px,28vw,134px);height:clamp(76px,28vw,134px)}
+.big-word{font-size:clamp(1.5rem,7vw,2.6rem);font-weight:900;line-height:1.55;overflow-wrap:anywhere;display:block;text-align:center}
+.letter-display{padding:.08em .45em;font-size:clamp(3rem,16vw,6rem);line-height:1.55;color:var(--navy);font-weight:900;margin-inline:auto;min-width:95px;text-align:center}
+.blank-letters{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem}.blank-letters span{min-width:37px;background:#fff;border:1px solid #b8d0d9;border-radius:8px;text-align:center;font-weight:900;font-size:1.65rem}
+.q-board{padding:.5rem;background:#eef7f8;display:grid;gap:.42rem}.part{background:#fff;border:1px solid #c9dde6;border-radius:12px;padding:.35rem}.groups-layout{display:grid;gap:.45rem;grid-template-columns:1fr}.q-title{font-size:.92rem;font-weight:800;text-align:center}.tokens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-content:center;gap:3px;max-width:465px;margin-inline:auto}.tokens.cells-1{grid-template-columns:56px}.tokens.cells-2{grid-template-columns:repeat(2,minmax(0,68px))}.tokens.cells-3{grid-template-columns:repeat(3,minmax(0,68px))}.tokens.cells-4{grid-template-columns:repeat(4,minmax(0,68px))}
+.token{border:1px solid transparent;border-radius:9px;background:#f4fafb;position:relative;height:clamp(48px,13vw,68px);padding:2px;min-width:0;display:grid;place-items:center}.token .art{width:100%;height:100%;max-width:61px}.token[aria-pressed=true]{background:#dbf3e7;border-color:#378b78}.token .done-tag{position:absolute;inset:auto 1px 1px auto;background:#166450;color:white;border-radius:8px;font-size:.73rem;line-height:1.4;min-width:17px;padding:0 2px;font-weight:900}.token .done-tag:empty{display:none}.token.removed{background:#f6eae5;border-color:#ab5c51}.token.removed .art{opacity:.34}.token.removed::after{content:"";position:absolute;inset:auto 9% 49% 9%;border-top:3px solid #933325;transform:rotate(-33deg)}.token.removed .done-tag{display:none}.token[disabled]{opacity:1;cursor:default}
+.touch-help{color:#315565;font-size:.9rem;font-weight:700;padding:.15rem .2rem;text-align:center}.scene-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:.5rem}.group-b{min-height:95px;display:grid;place-items:center;align-content:start;gap:.2rem}.group-b .tokens{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:280px;gap:2px}.group-b .art{height:clamp(30px,9vw,50px);min-width:0}.group-b .opt-label{display:block;font-size:1rem;font-weight:900;text-align:center}.group-b[aria-pressed=true] .art{opacity:1}
+.distance-map{height:clamp(132px,34vw,212px);position:relative}.map-point{position:absolute;left:var(--pos);bottom:21%;transform:translateX(-50%);display:grid;justify-items:center;align-items:center;gap:1px;width:clamp(51px,20%,104px);padding:2px 1px 4px;min-height:76px}.map-point .art{width:100%;height:clamp(40px,13vw,90px)}.map-point .opt-label{font-size:clamp(.72rem,2.7vw,1.05rem);line-height:1.15;white-space:normal}.map-point.reference{background:#fff6df;border:1px solid #9d8361;border-radius:12px;font-weight:900;color:#503e2b;box-shadow:0 2px 4px #69522c26}.map-point.opt{background:#fafffff8;border-width:2px}.map-point.opt[aria-pressed=true]{background:#c9f2e7;border-color:#08756c}.map-point:focus-visible{z-index:2}
+.pattern-track{display:grid;justify-content:center;grid-template-columns:repeat(var(--tiles),minmax(0,1fr));gap:3px;padding:.42rem;direction:rtl}.frame{min-width:0;display:grid;place-items:center;border-radius:8px;border:1px solid #d8e5e9;background:#fff;min-height:clamp(32px,9vw,68px)}.frame .art{width:100%;height:auto;max-width:64px}.frame.missing{background:#e2f2ee;border:2px dashed #599689;color:#174f47;font-weight:900;font-size:1.2rem}
+.opts{gap:.56rem}.opt{border-width:2px;min-height:62px;font-size:clamp(1.02rem,4.3vw,1.19rem);font-weight:800}.opt[aria-pressed=true]{background:#dbf6ee}.opt:disabled{opacity:.87}.opt.picture-opt{display:grid;justify-items:center;align-items:center;align-content:center;gap:.28rem;padding:.25rem .5rem .4rem;min-height:90px}.picture-opt>.art{width:clamp(52px,17vw,91px);height:clamp(52px,17vw,91px)}.picture-opt .opt-label{line-height:1.4}.opts.steps-options .picture-opt{grid-template-columns:58px 1fr;justify-items:start;text-align:start;gap:8px;min-height:70px}.opts.steps-options .picture-opt .art{width:55px;height:55px}.opts.big-options .opt{font-size:clamp(1.5rem,7vw,2.6rem);line-height:1.38}.order-tray.word .chip{font-size:1.6rem}.tools{margin-top:.4rem}.hint-box{background:#fff2d7;border:1px solid #ebd1a3;border-radius:13px;padding:.62rem .8rem;margin-top:1rem}.hint-box strong{display:block;color:#644519;font-size:.87rem}.actions .button,.actions .subtle{min-height:50px}.foot{margin-top:.7rem}
+@media(min-width:650px){.groups-layout.two{grid-template-columns:1fr 1fr}.hero .hero-art{left:6%;width:167px}.hero p{max-width:min(80%,32em)}}
+@media(max-width:560px){.hero .hero-art{display:none}.hero{min-height:136px}.subjects button{min-height:68px}.subjects button .art{width:51px;height:51px}.steps span{font-size:.77rem}.picture-opt>.art{max-height:65px}}
+@media(max-width:375px){.bar{gap:.24rem}.bar .subtle{font-size:.86rem;padding-inline:.55rem}.token{min-height:46px}.actions .button,.actions .subtle{min-height:47px}.actions .button{min-width:99px;padding-inline:.65rem}.opts.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.number-group .art{height:clamp(70px,25vw,135px);width:100%;max-width:180px}.number-group .opt-label{font-size:1.45rem}
+.token{overflow:hidden;grid-template-rows:minmax(0,1fr)}.token .art{max-height:100%;align-self:stretch}
+.letter-board{position:relative}.letter-board>.art.letter-guides{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}.letter-board .letter-display{z-index:1}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><img src="logo.jpg" alt=""><span>العبود للتعليم</span></a><a class="navlink" href="./#worksheets">العودة لأوراق العمل</a></div></header>
 <main class="wrap">
-<section class="hero" id="hero"><span class="badge">١٨ مهارة · ٣ مستويات</span><h1>أوراق العمل التفاعلية</h1><p>اختر المهارة اللي تبي تتدرّب عليها. في كل ورقة ٦ تمارين، وتقدر تتدرّب على راحتك وبدون مؤقّت.</p></section>
+<section class="hero" id="hero"><span class="badge">١٨ مهارة · ٣ مستويات</span><h1>أوراق العمل التفاعلية</h1><p>اختر المهارة اللي تبي تتدرّب عليها. تعلّم بالصور واللمس. في كل ورقة ٦ تمارين على مهارة واحدة، بدون مؤقّت.</p><div class="hero-art" id="hero-art" aria-hidden="true"></div></section>
 <section class="box" id="picker"></section>
 <section class="box" id="exercise" hidden></section>
 <p class="foot"><a href="worksheets.html">تبي ورقة تطبعها؟ افتح مكتبة أوراق العمل PDF</a><br>تدريب بلا تسجيل أو طلب بيانات الطالب.</p>
@@ -224,8 +256,391 @@ function make(id,l,i){
  }
 }
 
+
+/* Illustrated worksheet kit. Artwork uses local vector paths, not platform emoji. */
+const art={
+apple:['تفاحة','<path fill="#ee5652" d="M50 34c-16-14-38-4-38 18 0 21 17 39 29 34 7-3 11-3 17 0 13 5 31-15 31-36 0-20-21-29-39-16z"/><path fill="none" d="M49 33q3-16 12-21"/><path fill="#62bd80" d="M54 24q13-17 29-11-8 16-29 11z"/><path stroke="#ffa59f" stroke-width="5" fill="none" d="M24 49q0-7 7-11"/>'],
+banana:['موزة','<path fill="#ffc950" d="M16 29l8 8c15 38 41 35 62 3l8 2C83 81 52 93 30 71 20 61 16 45 16 29z"/><path fill="#ffe793" d="M24 37c17 36 41 33 62 3-15 39-49 46-62-3z"/><path fill="#94713b" d="M14 24l9-1 3 10-9 5zM86 38l7-3 5 7-7 5z"/>'],
+orange:['برتقالة','<circle cx="48" cy="57" r="31" fill="#ffad53"/><path fill="#61ad72" d="M47 26q11-19 31-15-5 16-31 15z"/><path fill="none" stroke="#ffdb9a" stroke-width="5" d="M24 55q2-12 11-16"/><circle cx="68" cy="62" r="2" fill="#a95632"/><circle cx="63" cy="71" r="2" fill="#a95632"/>'],
+strawberry:['فراولة','<path fill="#ee5e68" d="M16 43c1-34 65-34 67 0 1 22-23 49-34 49S14 66 16 43z"/><path fill="#60b882" d="M30 31 18 19l19 2 11-12 8 12 19-4-8 15-15 3z"/><path stroke="#ffde9a" stroke-width="5" d="M36 48v2m23-4v2M47 64v2m15 1v2M48 78v2"/>'],
+book:['كتاب','<path fill="#507dd9" d="M20 16h55a9 9 0 019 9v52H24a10 10 0 00-10 11V25a9 9 0 016-9z"/><path fill="#f7fcff" d="M24 74h60v14H24a7 7 0 010-14z"/><path fill="#bddef8" d="M32 34h38v20H32z"/>'],
+books:['كتب','<path fill="#70c4ad" d="M11 61h77v18H11z"/><path fill="#f8cf69" d="M20 42h74v17H20z"/><path fill="#6894df" d="M15 24h69v17H15z"/><path stroke="#fff" d="M27 32h29m-24 18h29M22 70h29"/>'],
+pen:['قلم','<path d="M19 77 69 19a9 9 0 0113 12L33 89l-17 2z" fill="#6b9be8"/><path d="m63 25 13 12M24 71l14 12" fill="none"/><path fill="#fee0af" d="m17 80 13 9-15 3z"/><path fill="#f4ca68" d="m67 23 8-8 13 11-8 9z"/>'],
+pencil:['قلم رصاص','<path fill="#ffcf64" d="m17 77 48-58 15 13-48 58-18 4z"/><path fill="#f291a2" d="m65 19 7-8 15 12-7 9z"/><path fill="none" d="m26 79 47-56"/><path fill="#ffe3b5" d="m17 77 15 13-18 4z"/>'],
+ruler:['مسطرة','<path fill="#75c6bb" d="m14 70 53-53 21 21-53 53z"/><path fill="none" d="m24 62 7 7m1-15 5 5m3-13 7 7m1-15 5 5m3-13 7 7m1-15 5 5"/>'],
+bag:['حقيبة','<path fill="none" stroke-width="5" d="M37 27v-6a13 13 0 0126 0v6"/><path fill="#5575cd" d="M20 45a28 28 0 0160 0v39c0 6-6 9-12 9H32c-6 0-12-3-12-9z"/><path fill="#67c3b4" d="M30 63q20-7 40 0v18H30z"/><path fill="none" d="M32 46q18-7 36 0m-26 23h17"/>'],
+key:['مفتاح','<path fill="#ffd465" d="M42 40a18 18 0 1122 22l-9 9h-8v8h-8l-8 9H17V75z"/><circle cx="57" cy="42" r="6" fill="#fff6d7"/>'],
+lock:['قفل','<path fill="none" stroke-width="8" d="M33 42V30a17 17 0 0134 0v12"/><rect x="23" y="42" width="54" height="42" rx="8" fill="#ffcd61"/><path fill="none" stroke-width="5" d="M50 59v10"/>'],
+bell:['جرس','<path fill="#f9bf5a" d="M23 71q10-10 10-31a17 17 0 1134 0q0 21 10 31z"/><path fill="#da9468" d="M44 72h12v9a6 6 0 01-12 0z"/><path fill="none" d="M22 30l-8 8m65-8 8 8"/>'],
+lamp:['مصباح','<path fill="#ffe597" d="M50 15a23 23 0 00-14 41l4 9h20l4-9a23 23 0 00-14-41z"/><path fill="#7798d9" d="M39 66h22v13H39z"/><path fill="none" d="M45 85h10M50 47v18m-6-22 6 4 6-4"/>'],
+phone:['هاتف','<rect x="27" y="13" width="46" height="75" rx="9" fill="#5b7ec9"/><rect x="34" y="23" width="32" height="50" rx="3" fill="#cdeef6"/><path d="M46 80h8"/>'],
+umbrella:['مظلة','<path fill="none" stroke-width="4" d="M50 19v58q0 20 17 12 5-3 5-8"/><path fill="#78a8f0" d="M12 54a38 38 0 0176 0q-10-9-20 0-9-9-18 0-10-9-19 0-9-9-19 0z"/><path fill="#b2d4f5" d="M31 53q1-27 19-37 15 10 18 36-9-8-18 0-10-8-19 1z"/>'],
+towel:['منشفة','<path fill="#75c8bd" d="M23 22h49l7 58H23z"/><path d="M23 29h49M23 69h55M33 73v7m11-7v7m11-7v7m11-7v7" stroke="#f4ffff"/><path fill="none" d="M19 22h63"/>'],
+hat:['قبعة','<path fill="#eaa363" d="M19 64h64q12 3 8 12H9q-4-8 10-12zM26 63l5-27q18-16 38 0l6 27z"/><path fill="#9f6785" d="M27 55h46l2 9H26z"/>'],
+broom:['مكنسة','<path fill="none" stroke="#925636" stroke-width="6" d="M55 11 45 63"/><path fill="#f7bc58" d="M31 54h28l9 30q-26 12-53 0z"/><path d="M31 66l-5 19m18-18-2 22m14-22 4 18"/>'],
+spoon:['ملعقة','<ellipse cx="62" cy="29" rx="17" ry="22" fill="#b5c8da" transform="rotate(35 62 29)"/><path fill="#9ab5cc" d="m52 46-7-5-29 41q-3 9 7 7z"/>'],
+brush:['فرشاة','<path fill="#d88756" d="m17 77 46-45 8 9-44 48z"/><path fill="#81acd4" d="m56 36 17-19 16 15-18 18z"/><path fill="#fac570" d="m73 17 10-7 13 13-7 9z"/>'],
+scissors:['مقص','<path fill="#c9d9ea" d="M43 57 70 14l8-3-1 13-23 43zm10 0L23 16l-9-3 2 12 24 41z"/><circle fill="#78cbb8" cx="32" cy="73" r="12"/><circle fill="#78cbb8" cx="65" cy="73" r="12"/><circle cx="49" cy="58" r="4" fill="#475f77"/>'],
+clock:['ساعة','<circle cx="50" cy="50" r="34" fill="#f7cc71"/><circle cx="50" cy="50" r="27" fill="#fffdfa"/><path fill="none" stroke-width="4" d="M50 31v20l12 7"/><path d="M50 24v3m0 46v3M24 50h3m46 0h3"/>'],
+mirror:['مرآة','<path fill="#fbcc73" d="M46 67v21h9V67z"/><ellipse cx="50" cy="42" rx="25" ry="31" fill="#99ceec"/><path stroke="#fff" stroke-width="4" d="M37 44 51 25m-5 26 9-12"/>'],
+headphones:['سماعة','<path fill="none" stroke-width="8" d="M21 61V46a29 29 0 0158 0v15"/><rect x="15" y="54" width="22" height="27" rx="7" fill="#9a91dc"/><rect x="63" y="54" width="22" height="27" rx="7" fill="#9a91dc"/>'],
+camera:['كاميرا','<path fill="#6986c1" d="M15 32h20l5-9h20l5 9h19q7 0 7 7v35H9V39q0-7 6-7z"/><circle cx="50" cy="54" r="16" fill="#b7e4f2"/><circle cx="50" cy="54" r="9" fill="#6cadaf"/><path stroke="#fff" d="M72 42h9"/>'],
+ball:['كرة','<circle cx="50" cy="50" r="34" fill="#fff9ec"/><path fill="#6799df" d="m50 33 15 11-6 17H42l-6-17zM49 16l-8 9 17 1 6-6m19 23-12 1-5 16 13 8M40 82l5-15 15 2 3 12M16 53l13-8-3-14-7 7"/><path fill="none" d="m50 33 1-7m14 18 6 0m-12 17 1 8m-18-8-8 10m2-27-7 1"/>'],
+door:['باب','<path fill="#9c6949" d="M21 90V13h58v77z"/><path fill="#e7ac77" d="M29 87V20h42v67z"/><circle cx="62" cy="56" r="3" fill="#fff0b8"/><path d="M17 90h66"/>'],
+fish:['سمكة','<path fill="#7abce6" d="M15 52q18-29 53-13l19-16-2 30 4 19-22-13Q32 77 15 52z"/><circle cx="31" cy="47" r="4" fill="#243b54"/><path fill="none" d="M45 42q7 8 2 18"/>'],
+sun:['شمس','<circle cx="50" cy="50" r="23" fill="#ffc85c"/><path stroke="#e9a449" stroke-width="4" d="M50 11v9m0 60v9M11 50h9m60 0h9M22 22l6 6m44 44 6 6m0-56-6 6M28 72l-6 6"/>'],
+moon:['قمر','<path fill="#ffcf71" d="M66 15a36 36 0 1021 53A38 38 0 0166 15z"/><path fill="#728bc8" d="m79 22 3 8 8 2-7 5 1 9-6-6-8 3 3-8-5-6 8-1z"/>'],
+cat:['قط','<path fill="#ecac73" d="M20 45V18l20 13q11-4 20 0l20-13v28c20 42-78 53-62 6z"/><path fill="none" d="M24 55 9 51m15 13L8 68m68-13 15-4m-15 13 16 4M35 47v4m30-4v4m-20 8 5 4 5-4"/>'],
+whale:['حوت','<path fill="#77a6df" d="M14 56q4-30 37-22 17 4 23 18l15-13 3 23-14 8c-17 20-58 21-63-3z"/><path fill="none" stroke="#6ca9c8" d="M37 31q-9-16-19-13m20 11q3-17 16-19"/><circle cx="30" cy="53" r="3" fill="#2c526a"/>'],
+elephant:['فيل','<path fill="#a7a8d9" d="M10 50q0-25 32-24 25 0 31 20l5 14q7 3 9-11 15 4 9 18-4 14-23 10l-8-6v17H53V72H33v16H21V69z"/><path fill="#c7bae7" d="M52 42q-21-15-22 14 8 15 20 9z"/><circle cx="66" cy="47" r="3" fill="#2d3c64"/>'],
+peach:['خوخ','<path fill="#ffa37d" d="M50 32c-25-15-40 0-38 22 4 28 36 43 49 30 21-12 31-26 25-42-5-15-22-20-36-10z"/><path fill="#6eb47c" d="M51 32q8-23 28-21-2 15-28 21z"/><path fill="none" stroke="#cb676c" d="M50 33q-10 20 9 43"/>'],
+house:['بيت','<path fill="#fff0d2" d="M22 43h56v42H22z"/><path fill="#ce6959" d="M10 47 50 14l40 33z"/><path fill="#6b9fd6" d="M30 51h14v15H30z"/><path fill="#b77850" d="M55 60h15v25H55z"/>'],
+shoe:['حذاء','<path fill="#6e9fdb" d="M15 62q8-18 26-22l12 12q10 14 20 12 18 0 20 15H12z"/><path fill="#fff9ef" d="M11 78h81v8H11z"/><path stroke="#f8fdff" d="M35 53l9 5m-2-10 9 5"/>'],
+palm:['نخلة','<path fill="#c59563" d="M43 89 49 46l9 1 4 42z"/><path fill="#60b384" d="M52 43Q17 42 12 26q32-9 42 14-2-25 19-30 8 10-10 31 20-18 32-2-8 22-38 12-21 13-39 1 10-14 34-9z"/>'],
+window:['نافذة','<rect x="17" y="16" width="66" height="60" rx="4" fill="#b2e1ef"/><path fill="none" stroke-width="5" d="M51 18v56M19 46h62"/><path fill="#d89c6b" d="M13 76h74v9H13z"/><path fill="#fff" stroke="none" d="m26 38 11-15-5 13zm34 31 15-18-7 15z"/>'],
+basket:['سلّة','<path fill="none" stroke-width="5" d="M32 42V33a18 18 0 0136 0v9"/><path fill="#e7ae65" d="M17 44h66l-10 37H27z"/><path fill="none" d="M37 52l4 22m22-22-4 22M25 61h50m-46 10h42"/>'],
+kite:['طائرة ورقية','<path fill="#6c9de2" d="m51 12 28 22-28 37-28-37z"/><path fill="#f2b96a" d="m51 12 28 22-28 37z"/><path fill="none" d="M51 71q20 8 10 19-6 6 6 7M23 34q26-7 56 0M51 12v59"/>'],
+cup:['كوب','<path fill="#c7e9f4" d="M25 23h50l-7 61H32z"/><path fill="#7bc5e5" d="M30 53q10 7 20 1 11-6 21-1l-3 31H32z"/><path stroke="#fff" stroke-width="4" d="m38 34 2 11"/>'],
+milk:['حليب','<path fill="#e3f3fd" d="M28 34 42 16h22l9 17v51H28z"/><path fill="#82b5e6" d="M28 34h45v13H28zM29 67h43v17H29z"/><path fill="#a4c7ed" d="M42 16v18h31l-9-18z"/><path fill="#7aa9dc" d="M50 48q-13 12-2 15 14 0 2-15z"/>'],
+bread:['خبز','<path fill="#e6aa62" d="M12 55c-8-30 82-43 77-7l-3 18c-2 13-65 22-73 8z"/><path fill="none" stroke="#fff1bc" stroke-width="5" d="m28 44 9 14m8-20 10 14m8-20 10 13"/>'],
+camel:['جمل','<path fill="#dba370" d="M16 58q7-14 12-3 6-20 19-16 6 2 12 17l8-10 3-19q9-9 20 1l-4 12-10 2-2 23-12 6-5 19h-7l1-18H31l-4 18h-8l2-23z"/><circle cx="81" cy="30" r="2.4" fill="#2b3740"/>'],
+oil:['زيت','<path fill="#eecb6b" d="M43 26h14v10l10 12v37H33V49l10-13z"/><path fill="#68a782" d="M41 14h18v13H41zM34 59h32v12H34z"/>'],
+frog:['ضفدع','<circle cx="29" cy="37" r="13" fill="#91cc7d"/><circle cx="69" cy="37" r="13" fill="#91cc7d"/><ellipse cx="49" cy="59" rx="33" ry="23" fill="#7fbd71"/><path fill="none" d="M34 60q14 13 30 0M29 33v5m40-5v5"/>'],
+envelope:['ظرف','<rect x="14" y="29" width="72" height="45" rx="4" fill="#ffdd91"/><path fill="none" d="m15 33 35 24 35-24m-70 37 24-19m22 0 23 19"/>'],
+pharmacy:['صيدلية','<path fill="#e4f6ef" d="M18 38h64v47H18z"/><path fill="#70bda0" d="M14 23h72v19H14z"/><path fill="#aaccdc" d="M56 52h18v33H56z"/><path stroke="#488968" stroke-width="8" d="M35 51v23M24 63h22"/>'],
+shirt:['قميص','<path fill="#7db4e5" d="m34 18-22 13 10 23 12-5v36h34V49l10 5 10-23-23-13q-15 16-31 0z"/><path d="M48 34v42" stroke="#b9ddf8"/>'],
+thobe:['ثوب','<path fill="#f8fbff" d="m40 14-21 11-11 38 15 5 10-23-5 44h45l-5-44 10 23 15-5-12-38-21-11z"/><path fill="none" d="M41 14q8 8 19 0M50 23v26m4-7h12v11H54z"/>'],
+cloud:['غيمة','<path fill="#c7dfef" d="M19 68a16 16 0 01-1-30 16 16 0 0115-10 21 21 0 0139 8c21-1 25 32 4 32z"/>'],
+box:['صندوق','<path fill="#e9b577" d="M17 36h66v47H17z"/><path fill="#f7cf99" d="m17 36 11-17h45l10 17z"/><path fill="#c98757" d="M44 36h12v30H44z"/>'],
+rose:['وردة','<path fill="none" stroke="#6d9b70" stroke-width="5" d="M51 54v36m0-17q-20 2-25-12 18-4 25 12zm0 7q20 0 24-13-16-5-24 13z"/><path fill="#ef8093" d="M34 52c-21-10-10-30 3-27-4-17 24-18 27 0 20-2 22 22 5 27-9 16-28 13-35 0z"/><circle cx="51" cy="36" r="8" fill="#fac7cf"/>'],
+horse:['حصان','<path fill="#c58c65" d="M18 57q10-21 33-10l14-24 10-7 1 12 12 13-3 10-14 0-8 20-8 17h-8l2-17-15-2-6 19h-8l1-21z"/><path fill="#9b6956" d="M17 56q-16-2-9 14l6 3zM64 26l-13 22 13 5 12-26z"/><circle cx="77" cy="39" r="2.4" fill="#263e4c"/>'],
+feather:['ريشة','<path fill="#94a9df" d="M15 83q1-63 72-69-3 57-64 65z"/><path fill="none" d="M14 89q22-26 58-63M34 65l-6-16m18 5 15 1m-7-10-3-13"/>']
+};
+
+Object.assign(art,{
+soap:['صابون','<rect x="20" y="38" width="60" height="43" rx="15" fill="#9cd7ca"/><path fill="#d7faf1" stroke="none" d="M27 54q5-11 17-11h18q6 3 1 7H46q-11 1-13 9-5 4-6-5z"/><circle cx="76" cy="25" r="9" fill="#d4f4fa"/><circle cx="58" cy="16" r="6" fill="#e2f9fa"/>'],
+faucet:['صنبور الماء','<path fill="#adc8d9" d="M23 25h39q17 0 17 15v16H67V42H41v39H20V42h-8V29h8z"/><path fill="none" stroke-width="5" d="M44 25V15m-9 0h18"/><path fill="#76c8ed" d="M70 62q-17 19 2 21 16-2-2-21z"/>'],
+wash:['غسل اليدين','<path fill="#adc8d9" d="M14 16h52q13 0 13 12v17H67V31H14z"/><path stroke="#57b6db" stroke-width="4" d="M71 52v9m7-4 2 9"/><path fill="#dda281" d="M15 72 25 58q3-4 6-1 2 2 0 5l-3 5 10-5 16-2q5-1 6 3t-6 6l-9 3 13-1 15 2q8 5 1 9l-30 5-16-2z"/><circle cx="56" cy="47" r="6" fill="#cbf1fb"/><circle cx="45" cy="52" r="5" fill="#dbf6fb"/>'],
+tooth:['فرشاة الأسنان','<path fill="#6bbdaa" d="M29 75 65 29l8 6-33 50q-12 10-11-10z"/><path fill="#b4dbf5" d="m55 25 10-13 19 13-11 14z"/><path fill="none" d="m59 21 12 9m-5-14 12 9"/>'],
+paste:['معجون الأسنان','<path fill="#d7eff6" d="M26 24h49l-10 48H35z"/><rect x="36" y="70" width="28" height="13" rx="3" fill="#74bdb0"/><path fill="#9ec8e9" d="M31 45h40l-3 14H34z"/>'],
+comb:['مشط','<path fill="#a28cd1" d="M17 38q0-8 8-8h50q10 0 10 10v8H62L31 80H22l-5-10z"/><path fill="none" d="M28 45v18m8-18v12m8-12v7m8-7v4"/>'],
+tissue:['منديل','<path fill="#8ec4e7" d="M16 48h68v33H16z"/><path fill="#fffdf5" d="M32 50q11-17 4-24 14 4 18-6 15 10 14 30z"/><path d="M25 62h50" stroke="#b4e0f2"/>'],
+bin:['سلّة المهملات','<path fill="#88b7a7" d="M23 33h54l-7 51H30z"/><path fill="#6fa593" d="M19 26h62v9H19z"/><path fill="none" d="M43 25v-7h14v7m-17 22 3 26m17-26-3 26"/>'],
+case:['مقلمة','<rect x="13" y="35" width="74" height="40" rx="11" fill="#8d99de"/><path fill="none" d="M16 48h67m-41 3h14v8H42z"/>'],
+notebook:['دفتر','<rect x="20" y="15" width="61" height="70" rx="5" fill="#fff9e7"/><path fill="#81b5e0" d="M20 15h10v70H20z"/><path fill="none" stroke="#7394ad" d="M38 31h31M38 43h31M38 55h31M38 67h31"/>'],
+paper:['ورقة','<path fill="#fffdf5" d="M23 14h44l12 13v59H23z"/><path fill="#d4e4ed" d="M67 14v13h12z"/><path stroke="#89a8c0" d="M34 42h33M34 54h33M34 66h24"/>'],
+plate:['صحن','<ellipse cx="50" cy="54" rx="37" ry="28" fill="#d8edf8"/><ellipse cx="50" cy="54" rx="24" ry="15" fill="#fffdf5"/>'],
+fridge:['ثلاجة','<rect x="23" y="12" width="54" height="76" rx="6" fill="#a9cee6"/><path fill="none" d="M24 40h52M34 22v10m0 17v17m31 22v3m-31-3v3"/>'],
+shelf:['رفّ','<path fill="#c68f63" d="M13 27h74v7H13zm0 36h74v7H13zM18 31h6v54h-6zm58 0h6v54h-6z"/><path fill="#8cb8dc" d="M28 38h13v24H28z"/><path fill="#eaaa72" d="M44 44h16v18H44z"/>'],
+hanger:['علّاقة','<path fill="none" stroke-width="4" d="M44 27a8 8 0 1114 5l-8 7v6l34 23q4 5-3 7H18q-7-2-2-7l34-23"/>'],
+cloth:['ملابس','<path fill="#e5a9c3" d="m34 16-22 14 9 23 13-7v38h33V46l12 7 9-23-21-14q-17 15-33 0z"/>'],
+bed:['سرير','<path fill="#be8b69" d="M12 37h8v43h-8zm67 18h9v25h-9z"/><path fill="#85c9bd" d="M20 54h59v20H20z"/><rect x="21" y="46" width="24" height="12" rx="5" fill="#fff8e8"/>'],
+receipt:['فاتورة','<path fill="#fffdf5" d="M25 13h50v75l-7-5-8 5-9-5-9 5-8-5-9 5z"/><path stroke="#648cab" d="M36 32h27M36 44h27M36 56h17m-17 13h26"/>'],
+money:['نقود','<rect x="10" y="30" width="76" height="41" rx="6" fill="#9accaa"/><circle cx="48" cy="50" r="11" fill="#d4edd4"/><path fill="none" d="M19 42v15m57-15v15"/><circle cx="76" cy="71" r="16" fill="#f6c963"/>'],
+checkout:['محاسب','<path fill="#879cdd" d="M24 48h54l8 30H16z"/><path fill="#c5e6f6" d="M28 25h38v21H28z"/><path stroke="#f8f7e8" d="M33 57h10m7 0h10m6 0h9m-42 9h32"/>'],
+list:['قائمة','<rect x="22" y="18" width="56" height="65" rx="5" fill="#fffdf5"/><path fill="#79b6a8" d="M39 13h20v10H39z"/><path fill="none" stroke="#548980" d="m32 40 4 4 6-8m-10 18 4 4 6-8m-10 18 4 4 6-8m9-26h16m-16 14h16m-16 14h16"/>'],
+shirtTag:['بطاقة سعر','<path fill="#f5ca77" d="M22 35 39 19h37v37L49 83 17 50z"/><circle cx="65" cy="31" r="4" fill="#fffbee"/><path fill="none" d="M33 49h26m-20 11h13"/>'],
+exit:['إشارة خروج','<rect x="12" y="24" width="76" height="53" rx="8" fill="#5fba8d"/><path fill="none" stroke="#fff" stroke-width="6" d="M42 36H28v29h14m8-15h24m-8-8 8 8-8 8"/>'],
+noentry:['ممنوع الدخول','<circle cx="50" cy="50" r="33" fill="#dc625d"/><path stroke="#fff" stroke-width="12" stroke-linecap="round" d="M29 50h42"/>'],
+crossing:['ممر المشاة','<path fill="#9eafbe" d="M29 17h42l19 66H10z"/><path stroke="none" fill="#fffef2" d="M29 29h42l2 6H27zm-5 15h52l3 7H21zm-6 17h64l4 9H14z"/>'],
+wet:['أرضية مبللة','<path fill="#f8d174" d="M50 15 88 78H12z"/><path stroke-width="4" fill="none" d="m37 66 21-22m0 0-9-4-8 8m17-4 8 13m-21 9h24"/><circle cx="62" cy="35" r="3" fill="#2b4d59"/>'],
+glass:['زجاج مكسور','<path fill="#a6d8e8" d="m18 23 45 5-15 18 19 3-19 12-8 21zm34 43 12-10 15 26-24 2zm19-29 10-11 9 23z"/><path stroke="#f0fbfd" d="m26 32 13 35m17 6 12 5"/>'],
+restroom:['دورة المياه','<rect x="11" y="18" width="78" height="64" rx="9" fill="#89b4dc"/><path fill="#f0f8fb" d="M25 49h50q-4 19-22 19h-9q-17-2-19-19zM29 31h17v17H29z"/><path d="M51 67v8h14v-8"/>'],
+tray:['علبة طعام','<rect x="12" y="30" width="76" height="48" rx="10" fill="#aedbcc"/><path fill="none" d="M15 48h70m-41 0v28"/><ellipse cx="63" cy="60" rx="13" ry="6" fill="#f4c57d"/>'],
+plant:['نبتة','<path fill="#7abb93" d="M48 53q-6-27 20-32 3 23-20 32zm-2 1Q25 50 23 33q24-2 23 21z"/><path fill="none" d="M48 39v23"/><path fill="#d9916b" d="M27 57h46l-8 27H35z"/>'],
+chair:['كرسي','<path fill="#98b9e1" d="M22 17h10l5 39h45v10H33z"/><path fill="none" stroke-width="6" d="M37 66l-6 20m40-20 6 20"/>'],
+coat:['معطف','<path fill="#8aaddb" d="M35 16 22 23 8 66l16 6 9-28-1 40h37l-1-40 9 28 15-6-14-43-13-7q-14 13-30 0z"/><path fill="none" d="M50 29v54m-13-23h8m11 0h8"/>'],
+bus:['حافلة','<rect x="11" y="30" width="77" height="40" rx="9" fill="#edbd5c"/><path fill="#d6eaf4" d="M20 36h58v16H20z"/><path fill="none" d="M38 36v16m20-16v16"/><circle cx="28" cy="72" r="8" fill="#55738f"/><circle cx="70" cy="72" r="8" fill="#55738f"/>'],
+rain:['مطر','<path fill="#bed6e8" d="M22 56c-17 1-18-24 1-28q10-16 28-6 16-7 23 10 20 2 13 17-3 7-13 7z"/><path stroke="#679dca" stroke-width="4" d="m33 63-5 11m22-9-6 13m23-18-5 12"/>'],
+ear:['أذن','<path fill="#e8ae8a" d="M35 79q-4-18-13-30-8-26 19-35 24-8 37 16 8 15-9 31-6 7-7 14-8 17-27 4z"/><path fill="none" d="M36 45q-3-15 9-19 14-4 18 8 4 9-8 18-6 5-6 14"/>'],
+talk:['تواصل','<path fill="#b3dcd7" d="M13 27q0-10 12-10h40q16 0 16 17v14q0 15-14 15H43L23 80V63q-10-1-10-12z"/><path fill="none" stroke-width="5" d="M30 40h3m13 0h3m13 0h3"/>'],
+pause:['استراحة','<circle cx="50" cy="50" r="35" fill="#e0dcf5"/><path fill="#7f72b6" d="M35 31h9v38h-9zm20 0h9v38h-9z"/>'],
+ok:['انتهيت','<circle cx="50" cy="50" r="35" fill="#c1e5ca"/><path fill="none" stroke="#31765d" stroke-width="7" d="m31 51 13 14 25-30"/>'],
+star:['نجمة','<path fill="#f4c369" d="m50 12 12 25 28 4-20 21 5 27-25-13-25 13 5-27L10 41l28-4z"/>'],
+circle:['دائرة','<circle cx="50" cy="50" r="34" fill="#75b9dd"/>'],
+square:['مربع','<rect x="17" y="17" width="66" height="66" rx="4" fill="#d592bd"/>'],
+diamond:['معيّن','<path fill="#8ac8a7" d="m50 9 36 41-36 41L14 50z"/>'],
+triangle:['مثلث','<path fill="#f0a882" d="M50 13 88 80H12z"/>'],
+heart:['قلب','<path fill="#e98b9d" d="M50 86 19 57c-23-23 11-49 31-27 20-22 54 4 31 27z"/>']
+});
+const SVG="http://www.w3.org/2000/svg";
+function svgEl(tag, attrs={}){const s=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs))s.setAttribute(k,String(v));return s}
+function draw(id,announce=false){
+ const v=art[id]; if(!v)throw Error("Missing illustration "+id);
+ const s=svgEl("svg",{viewBox:"0 0 100 100",class:"art",focusable:"false"});
+ if(announce){s.setAttribute("role","img");s.setAttribute("aria-label",v[0]);}else s.setAttribute("aria-hidden","true");
+ const g=svgEl("g",{stroke:"#2a465b","stroke-width":2.5,"stroke-linecap":"round","stroke-linejoin":"round"});
+ g.innerHTML=v[1];s.append(g);return s;
+}
+const mathObjects=["apple","ball","pencil","book","orange","cup"];
+const shapeArt={"★":"star","●":"circle","◆":"diamond","▲":"triangle","■":"square","♥":"heart"};
+const startArt=["banana","door","fish","sun","moon","cat","milk","bread","camel","oil","house","apple","frog","envelope","pharmacy","thobe","cloud","box"];
+const endArt=["milk","moon","sun","whale","elephant","book","banana","house","rose","fish","horse","key","scissors","feather","shirt","fridge","box","orange"];
+const buildArt=["door","moon","sun","banana","peach","elephant","book","fish","house","shoe","palm","pen","key","bag","apple","window","basket","kite"];
+const wordArt=[["apple","banana","orange","strawberry"],["books","pen","ruler","bag"],["key","bell","lamp","phone"],["umbrella","bag","towel","hat"],["broom","spoon","brush","scissors"],["clock","mirror","headphones","camera"]];
+const readArt=[
+ ["cup"],["coat"],["cat","chair"],["door"],["box","ball"],["house"],
+ ["pen","case"],["books"],["plant","cup"],["bread"],["books","shelf"],["house","ball"],
+ ["rain","door"],["notebook","pen"],["ear","chair"],["list","shelf"],["faucet"],["door","books"]
+];
+const lifeArt={
+ clean:[["soap","faucet","wash"],["towel","soap","faucet"],["tooth","paste","cup"],["comb","mirror"],["shirt","basket","cloth"],["tissue","bin","wash"]],
+ school:[["bag","notebook","list"],["pen","notebook","case"],["case","ruler","pen"],["paper","bin","notebook"],["bell","door","clock"],["pencil","case","shelf"]],
+ talk:[["cup","talk"],["notebook","talk","pen"],["pause","chair","talk"],["notebook","ok","pen"],["ball","talk","clock"],["ear","talk","notebook"]],
+ sort:[["plate","spoon"],["shoe","shelf"],["milk","cup","fridge"],["book","shelf","cup"],["towel","hanger","bed"],["paper","bin","case"]],
+ safe:[["door","exit"],["noentry","door"],["crossing","bus"],["wet","cup"],["glass","noentry"],["restroom","door"]],
+ market:[["basket","bread","milk"],["checkout","money","tray"],["shirtTag","money","basket"],["checkout","clock","basket"],["receipt","checkout","money"],["shelf","list","talk"]]
+};
+const meaningfulOrder={
+ clean:[["faucet","wash","cup"],["faucet","faucet","towel"],["paste","tooth","faucet"],["comb","mirror","shelf"],["shirt","basket","cloth"],["tissue","bin","wash"]],
+ school:[["bag","notebook","bag"],["case","pen","notebook"],["notebook","pen","case"],["paper","bin","chair"],["bell","clock","door"],["talk","pencil","shelf"]],
+ talk:[["cup","talk","clock"],["notebook","talk","pen"],["chair","talk","pause"],["notebook","ok","talk"],["ball","talk","clock"],["ear","talk","notebook"]],
+ sort:[["plate","spoon","shelf"],["shoe","shoe","shelf"],["milk","fridge","fridge"],["book","book","shelf"],["towel","hanger","clock"],["paper","bin","wash"]],
+ safe:[["door","exit","exit"],["noentry","noentry","talk"],["crossing","bus","crossing"],["wet","noentry","shoe"],["glass","noentry","talk"],["restroom","restroom","door"]],
+ market:[["basket","bread","checkout"],["bread","checkout","money"],["shirt","shirtTag","money"],["basket","clock","checkout"],["money","receipt","list"],["list","talk","shelf"]]
+};
+
+const handOutline='<path fill="#dfa686" d="M13 76l12-18q3-4 6-1 2 2 0 5l-4 6 12-6 18-2q5-1 6 3t-6 6l-11 4 18-1q7 1 2 6l-24 11-20-2z"/>';
+const runningTap='<path fill="#adc8d9" d="M20 16h43q15 0 15 14v13H66V31H20z"/><path stroke="#3a9cc6" stroke-width="4" d="M67 50v9m8-10 1 14m8-11 1 8"/>';
+Object.assign(art,{
+ wetHand:["أبلّل يديّ",runningTap+handOutline],
+ rubHands:["أفرك بالصابون",handOutline+'<path fill="#f0b992" d="M86 62 74 46q-4-4-7-2t-1 6l4 5-11-5-16-1q-6 1-6 5t7 5l13 5-16-1q-6 2-1 6l23 10 20-5z"/><circle cx="37" cy="40" r="6" fill="#d9f9fb"/><circle cx="54" cy="32" r="7" fill="#d9f9fb"/><circle cx="72" cy="35" r="4" fill="#d9f9fb"/>'],
+ rinseHand:["أشطف يديّ",runningTap+handOutline+'<circle cx="54" cy="53" r="6" fill="#d9f9fb"/><circle cx="45" cy="48" r="4" fill="#d9f9fb"/><path stroke="#3a9cc6" stroke-width="3" fill="none" d="m76 63 2 8m-8-5 1 7"/>'],
+ turnTap:["أغلق الصنبور",'<path fill="#adc8d9" d="M26 34h40q15 0 15 15v13H69V49H25z"/><path fill="none" stroke-width="6" d="M46 34V19m-9 2h20"/><path fill="#e2a98a" d="M15 15q10-8 18-2l13 4q6 3 4 7-3 6-9 3l-11-3-8 4z"/><path fill="none" stroke="#4e9e86" stroke-width="4" d="M57 13q15 3 17 17m-8-2 8 2 3-7"/>'],
+ dryHand:["أجفّف يديّ",handOutline+'<path fill="#7fc9bb" d="M32 34q25-10 58 2l-15 39q-27-9-54-1z"/><path stroke="#e2faf3" stroke-width="3" d="M34 45q27-7 45 1M31 56q27-7 45 1M28 66q27-7 45 1"/>']
+});
+meaningfulOrder.clean[0]=["wetHand","rubHands","rinseHand"];
+meaningfulOrder.clean[1]=["rinseHand","turnTap","dryHand"];
+
+const transfer=[
+ ["عدّ الأشياء","عدّ مع طفلك ثلاث ملاعق على الطاولة. خله يلمس كل ملعقة مرة واحدة."],
+ ["أكبر وأصغر","حط مجموعتين من الملاعق وخله يشير للمجموعة اللي فيها أكثر."],
+ ["الجمع","حط ملعقتين ثم أضف ملعقة. خله يعدّ كم صار عنده."],
+ ["الطرح","ابدأ بأربع مكعبات وخلّه يبعد واحد. اسأله: كم بقي؟"],
+ ["الأنماط","رتّب ملعقة ثم كوبًا وكرّر. خلّه يكمل النمط بغرض حقيقي."],
+ ["قريب وبعيد","استخدم كرسيًا نقطة مرجعية، وخلّه يحط حذاء قريبًا منه وآخر بعيدًا."],
+ ["مطابقة الحروف","اكتب حرفين كبيرين على ورقتين وخله يطابق أحدهما بحرف في كتاب."],
+ ["أول الكلمة","اختَر غرضًا يعرفه الطفل وقل اسمه بوضوح. اطلب منه تحديد الحرف الأول."],
+ ["آخر الكلمة","قل اسم غرض مثل «كتاب» وخله يسمع آخره ثم يشير للحرف."],
+ ["تركيب الكلمات","اكتب حروف اسم غرض مألوف على بطاقات منفصلة وخله يرتبها."],
+ ["الكلمة ومعناها","اعرض غرضين من البيت واطلب منه توصيل كلمة مكتوبة بالغرض الصحيح."],
+ ["فهم المقروء","اقرؤوا جملة قصيرة معًا. خله يجاوب سؤالًا واحدًا بالإشارة أو بالكلام."],
+ ["العناية بالنفس","في وقت غسل اليدين، خله يبدأ خطوة واحدة بنفسه وراقب إذا احتاج تلميحًا."],
+ ["روتين المدرسة","وقت تجهيز الحقيبة قل «حط الدفتر داخلها» وخله يجرّب الخطوة بنفسه."],
+ ["أعبّر عن احتياجي","في موقف طبيعي، اقبل الطلب بالكلام أو الإشارة أو البطاقة، واستجب له."],
+ ["أرتّب أغراضي","اختاروا غرضًا واحدًا ومكانًا ثابتًا له. لاحظوا هل يعيده لمكانه دون تذكير."],
+ ["الإشارات والسلامة","في المكتبة أو المدرسة، حدّدوا إشارة خروج حقيقية مع شخص بالغ."],
+ ["التسوّق","تمرّنوا في البيت بسلة وغرضين: اختر الغرض المكتوب في القائمة ثم ضعه في السلة."]
+];
+
+const altWords=[
+ ["باب","قمر","شمس","موز","خوخ","فيل"],
+ ["كتاب","سمكة","منزل","حذاء","نخلة","أقلام"],
+ ["مفتاح","حقيبة","تفاحة","نافذة","سلّة","طائرة ورقية"]
+];
+const realPatterns=["apple","cup","ball","pencil","book","shoe"];
+const exactLifeArt={
+ clean:[["soap","pencil"],["towel","book"],["tooth","comb"],["comb","plate"],["basket","bed"],["tissue","notebook"]],
+ school:[["bag","chair"],["pen","cup"],["case","bin"],["bin","tray"],["door","lamp"],["shelf","house"]],
+ talk:[["cup","pen"],["talk","cup"],["pause","pen"],["ok","talk"],["ball","list"],["ear","cup"]],
+ sort:[["plate","case"],["shelf","fridge"],["fridge","shelf"],["shelf","faucet"],["hanger","bag"],["bin","shelf"]],
+ safe:[["exit","tray"],["noentry","door"],["crossing","bus"],["wet","shoe"],["noentry","glass"],["restroom","noentry"]],
+ market:[["basket","book"],["checkout","door"],["shirtTag","clock"],["clock","crossing"],["receipt","notebook"],["talk","clock"]]
+};
+// Keep photos equivalent to the written options; do not add ambiguous cue icons.
+const exactCards={
+ clean:[true,true,true,true,false,true],
+ school:[false,true,true,true,false,false],
+ talk:[true,true,true,false,false,true],
+ sort:[false,false,false,false,true,false],
+ safe:[false,false,false,false,false,false],
+ market:[true,false,false,false,true,false]
+};
+function enrich(id,l,i,q){
+ const o=mathObjects[i], info={id,l,i};
+ if(id==="count")return {...q,...info,sceneKind:"quantity",groups:q.picture.data.map(g=>[o,g[1]]),touch:"count"};
+ if(id==="compare"){
+  if(l<2){
+   const groups=q.picture.data;
+   return {...q,...info,p:q.p.replace("أشكال","أغراض"),sceneKind:"compare",choices:["مجموعة التفاح","مجموعة الكرات"],a:q.a==="مجموعة النجوم"?"مجموعة التفاح":"مجموعة الكرات",groups:[["apple",groups[0][1]],["ball",groups[1][1]]]};
+  }
+  return {...q,...info,sceneKind:"compare-numerals"};
+ }
+ if(id==="add"||id==="subtract"){
+  if(l===0&&id==="subtract"){
+    const [,n,v]=q.picture.data;
+    const name=q.p.match(/ناقص ([^ ]+)/)?.[1]??nums(v);
+    return {...q,...info,p:"المس الأغراض لإبعاد "+(v===1?"غرض واحد":v===2?"غرضين":name+" أغراض")+". كم بقي؟",sceneKind:"quantity",groups:[[o,n]],touch:"remove",target:v,hint:"اضغط على الأغراض لإبعاد العدد المذكور، ثم عدّ ما بقي."};
+  }
+  if(l===0) return {...q,...info,sceneKind:"quantity",groups:q.picture.data.map(g=>[o,g[1]]),touch:"count",markJoin:true};
+  if(l===1){
+   const matches=q.p.match(/[٠-٩]+/g)||[];
+   const nn=matches.map(x=>+Array.from(x,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).join(""));
+   if(id==="add")return {...q,...info,sceneKind:"quantity",groups:nn.map(n=>[o,n]),touch:"count",markJoin:true};
+   return {...q,...info,sceneKind:"quantity",groups:[[o,nn[0]]],touch:"remove",target:nn[1],hint:"المس الأغراض لإبعاد العدد المطلوب، أو احسب في ذهنك."};
+  }
+  const keys=id==="add"?["pen","books","ball","box","list","bus"]:["list","chair","pen","paper","money","book"];
+  return {...q,...info,sceneKind:"context",illustration:[keys[i]],context:"math",caption:"مسألة من الحياة",p:q.p.replace("ركب الحافلة","صعد إلى الحافلة")};
+ }
+ if(id==="patterns"){
+  const pictureMapping=Object.fromEntries(symbols.map((s,j)=>[s,l===0?shapeArt[s]:realPatterns[j]]));
+  const names=q.choices.map(c=>art[pictureMapping[c]][0]);
+  return {...q,...info,p:"المس الصورة التي تُكمل النمط.",sceneKind:"pattern",tiles:q.picture.data.map(x=>pictureMapping[x]),choices:names,a:art[pictureMapping[q.a]][0],cardArts:Object.fromEntries(q.choices.map((x,j)=>[names[j],pictureMapping[x]]))};
+ }
+ if(id==="distance"){
+  const arr=l===0?["tree","car"]:l===1?["tree","car","bench"]:["bicycle","tree","ball"];
+  const objs=arr.map((_,j)=>arr[(j+i)%arr.length]);
+  const far=i%2===1||l===2&&i%3===0;
+  const positions=l===0?[12,40,85]:[12,37,62,87];
+  const mirror=i%3===1;
+  return {...q,...info,p:"المس الشيء "+(far?"الأبعد عن":"الأقرب إلى")+" البيت.",sceneKind:"distance",positions:positions.map(x=>mirror?100-x:x),objects:objs,choices:objs.map(o=>art[o][0]),a:art[far?objs.at(-1):objs[0]][0]};
+ }
+ if(id==="match")return {...q,...info,sceneKind:"letter",value:q.picture.data,largeChoices:true};
+ if(id==="first"||id==="last"){
+  const w=q.picture.data.replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").trim();
+  return {...q,...info,sceneKind:"word",word:w,largeChoices:true,illustration:[(id==="first"?startArt:endArt)[l*6+i]],hint:id==="first"?"ابدأ من يمين الكلمة.":"انظر إلى آخر الكلمة على اليسار."};
+ }
+ if(id==="build")return {...q,...info,p:l===0?"أي حرف ناقص من اسم الصورة؟":"رتّب الحروف لتكتب اسم الصورة.",sceneKind:"build",word:l===1?altWords[l][i]:null,blanks:l===0?q.picture.data:null,illustration:[buildArt[l*6+i]],largeChoices:true};
+ if(id==="meaning"){
+  const ids=wordArt[i], map=Object.fromEntries(q.choices.map((t,j)=>[t,ids[j]]));
+  if(l===0)return {...q,...info,sceneKind:"word",illustration:[ids[0]],p:"اختر الكلمة التي تُسمّي الصورة."};
+  if(l===1)return {...q,...info,sceneKind:"cards",cardArts:map,p:q.picture.data+"؛ أيّ صورة تناسب الوصف؟"};
+  const descriptions=[0,1,2,3,4,5].map(j=>wordArt[j][0]);
+  return {...q,...info,sceneKind:"word",word:q.picture.data,illustration:[ids[0]],p:"كيف أستخدم هذا؟",cardArts:Object.fromEntries(q.choices.map((t,j)=>[t,descriptions[(i+j)%6]]))};
+ }
+ if(id==="reading"){
+  const p=q.picture.data.replace("رفض باب المكتبة أن يُفتح.","وجدت ليلى باب المكتبة مغلقًا.");
+  return {...q,...info,sceneKind:"context",illustration:readArt[l*6+i],text:p,context:"arabic",caption:"اقرأ ثم اختر"};
+ }
+ if(l===1){
+  return {...q,...info,sceneKind:"context",illustration:lifeArt[id][i].slice(0,2),context:id,p:"المس الصور بالترتيب: ماذا تفعل أولًا، ثم ماذا؟",orderArts:meaningfulOrder[id][i]};
+ }
+ if(l===0&&id==="clean"&&i===0){
+  return {...q,...info,sceneKind:"context",illustration:["wetHand"],context:id,cardArts:{"الصابون":"soap","قلم رصاص":"pencil"}};
+ }
+ return {...q,...info,sceneKind:"context",illustration:lifeArt[id][i].slice(0,l===2?3:2),context:id,cardArts:l===0&&exactCards[id][i]?Object.fromEntries(q.choices.map((x,j)=>[x,exactLifeArt[id][i][j]])):null};
+}
+Object.assign(art,{
+ tree:['الشجرة','<path fill="#b77d53" d="M44 53h12v36H44z"/><path fill="#77bd86" d="M18 44q-3-18 15-24 15-17 30 1 20-3 20 18 13 18-10 24H29Q8 59 18 44z"/><path fill="none" stroke="#5e9f6d" d="M31 52q8 7 22 2"/>'],
+ car:['السيارة','<path fill="#f38c7f" d="M12 57l11-7 13-18h34l13 17 8 5v21H12z"/><path fill="#e2f5f7" d="M36 36h30l9 13H28z"/><circle cx="28" cy="74" r="9" fill="#55758b"/><circle cx="75" cy="74" r="9" fill="#55758b"/>'],
+ bench:['المقعد','<rect x="11" y="34" width="78" height="17" rx="4" fill="#dba476"/><path fill="#dfb080" d="M12 58h76v9H12z"/><path fill="none" stroke-width="7" d="M24 50v9m53-9v9M21 68l-3 15m60-15 3 15"/>'],
+ bicycle:['الدراجة','<circle cx="24" cy="66" r="16" fill="#ecf8fa"/><circle cx="76" cy="66" r="16" fill="#ecf8fa"/><path fill="none" stroke="#447fb6" stroke-width="5" d="m24 66 18-24 13 24H28l13-24h26l9 24-10-34h10m-36 10-3-7h-8"/>'],
+});
+const contexts={
+ math:["#eef4fc","#d8e6f7","مسألة مصوّرة"], arabic:["#f4effa","#e8ddf3","مشهد من النص"],
+ clean:["#e6f7f2","#c9ebe2","العناية بالنفس"],school:["#eef2fd","#d9e3f7","يوم المدرسة"],talk:["#f5edfa","#eaddf4","التواصل"],sort:["#fbf2e5","#f1dfc7","ترتيب الأغراض"],safe:["#e9f5f5","#d2e9e9","السلامة"],market:["#fff2e3","#f5e0bd","التسوّق"]
+};
+function sceneBackground(kind){
+ let context=contexts[kind]||contexts.math;const [bg,wall]=context;
+ const s=svgEl("svg",{viewBox:"0 0 640 240",preserveAspectRatio:"none",class:"scene-bg","aria-hidden":"true",focusable:"false"});
+ const props={
+  clean:'<path d="M0 30h640M0 63h640M0 96h640M0 129h640M70 0v161M155 0v161M240 0v161M325 0v161M410 0v161M495 0v161M580 0v161" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><path d="M23 145h594v23H23z" fill="#91c4ba" opacity=".45"/>',
+  school:'<rect x="177" y="19" width="285" height="83" rx="15" fill="#9fbae2" opacity=".45"/><path d="M206 47h142m-142 19h197m-197 19h113" stroke="#e6effa" stroke-width="4" stroke-linecap="round"/><path d="M20 152h600v22H20z" fill="#9db7d6" opacity=".35"/>',
+  market:'<path d="M96 14h448l33 44q-13 25-45 15-18 14-45 0-27 14-55 0-27 14-54 0-27 14-55 0-27 14-55 0-27 14-55 0-27 14-54 0-32 10-45-15z" fill="#e7bc90" opacity=".62"/><path d="M53 168h534v15H53z" fill="#d8af87" opacity=".43"/>',
+  safe:'<path d="M0 140 640 168v72H0z" fill="#a0b7ba" opacity=".51"/><path d="M112 174l71 4m51 3 71 4m51 3 71 4m51 3 71 4" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>',
+  distance:'<path d="M0 138q135-42 257-11 126 33 199-4 85-42 184-42v159H0z" fill="#c4e3d0"/><path d="M0 181q149-19 306 0 128 21 334-7v66H0z" fill="#e6d5b4"/><path d="M42 57q13-19 28 0h-28m459-18q12-21 30 0h-30" fill="#fff" opacity=".85"/>',
+ };
+ s.innerHTML='<rect width="640" height="240" fill="'+(kind==="distance"?"#e0f2f5":bg)+'"/><path d="M0 165h640v75H0z" fill="'+wall+'"/><circle cx="88" cy="57" r="37" fill="#fff" opacity=".34"/><circle cx="550" cy="44" r="27" fill="#fff" opacity=".4"/>'+(props[kind]||'<path d="M24 150h592v16H24z" fill="#fff" opacity=".63"/>');
+ return s;
+}
+
+function addArtTo(b,icon,label){
+ b.replaceChildren(draw(icon),el("span","opt-label",label));
+ b.classList.add("picture-opt");
+}
+function illustration(q,{select,update,touchMarks,active,touchChanged}){
+ if(q.sceneKind==="cards")return null;
+ let box=el("div","illustrated");
+ if(q.sceneKind==="context"){
+  const plane=el("div","scene-art");
+  plane.append(sceneBackground(q.context));q.illustration.forEach(x=>plane.append(draw(x,q.context==="math")));
+  box.append(plane);
+  if(q.text)box.append(el("p","story-text",q.text));
+  return box;
+ }
+ if(q.sceneKind==="word"||q.sceneKind==="build"||q.sceneKind==="letter"){
+  box.classList.add("word-picture");
+  if(q.sceneKind==="letter"){
+   box.classList.add("letter-board");box.style.gridTemplateColumns="1fr";
+   const guides=svgEl("svg",{viewBox:"0 0 400 130",preserveAspectRatio:"none",class:"art letter-guides","aria-hidden":"true",focusable:"false"});
+   guides.innerHTML='<rect width="400" height="130" fill="#f8f9fd"/><path d="M0 30h400M0 100h400" stroke="#b1c8dc" stroke-width="2"/><path d="M0 65h400" stroke="#cadce9" stroke-width="2" stroke-dasharray="8 6"/>';
+   box.append(guides,el("strong","letter-display",q.value));
+  }else{
+   (q.illustration||[]).forEach(x=>box.append(draw(x,!q.word&&q.sceneKind!=="build")));
+   if(q.word)box.append(el("strong","big-word",q.word));
+   if(q.blanks){const s=el("div","blank-letters");s.setAttribute("aria-label","الحرف الناقص وسط الكلمة");q.blanks.forEach(x=>s.append(el("span",null,x)));box.append(s);}
+  }
+  return box;
+ }
+ if(q.sceneKind==="compare-numerals"){
+  const sc=el("div","scene-choice");
+  q.choices.forEach((label,i)=>{
+   const b=button("","opt group-b number-group",()=>select(i));
+   const n=+Array.from(label,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).join("");
+   const base=svgEl("svg",{viewBox:"0 0 100 72",class:"art","aria-hidden":"true",focusable:"false"});
+   for(let ii=0;ii<Math.floor(n/10);ii++){
+    const x=7+ii*9;
+    base.append(svgEl("rect",{x,y:8,width:6,height:54,rx:2,fill:"#87c9bc",stroke:"#2b6b66","stroke-width":1.2}));
+    for(let j=1;j<10;j++)base.append(svgEl("path",{d:"M"+x+" "+(8+j*5.4)+"h6",stroke:"#2b6b66","stroke-width":.45}));
+   }
+   for(let k=0;k<n%10;k++)base.append(svgEl("rect",{x:68+(k%3)*8,y:37+Math.floor(k/3)*8,width:6,height:6,rx:1.5,fill:"#ffcc78",stroke:"#996b40","stroke-width":1}));
+   b.append(base,el("span","opt-label",label));sc.append(b);active.push(b);
+  });
+  box.append(sc);return box;
+ }
+ if(q.sceneKind==="pattern"){
+  const track=el("div","pattern-track");
+  track.style.setProperty("--tiles",q.tiles.length+1);
+  for(const key of q.tiles){const f=el("div","frame");f.append(draw(key,true));track.append(f);}
+  const f=el("div","frame missing","؟");
+  f.setAttribute("aria-label","الصورة الناقصة");track.append(f);box.append(track);return box;
+ }
+ if(q.sceneKind==="distance"){
+  const map=el("div","distance-map");map.append(sceneBackground("distance"));box.append(map);
+  const ref=el("div","map-point reference");ref.style.setProperty("--pos",q.positions[0]+"%");
+  ref.append(draw("house"),el("span","opt-label","البيت"));map.append(ref);
+  q.objects.forEach((k,i)=>{
+   const label=art[k][0], b=button("","opt map-point",()=>select(i));
+   b.style.setProperty("--pos",q.positions[i+1]+"%");
+   b.append(draw(k),el("span","opt-label",label));map.append(b);active.push(b);
+  });
+  return box;
+ }
+ if(q.sceneKind==="compare"){
+  const sc=el("div","scene-choice");
+  q.groups.forEach(([id,n],i)=>{
+   const b=button("","opt group-b",()=>select(i)), row=el("span","tokens");
+   for(let k=0;k<n;k++)row.append(draw(id));
+   b.append(row,el("span","opt-label",q.choices[i]));sc.append(b);active.push(b);
+  });box.append(sc);return box;
+ }
+ if(q.sceneKind==="quantity"){
+  box.classList.add("q-board");const rows=el("div","groups-layout"+(q.groups.length===2?" two":""));box.append(rows);
+  let id=0;
+  q.groups.forEach(([key,n],j)=>{
+   const row=el("div","part"),grid=el("div","tokens cells-"+Math.min(n,5));rows.append(row);
+   if(q.groups.length>1)row.append(el("p","q-title",q.l===2?"":(j===0?"المجموعة الأولى":"المجموعة الثانية")));
+   row.append(grid);
+   for(let k=0;k<n;k++){
+    const i=id++;
+    const b=button("","token",()=>{
+     if(touchMarks.has(i))touchMarks.delete(i);else touchMarks.add(i);
+     touchChanged();
+    });
+    const badge=el("span","done-tag");badge.setAttribute("aria-hidden","true");
+    b.append(draw(key),badge);
+    b.setAttribute("aria-label",(q.touch==="remove"?"إبعاد: ":"عدّ: ")+art[key][0]+"، العنصر رقم "+nums(i+1));
+    b.dataset.token=String(i);grid.append(b);
+   }
+  });
+  box.append(el("p","touch-help",q.touch==="remove"?"المس الغرض لإبعاده. لمسة ثانية ترجعه.":"المس كل غرض مرة للعدّ. لمسة ثانية تلغي العلامة."));
+  return box;
+ }
+ return box;
+}
 const $=s=>document.getElementById(s);
 const P=$("picker"), E=$("exercise"), H=$("hero");
+["book","apple","pencil"].forEach(k=>$("hero-art").append(draw(k)));
 const el=(tag,cls,content)=>{const n=document.createElement(tag); if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n};
 const button=(label,cls,fn)=>{const b=el("button",cls,label);b.type="button";b.addEventListener("click",fn);return b};
 const heading=(container,label)=>{const h=el("h2",null,label);h.tabIndex=-1;container.append(h);return h};
@@ -243,24 +658,12 @@ function pick(stage,focus=true){
  if(stage>0)P.append(button(stage===1?"رجوع للمواد":"رجوع للمهارات","subtle back",()=>pick(stage-1)));
  const head=heading(P,stage===0?"اختر مادة":stage===1?"اختر مهارة في "+cat.label:"اختر مستوى: "+skill[1]);
  const grid=el("div","grid "+["subjects","skills","levels"][stage]);P.append(grid);
- if(stage===0)cats.forEach(c=>{const b=button("","",()=>{cat=c;pick(1)});const icon=el("span","subject-icon",c.icon);icon.setAttribute("aria-hidden","true");b.append(icon,el("span",null,c.label));grid.append(b)});
+ if(stage===0)cats.forEach(c=>{const b=button("","",()=>{cat=c;pick(1)});const icon=draw({math:"apple",arabic:"book",life:"bag"}[c.id]);b.append(icon,el("span",null,c.label));grid.append(b)});
  if(stage===1)cat.skills.forEach(s=>grid.append(button(s[1],"",()=>{skill=s;pick(2)})));
  if(stage===2)levels.forEach(([n,name,hint],i)=>{const b=button("","level",()=>start(i));const icon=el("span","subject-icon",n);icon.setAttribute("aria-hidden","true");b.append(icon,el("strong",null,name),el("small",null,i===0?"صور أو خيارات أقل":hint));grid.append(b)});
  if(focus)head.focus();
 }
 function start(l){level=l;index=0;score=0;seed++;show();}
-function visualOf(pic){
- const box=el("div","visual");
- if(pic.kind==="text"){box.textContent=pic.data;if(pic.data.length>28)box.classList.add("longText")}
- if(pic.kind==="sequence"){box.classList.add("sequence");pic.data.forEach(x=>box.append(el("span","symbol",x)));}
- if(pic.kind==="groups"){pic.data.forEach(([sym,num])=>{const row=el("div","group");for(let i=0;i<num;i++)row.append(el("span","symbol",sym));box.append(row)});}
- if(pic.kind==="cross"){const [sym,num,n]=pic.data,row=el("div","group");for(let i=0;i<num;i++)row.append(el("span","symbol"+(i>=num-n?" crossed":""),sym));box.append(row);}
- if(pic.kind==="scene"){
-  const {t,places}=pic.data,row=el("div","scene");row.setAttribute("role","img");row.setAttribute("aria-label","مشهد فيه بيت وأشكال على صف واحد بمسافات مختلفة.");
-  for(let i=0;i<8;i++){const k=places.indexOf(i);row.append(el("span",null,i===t?"🏠":k<0?" ":["★","●","▲"][k]));}box.append(row);
- }
- return box;
-}
 function say(q,fb){
  try{
   if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==="undefined")throw Error();
@@ -274,67 +677,100 @@ function say(q,fb){
   speechSynthesis.speak(u);
  }catch{if(!fb.textContent){fb.textContent="القراءة الصوتية غير متاحة الآن على هذا الجهاز.";fb.dataset.style="retry";}}
 }
+
 function show(){
  stopVoice();H.hidden=true;P.hidden=true;E.hidden=false;E.replaceChildren();selection=[];choice=-1;locked=false;tries=0;
  const nav=el("div","bar");nav.append(el("span","kicker",cat.label+" · "+levels[level][1]),button("رجوع للمستويات","subtle",()=>pick(2)));E.append(nav);
- const h=heading(E,skill[1]);
- const p=el("p","muted","السؤال "+nums(index+1)+" من ٦");E.append(p);
+ const h=heading(E,skill[1]), p=el("p","muted","تمرين "+nums(index+1)+" من ٦");E.append(p);
  const prog=el("div","progress");prog.setAttribute("role","progressbar");prog.setAttribute("aria-label","التقدّم في الورقة");prog.setAttribute("aria-valuemin","0");prog.setAttribute("aria-valuemax","6");prog.setAttribute("aria-valuenow",String(index));const fill=el("span");fill.style.width=(index*100/6)+"%";prog.append(fill);E.append(prog);
- const q=make(skill[0],level,index), isOrder=q.type==="order";
- E.append(el("p","prompt",q.p));if(q.picture)E.append(visualOf(q.picture));
+ const q=enrich(skill[0],level,index,make(skill[0],level,index)), isOrder=q.type==="order";
+ const sceneSelect=q.sceneKind==="compare"||q.sceneKind==="compare-numerals"||q.sceneKind==="distance";
+ const choices=sceneSelect?q.choices.slice():scrambled(q.choices,seed*13+level*37+index*121+(skill[0].charCodeAt(0)||0));
+ const usedOrderArt=(q.orderArts||[]).length?q.orderArts:null;
+ const btns=[], marks=new Set();
+ let scene=null;
+ const prompt=el("p","prompt",q.p);
+ if(!q.text)E.append(prompt);
+ scene=illustration(q,{select,update,touchMarks:marks,active:btns,touchChanged});
+ if(scene)E.append(scene);
+ if(q.text)E.append(prompt);
  const tray=isOrder?el("div","order-tray"+(q.join?" word":"")):null;
  if(tray){tray.setAttribute("aria-live","polite");E.append(tray);}
- const opts=el("div","opts"+(isOrder?(q.join?" tiles":" steps-options"):""));opts.setAttribute("role","group");opts.setAttribute("aria-label",isOrder?"عناصر الترتيب":"خيارات الإجابة");E.append(opts);
- const choices=scrambled(q.choices,seed*13+level*37+index*121+(skill[0].charCodeAt(0)||0));const btns=[];
+ const opts=el("div","opts"+(isOrder?(q.join?" tiles":" steps-options"):"")+(q.largeChoices?" big-options":""));
+ opts.setAttribute("role","group");opts.setAttribute("aria-label",isOrder?"عناصر الترتيب":"خيارات الإجابة");
+ if(!sceneSelect)E.append(opts);
  const fb=el("p","feedback");fb.setAttribute("role","status");E.append(fb);
  const actions=el("div","actions");
  const undo=isOrder?button("تراجع خطوة","subtle",()=>{const last=selection.pop();update();if(last!==undefined)btns[last].focus()}):null;
- const correctText=()=>isOrder?(q.join?q.a.join(""):q.a.join(" ← ")):String(q.a);
+ const correctText=()=>isOrder?(q.join?q.a.join(""):q.a.map((part,i)=>nums(i+1)+". "+part).join("، ")):String(q.a);
  const check=button("تحقّق","button",()=>{
    if(locked){if(index===5)finish();else{index++;show()}return;}
    if(isOrder?selection.length!==q.a.length:choice<0)return;
-   const correct=isOrder?selection.every((k,i)=>choices[k]===q.a[i]):choices[choice]===String(q.a);
+   const chosenCorrect=isOrder?selection.every((k,i)=>choices[k]===q.a[i]):choices[choice]===String(q.a);
+   const touchCorrect=q.touch!=="remove"||(q.l===1&&!marks.size)||marks.size===q.target;
+   const correct=chosenCorrect&&touchCorrect;
    tries++;
    if(!correct&&tries===1){
-    fb.dataset.style="retry";fb.textContent=isOrder?"جرّب مرة ثانية. فكر في أول خطوة أو حرف قبل البقية.":"جرّب مرة ثانية. ارجع للسؤال واختر إجابة أخرى.";
+    fb.dataset.style="retry";
+    fb.textContent=!touchCorrect?q.hint:isOrder?"جرّب مرة ثانية. ابدأ من الخطوة أو الحرف الأول.":q.hint||"جرّب مرة ثانية. انظر للصورة والسؤال ثم اختر.";
     if(isOrder){selection=[];}else{choice=-1;}
-    update();btns[0].focus();return;
+    if(!touchCorrect){marks.clear();touchChanged();}
+    update();(!touchCorrect?scene?.querySelector(".token"):btns[0])?.focus();return;
    }
    if(correct&&tries===1)score++;
-   locked=true;fb.dataset.style=correct?"good":"retry";
-   fb.textContent=correct?(tries===1?"صحيح!":"صحيح بعد المحاولة الثانية."):("الإجابة: "+correctText());
+   locked=true;
+   if(q.touch==="remove"&&!touchCorrect){marks.clear();for(let i=0;i<q.target;i++)marks.add(i);touchChanged();}
+   fb.dataset.style=correct?"good":"retry";
+   fb.textContent=correct?(tries===1?"صحيح!":"صحيح بعد المحاولة الثانية."):(q.touch==="remove"?"بعد إبعاد "+nums(q.target)+"، الباقي: "+correctText():"الإجابة: "+correctText());
    prog.setAttribute("aria-valuenow",String(index+1));fill.style.width=((index+1)*100/6)+"%";
    check.textContent=index===5?"شوف نتيجتك":"السؤال التالي";update();check.focus();
  });
  actions.append(check);if(undo)actions.append(undo);
- if("speechSynthesis" in window)actions.append(button("اسمع السؤال","subtle",()=>say(q,fb)));
+ if("speechSynthesis" in window)actions.append(button("اسمع السؤال","subtle",()=>say({...q,picture:q.text||q.word?{kind:"text",data:q.text||q.word}:null},fb)));
  E.append(actions);
+ function touchChanged(){
+  const marksOrdered=[...marks];
+  scene?.querySelectorAll(".token").forEach((b)=>{
+   const n=+b.dataset.token,k=marksOrdered.indexOf(n);const on=k>=0;
+   b.classList.toggle("removed",on&&q.touch==="remove");
+   b.setAttribute("aria-pressed",String(on));
+   b.querySelector(".done-tag").textContent=on?nums(k+1):"";
+  });
+ }
+ function select(i){
+  if(locked)return;
+  if(isOrder){selection.push(i);}else{choice=i;}
+  update();
+  if(isOrder)(selection.length===q.a.length?check:btns.find(x=>!x.disabled))?.focus();
+ }
  function update(){
   btns.forEach((b,i)=>{
    const picked=isOrder?selection.includes(i):choice===i;
    b.setAttribute("aria-pressed",String(picked));
    b.disabled=locked||(isOrder&&(picked||selection.length>=q.a.length));
   });
+  scene?.querySelectorAll(".token").forEach(b=>b.disabled=locked);
   if(tray){
    tray.replaceChildren();
-   if(!selection.length)tray.append(el("span",null,"اختياراتك تظهر هنا"));
+   if(!selection.length)tray.append(el("span",null,q.join?"الحروف المختارة تظهر هنا":"الخطوات المختارة تظهر هنا"));
    selection.forEach((i,j)=>{const chip=el("span","chip");if(!q.join)chip.append(el("span","seq-label",nums(j+1)+". "));chip.append(document.createTextNode(choices[i]));tray.append(chip);});
   }
   if(undo)undo.disabled=locked||selection.length===0;
   check.disabled=!locked&&(isOrder?selection.length!==q.a.length:choice<0);
  }
- choices.forEach((c,i)=>{const b=button(c,"opt",()=>{
-  if(locked)return;
-  if(isOrder){selection.push(i);}else{choice=i;}
-  update();
-  if(isOrder){(selection.length===q.a.length?check:btns.find(x=>!x.disabled))?.focus();}
- });if(q.picture?.kind==="sequence"&&symbols.includes(c))b.setAttribute("aria-label",["نجمة","دائرة","معيّن","مثلث","مربع","قلب"][symbols.indexOf(c)]);btns.push(b);opts.append(b)});
- update();h.focus();
+ if(!sceneSelect)choices.forEach((c,i)=>{
+   const b=button(c,"opt",()=>select(i));
+   const a=q.cardArts?.[c]||(usedOrderArt?usedOrderArt[q.a.indexOf(c)]:null);
+   if(a)addArtTo(b,a,c);
+   btns.push(b);opts.append(b);
+ });
+ touchChanged();update();h.focus();
 }
 function finish(){
  stopVoice();E.replaceChildren();
  const h=heading(E,"أكملت الورقة!");
  E.append(el("p","muted",skill[1]+" · "+levels[level][1]),el("p","result",nums(score)+" من ٦"),el("p",null,"إجابات صحيحة من أول محاولة. تقدر تعيد الورقة أو تختار مستوى ثاني."));
+ const tip=el("div","hint-box");tip.append(el("strong",null,"جرّبها خارج الشاشة"),el("p",null,transfer.find(x=>x[0]===skill[1])?.[1]||"اختَر غرضًا من البيت وطبّقوا المهارة معًا."));E.append(tip);
  const actions=el("div","actions");actions.append(button("أعد الورقة","button",()=>start(level)),button("اختر مستوى آخر","subtle",()=>pick(2)),button("اختر مهارة أخرى","subtle",()=>pick(1)));E.append(actions);h.focus();
 }
 pick(0,false);
