@@ -1,13 +1,13 @@
 'use strict';
 const PREFIX='fursan-alhikma-offline-';
-const VERSION=PREFIX+'v3';
+const VERSION=PREFIX+'v4';
 const scope=new URL('./',self.location.href);
 const page=new URL('index.html',scope).href;
 const offlineAssets=['manifest.webmanifest','manifest-v2.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(VERSION);
  const response=await fetch(page,{cache:'reload'});
- if(!response.ok||!(await response.clone().text()).includes('name="fursan-release" content="3"'))throw new Error('App not ready');
+ if(!response.ok||!(await response.clone().text()).includes('name="fursan-release" content="4"'))throw new Error('App not ready');
  await cache.addAll(offlineAssets.map(x=>new Request(x,{cache:'reload'})));
  await cache.put(page,response);
  await self.skipWaiting();
