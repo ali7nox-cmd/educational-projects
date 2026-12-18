@@ -35,7 +35,7 @@ self.addEventListener('fetch',event=>{
   const timeout=setTimeout(()=>controller.abort(),2200);
   try{
    const res=await fetch(request,{signal:controller.signal});
-   if(res.ok&&new URL(res.url).origin===scope.origin&&(res.headers.get('content-type')||'').includes('text/html')&&(await res.clone().text()).includes('name="fursan-release" content="3"')){
+   if(res.ok&&new URL(res.url).origin===scope.origin&&(res.headers.get('content-type')||'').includes('text/html')&&(await res.clone().text()).includes('name="fursan-release" content="4"')){
     try{await c.put(page,res.clone());}catch(e){}
     return res;
    }
