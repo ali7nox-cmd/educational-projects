@@ -200,6 +200,73 @@ th{background:linear-gradient(180deg,#E0F2FE,#F0FDFA);color:#0F2942;font-weight:
   .hero h1{font-size:25px}
 }
 
+
+/* Accessible, fully reflowing screen layout; exported/printed tables stay intact. */
+@media screen{
+  .nav em{font-style:normal}
+  .btn,.lnk,.sf-btn,.chip,.pk-item,.x{min-height:44px}
+  .x{min-width:44px}
+  .chip{display:inline-flex;align-items:center}
+  .site-footer,.card,.lh,.top{min-width:0;overflow-wrap:anywhere}
+  .lh>div{min-width:0}
+  .lh img{max-width:28%;object-fit:contain}
+  .official-note{display:block;font-size:.875rem;color:var(--mu);font-weight:700;margin-top:6px}
+  .step-section-title{font-size:17px;color:var(--tx);background:var(--bg);padding:10px 12px;border-inline-start:4px solid var(--ac);border-radius:8px;margin:24px 0 12px}
+  .main .mu,.main .f span{color:var(--mu)}
+  .main .trk-matrix td[style*="#94A3B8"],.main .trk-matrix span[style*="#64748B"],.main .trk-matrix div[style*="#64748B"]{color:var(--mu)!important}
+  .main input[type=checkbox]{width:44px!important;height:44px!important;min-width:44px;min-height:44px;flex:none}
+  .step-count{margin:5px 0;font-size:14px;font-weight:800;color:var(--tx)}
+  .mobile-step-label{display:none}
+  .nav button:focus-visible,.btn:focus-visible,.sf-btn:focus-visible,.chip:focus-visible{outline:3px solid #D97706;outline-offset:2px}
+}
+@media screen and (max-width:860px){
+  .app,.side,.main{width:100%;min-width:0;max-width:100%}
+  .side{align-self:stretch;overflow:visible;padding:10px 12px}
+  .nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible}
+  .nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:100%;min-width:0;min-height:66px;text-align:center;line-height:1.35;font-size:13px;padding:6px 3px}
+  .nav button em,.nav button.on em{display:none}
+  .nav button .mobile-step-label{display:block;overflow-wrap:anywhere}
+  .nav .ic{width:26px;height:26px}
+  .main{padding:12px 12px 34px}
+  .main>div,.card,.wrap{min-width:0;max-width:100%}
+  .card,.site-footer{padding:14px 12px}
+  .hero{padding:32px 12px}
+  .hero .hl img{max-width:100%;height:auto;max-height:94px;object-fit:contain}
+  .hero .btn.big{width:100%;padding:12px}
+  .top>div,.gh,.gp,.bt,.nvb{min-width:0;max-width:100%;flex-wrap:wrap}
+  .gh .gt{min-width:0;flex:1 1 65%}
+  .gh .btn,.gh .x{flex-shrink:0}
+  .nvb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .nvb .stp{grid-column:1/-1;grid-row:1}
+  .nvb .btn{width:100%;padding:9px 6px}
+  .btn,.chip,.sf-btn,.lnk{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .bt .btn{flex:1 1 135px;padding:10px 12px}
+  .fg,.form,.dtr{grid-template-columns:minmax(0,1fr)}
+  .hin{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr)}
+  .hin input{padding-inline:4px}
+  input:not([type=checkbox]):not([type=range]),select,textarea{min-height:44px;font-size:16px;max-width:100%}
+  input[type=checkbox]{min-width:24px;min-height:24px}
+  .gp input[type=range]{min-width:0;min-height:44px}
+  .site-footer .sf-btn{flex:1 1 130px;justify-content:center;text-align:center}
+  .pk-list{max-height:none;overflow:visible}
+  .pk-item,.pk-sub{overflow-wrap:anywhere;min-width:0}
+  .pk-sub{flex-wrap:wrap}
+  .tag,.bd,.att-badge{white-space:normal}
+  .mu,.f span,.stp{font-size:14px}
+  .main .wrap{overflow:visible}
+  .main table{table-layout:fixed;width:100%;max-width:100%;word-break:normal;overflow-wrap:anywhere}
+  .main table td,.main table th{padding:6px 4px;min-width:0}
+  .main table.dt{font-size:12px}
+  .main table.mobile-records,.main table.mobile-records tbody,.main table.mobile-records tr{display:block;width:100%;max-width:100%}
+  .main table.mobile-records tr.mobile-headers{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .main table.mobile-records tr:not(.mobile-headers){margin:7px 0;border:1px solid var(--bd);border-radius:10px;overflow:visible}
+  .main table.mobile-records td,.main table.mobile-records th{display:block;width:100%!important;text-align:start!important;padding:8px;min-width:0;border:0;border-bottom:1px solid var(--bd)}
+  .main table.mobile-records td:before{content:attr(data-column);display:block;color:var(--mu);font-size:13px;font-weight:700;margin-bottom:4px}
+  .main table.mobile-records th[colspan]{display:block}
+  .main table.mobile-records td select,.main table.mobile-records td button{width:100%;min-width:0;max-width:100%}
+  .toast{max-width:calc(100% - 32px);left:16px}
+}
+
 /* Print Styles — High-Contrast Colorful Official A4 IEP & Follow-up Record */
 @media print{
   @page{size:A4;margin:12mm}
@@ -408,7 +475,7 @@ function pHead(t){
 }
 
 function lhead(){
-  return'<div class="lh">'+(SET.logo?'<img src="'+SET.logo+'" alt="">':"")+'<div><b style="color:var(--ac)">وزارة التعليم</b> — '+esc(SET.admin)+" — "+esc(SET.dept)+"<br><b>"+esc(SET.school)+"</b> — "+esc(SET.prog)+" (المرحلة الابتدائية)</div></div>";
+  return'<div class="lh">'+(SET.logo?'<img src="'+SET.logo+'" alt="">':"")+'<div><b style="color:var(--ac)">وزارة التعليم</b> — '+esc(SET.admin)+" — "+esc(SET.dept)+"<br><b>"+esc(SET.school)+"</b> — "+esc(SET.prog)+" (المرحلة الابتدائية)<small class='official-note'>نموذج متوافق مع نموذج الوزارة — موقع شخصي غير رسمي</small></div></div>";
 }
 
 function topic(sm,sb,n){
@@ -565,13 +632,13 @@ function schT(){
 
 function vSch(){
   var subs=SL(),fd=function(F){return F.map(function(f){return'<label class="f"><span>'+f[1]+'</span><input data-c="set" data-k="'+f[0]+'" type="'+(f[2]||"text")+'" value="'+esc(SET[f[0]])+'"></label>'}).join("")};
-  return'<div class="card accent-top"><h3>معلومات المعلم والمدرسة (المرحلة الابتدائية)</h3><div class="fg">'
+  return'<div class="card accent-top"><h3 class="step-section-title" style="margin-top:0">١ · معلومات المعلم والمدرسة (المرحلة الابتدائية)</h3><div class="fg">'
     +fd([["teacher","اسم المعلم"],["school","اسم المدرسة الابتدائية"],["admin","الإدارة العامة للتعليم"],["dept","الإدارة / القسم"],["prog","البرنامج"],["principal","اسم قائد المدرسة"],["sup","اسم المشرف المنسق"],["year","العام الدراسي (مثال: 1448هـ)"]])
-    +'</div><h3>المواد الدراسية للمرحلة الابتدائية</h3><div class="mu" style="margin-bottom:6px">جميع مواد المرحلة الابتدائية مفعّلة افتراضياً، ويمكنك تصفية المواد التي تدرّسها:</div>'
+    +'</div><h3 class="step-section-title">٢ · المواد الدراسية للمرحلة الابتدائية</h3><div class="mu" style="margin-bottom:6px">جميع مواد المرحلة الابتدائية مفعّلة افتراضياً، ويمكنك تصفية المواد التي تدرّسها:</div>'
     +ALLS.map(function(x){return'<span class="chip'+(subs.indexOf(x)>-1?" on":"")+'" data-a="ssub" data-v="'+x+'">'+SUBN[x]+"</span>"}).join("")
-    +'<label class="f" style="margin-top:14px"><span>شعار وزارة التعليم (مُدرج افتراضياً، ويمكنك رفع شعار آخر)</span><input type="file" accept="image/*" data-c="logo"></label>'
-    +(SET.logo?'<img src="'+SET.logo+'" style="height:68px;border-radius:8px;background:#fff;padding:4px" alt=""> <button class="btn" data-a="dlogo">استعادة الشعار الافتراضي</button>':"")
-    +'</div><div class="card"><h3>التقويم الدراسي وحساب الأسابيع تلقائياً</h3><div class="mu">الفصل الدراسي ٢٠ أسبوعاً: الأول تحضيري، والتاسع عشر مراجعة، والعشرون اختبارات، ويُحدَّد أسبوع الإجازة.</div><label class="f"><span>عرض التواريخ</span><select data-c="set" data-k="cal">'+calOpts()+'</select></label><div class="fg">'+dateFld("s1","بداية الفصل الأول")+fd([["h1","أسبوع الإجازة في الفصل الأول","number"]])+dateFld("s2","بداية الفصل الثاني")+fd([["h2","أسبوع الإجازة في الفصل الثاني (إن وجد)","number"]])+'</div></div>';
+    +'<h3 class="step-section-title">٣ · الشعار والهوية المدرسية</h3><label class="f" style="margin-top:14px"><span>شعار وزارة التعليم (مُدرج افتراضياً، ويمكنك رفع شعار آخر)</span><input type="file" accept="image/*" data-c="logo"></label>'
+    +(SET.logo?'<img src="'+SET.logo+'" style="height:68px;border-radius:8px;background:#fff;padding:4px" alt=""> <button class="btn" data-a="dlogo">استعادة الشعار الافتراضي</button><small class="official-note">نموذج متوافق مع نموذج الوزارة — موقع شخصي غير رسمي</small>':"")
+    +'</div><div class="card"><h3 class="step-section-title" style="margin-top:0">٤ · التقويم الدراسي وحساب الأسابيع تلقائياً</h3><div class="mu">الفصل الدراسي ٢٠ أسبوعاً: الأول تحضيري، والتاسع عشر مراجعة، والعشرون اختبارات، ويُحدَّد أسبوع الإجازة.</div><label class="f"><span>عرض التواريخ</span><select data-c="set" data-k="cal">'+calOpts()+'</select></label><div class="fg">'+dateFld("s1","بداية الفصل الأول")+fd([["h1","أسبوع الإجازة في الفصل الأول","number"]])+dateFld("s2","بداية الفصل الثاني")+fd([["h2","أسبوع الإجازة في الفصل الثاني (إن وجد)","number"]])+'</div></div>';
 }
 
 function ssel(i,f,o,v){return'<select data-c="sf" data-i="'+i+'" data-f="'+f+'">'+o.map(function(x){return"<option"+(v==x?" selected":"")+">"+x+"</option>"}).join("")+"</select>"}
@@ -804,7 +871,7 @@ function vStart(){
   var n=ALL.filter(function(d){return d.s.name}).length,gl=ALL.reduce(function(a,d){return a+d.goals.length},0);
   return'<div class="hero"><i class="blob bl1"></i><i class="blob bl2"></i>'
     +'<div class="hl">'+(SET.logo?'<img src="'+SET.logo+'" alt="">':'<div class="em">📖</div>')+'</div>'
-    +'<h1>إعداد الخطة التربوية الفردية</h1>'
+    +'<small class="official-note">نموذج متوافق مع نموذج الوزارة — موقع شخصي غير رسمي</small><h1>إعداد الخطة التربوية الفردية</h1>'
     +'<p class="mu" style="font-size:16px">منصة متكاملة لمعلمي التربية الفكرية — المرحلة الابتدائية (الصفوف من الأول إلى السادس وجميع المواد)</p>'
     +'<div class="chips">'
     +'<span>📚 جميع صفوف المرحلة الابتدائية (١ – ٦)</span>'
@@ -861,17 +928,38 @@ function footerHTML(){
     +'</footer>';
 }
 
+function mobileTableLabels(){
+  document.querySelectorAll("#m .wrap table:not(.dt)").forEach(function(t){
+    var rows=Array.from(t.rows),first=rows[0];
+    if(!first||first.cells.length<3||Array.from(first.cells).some(function(c){return c.tagName!="TH"}))return;
+    var heads=Array.from(first.cells).map(function(c){return c.textContent.trim()||"الإجراء"}),carry=[];
+    t.classList.add("mobile-records");first.classList.add("mobile-headers");
+    rows.slice(1).forEach(function(row){
+      var col=0;
+      if(row.cells.length===1&&row.cells[0].colSpan>1)return;
+      Array.from(row.cells).forEach(function(c){
+        while(carry[col]>0)col++;
+        c.setAttribute("data-column",heads[col]||"");
+        for(var j=0;j<c.colSpan;j++)carry[col+j]=c.rowSpan;
+        col+=c.colSpan;
+      });
+      carry=carry.map(function(n){return Math.max(0,n-1)});
+    });
+  });
+}
+
 function render(){
   var ix=0;NAV.forEach(function(x,i){if(x[0]==T)ix=i});
-  var n=NAV[ix],cls=T!=LASTT?" enter":"";LASTT=T;
-  $("nav").innerHTML=NAV.map(function(x,i){var d=i&&done(x[0]);return'<button class="'+(x[0]==T?"on":"")+(d?" ok":"")+'" data-a="tab" data-t="'+x[0]+'"><span class="ic">'+(d?"✓":i?arNum(i):x[2])+"</span><em>"+x[1]+"</em></button>"}).join("");
+  var shortNames=["البداية","المدرسة","الطلاب","البيانات","التقييم القبلي","الأهداف","التدريس","المتابعة","الطباعة"];var n=NAV[ix],cls=T!=LASTT?" enter":"";LASTT=T;
+  $("nav").innerHTML=NAV.map(function(x,i){var d=i&&done(x[0]);return'<button class="'+(x[0]==T?"on":"")+(d?" ok":"")+'" data-a="tab" data-t="'+x[0]+'" aria-label="'+esc(x[1])+'"'+(x[0]==T?' aria-current="step"':"")+'><span class="ic">'+(d?"✓":i?arNum(i):x[2])+"</span><em>"+x[1]+"</em><span class='mobile-step-label'>"+shortNames[i]+"</span></button>"}).join("");
   $("sw").innerHTML='<button class="btn" data-a="theme">'+(SET.theme=="dark"?"☀️ الوضع النهاري":"🌙 الوضع الليلي")+'</button>';
   if(T=="start"){
     $("m").innerHTML='<div class="'+cls+'">'+vStart()+footerHTML()+"</div>";
     return;
   }
   var v={set:vSch,list:vList,stu:vStu,perf:vPerf,goals:vGoals2,meth:vMeth,eval:vEval,end:vEnd}[T](),need=T!="set"&&T!="list";
-  $("m").innerHTML='<div class="'+cls.trim()+'">'+lhead()+'<div class="top"><div><h1>'+n[1]+'</h1><div class="mu">'+(need?"الطالب: "+esc(D.s.name||"—")+" | نسبة الإنجاز: "+arNum(ov())+"%":"الخطوة "+arNum(ix)+" من "+arNum(NAV.length-1))+'</div></div><span class="sv" id="sv">✓ يُحفظ تلقائياً</span></div>'+navBar(ix,"t")+(need?stuBar():"")+v+"</div>"+navBar(ix,"b")+footerHTML();
+  $("m").innerHTML='<div class="'+cls.trim()+'">'+lhead()+'<div class="top"><div><h1>'+n[1]+'</h1><div class="step-count">الخطوة '+arNum(ix)+' من ٨</div><div class="mu">'+(need?"الطالب: "+esc(D.s.name||"—")+" | نسبة الإنجاز: "+arNum(ov())+"%":"")+'</div></div><span class="sv" id="sv">✓ يُحفظ تلقائياً</span></div>'+navBar(ix,"t")+(need?stuBar():"")+v+"</div>"+navBar(ix,"b")+footerHTML();
+  mobileTableLabels();
 }
 
 function hparts(d){var o={};try{new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d).forEach(function(p){o[p.type]=p.value})}catch(e){}return o}
