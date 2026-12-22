@@ -56,6 +56,9 @@ main{padding-top:clamp(10px,2.5vw,22px)}.hero{margin-bottom:1rem;min-height:170p
 .number-group .art{height:clamp(70px,25vw,135px);width:100%;max-width:180px}.number-group .opt-label{font-size:1.45rem}
 .token{overflow:hidden;grid-template-rows:minmax(0,1fr)}.token .art{max-height:100%;align-self:stretch}
 .letter-board{position:relative}.letter-board>.art.letter-guides{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}.letter-board .letter-display{z-index:1}
+
+.reward-stars{display:flex;justify-content:center;gap:12px;align-items:center;font-size:32px;line-height:1.2;pointer-events:none;margin-top:6px}.reward-stars span{display:inline-block;color:#e2a514;text-shadow:0 1px #fff3bc;animation:starPop .65s cubic-bezier(.2,.8,.25,1.2) both}.reward-stars span:nth-child(2){font-size:43px;animation-delay:.07s}.reward-stars span:nth-child(3){animation-delay:.14s}@keyframes starPop{0%{opacity:0;transform:translateY(12px) scale(.45)}70%{opacity:1;transform:translateY(-3px) scale(1.1)}100%{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reward-stars span{animation:none!important}}
+#prefs label{min-height:44px;align-content:center}#prefs summary{min-height:44px;align-content:center}
 </style>
 <style id="edu-touch-accessibility">@media screen{a.brand,.foot a{display:inline-flex;align-items:center;min-height:44px}details label:has(input[type="checkbox"]){min-height:44px;display:flex;align-items:center;gap:8px}input[type="file"]{min-height:44px;max-width:100%}}</style></head>
 <body>
@@ -67,12 +70,12 @@ main{padding-top:clamp(10px,2.5vw,22px)}.hero{margin-bottom:1rem;min-height:170p
 <p class="foot"><a href="worksheets.html">تبي ورقة تطبعها؟ افتح مكتبة أوراق العمل PDF</a><br>تدريب بلا تسجيل أو طلب بيانات الطالب.</p>
 <noscript><p>فعّل JavaScript في المتصفح لتعمل التمارين التفاعلية.</p></noscript>
 <details id="prefs" style="margin:18px auto;background:white;color:#123454;border:1px solid #c6d9e3;padding:14px;text-align:center;border-radius:16px;max-width:680px">
-<summary style="cursor:pointer;font-weight:bold">الصوت والانتقال التلقائي</summary>
+<summary style="cursor:pointer;font-weight:bold">إعدادات الصوت والتدريب (للكبار)</summary>
 <style>#prefs label,#prefs small{display:block;margin:10px auto}#prefs select,#prefs button{max-width:100%;font:inherit;background:white;color:#103450;border:1px solid #bcd4dc;padding:8px;border-radius:12px;min-height:44px}#prefs input{width:21px;height:21px;vertical-align:middle;accent-color:teal}#prefs input[type=file]{width:100%;height:auto}</style>
 <label><input type="checkbox" id="autoGo"> الانتقال تلقائيًا بعد النجاح</label>
-<label><input type="checkbox" id="bells"> نغمات التشجيع</label>
-<label>صوت القراءة <select id="speaker"></select></label>
-<small id="voiceInfo"></small><select id="speed" aria-label="سرعة النطق"><option value=".92">هادئ</option><option value=".78">أبطأ</option><option value="1">عادي</option></select>
+<label><input type="checkbox" id="autoRead"> قراءة السؤال تلقائيًا</label><label><input type="checkbox" id="bells"> نغمات التشجيع الهادئة</label><label><input type="checkbox" id="praiseVoice"> تشجيع صوتي عند الإجابة الصحيحة</label>
+<label>اختيار صوت عربي وتجربته <select id="speaker"></select></label>
+<small id="voiceInfo"></small><small>اضغط «اسمع» لقراءة السؤال. فعّل القراءة التلقائية فقط إذا أعجبك الصوت بعد التجربة.</small><select id="speed" aria-label="سرعة النطق"><option value="1">طبيعي</option><option value=".92">هادئ</option><option value=".8">أبطأ</option></select>
 <button id="listenTry">تجربة الصوت</button>
 <details><summary style="cursor:pointer;margin-top:12px">استخدام تسجيل بشري من الجهاز</summary>
 <small>اختر تسجيلًا قصيرًا للتشجيع أو لقراءة السؤال المعروض. يُحفظ في هذا المتصفح فقط ويُستخدم بدل النطق الآلي للنص نفسه.</small>
@@ -664,23 +667,24 @@ const scrambled=(arr,s)=>{
  return out;
 };
 if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent="";this.append(...nodes)};
+function addRewardStars(target){const row=el('span','reward-stars');row.setAttribute('aria-hidden','true');for(let i=0;i<3;i++)row.append(el('span',null,'★'));target.append(row)}
 const coach=(()=>{
 const by=id=>document.getElementById(id),synth=window.speechSynthesis
 const read=(k,d)=>{try{return localStorage.getItem('edu-'+k)||d}catch(e){return d}}
 const save=(k,v)=>{try{localStorage.setItem('edu-'+k,v)}catch(e){}}
-let timer,ctx,voices=[],audio,url,token=0,question='',db,mode=read('voice','auto')
+let timer,voiceTimer,ctx,voices=[],audio,url,token=0,question='',db,mode=read('voice','auto')
 function cancel(){clearTimeout(timer)}
-function stop(){token++;if(synth)synth.cancel();if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=null}by('voiceError').textContent=''}
+function stop(){clearTimeout(voiceTimer);token++;if(synth)synth.cancel();if(audio){audio.pause();audio=null}if(url){URL.revokeObjectURL(url);url=null}by('voiceError').textContent=''}
 function clear(){cancel();stop();setText('')}
-function next(fn,delay=1650){cancel();if(by('autoGo').checked)timer=setTimeout(fn,delay)}
-for(const id of ['autoGo','bells']){const b=by(id);b.checked=read(id,'yes')==='yes';b.onchange=()=>{save(id,b.checked?'yes':'no');if(id==='autoGo')cancel()}}
-by('speed').value=read('rate','.92');by('speed').onchange=e=>save('rate',e.target.value)
+function next(fn,delay=3000){cancel();if(by('autoGo').checked)timer=setTimeout(fn,delay)}
+for(const id of ['autoGo','autoRead','bells','praiseVoice']){const b=by(id);b.checked=read(id,(id==='bells'?'yes':'no'))==='yes';b.onchange=()=>{save(id,b.checked?'yes':'no');if(id==='autoGo')cancel();if(id==='autoRead'||id==='praiseVoice')stop()}}
+const storedRate=read('rate','1');by('speed').value=storedRate==='.78'?'.8':['1','.92','.8'].includes(storedRate)?storedRate:'1';if(storedRate!==by('speed').value)save('rate',by('speed').value);by('speed').onchange=e=>save('rate',e.target.value)
 function chosen(){return voices.find(v=>v.name===mode)||voices[0]}
 function list(){
-const rank=v=>/zariyah|زارية/i.test(v.name)?0:/hamed|حامد/i.test(v.name)?1:/^ar[-_]sa/i.test(v.lang)?2:3
+const rank=v=>(/^ar[-_]sa/i.test(v.lang)?0:20)+(/natural|neural|online|premium|enhanced|zariyah|زارية|hamed|حامد/i.test(v.name)?0:5)+(v.localService?0:2)
 voices=(synth?synth.getVoices():[]).filter(v=>/^ar([-_]|$)/i.test(v.lang)).sort((a,b)=>rank(a)-rank(b))
-let b=by('speaker');b.innerHTML='';b.add(new Option('تلقائي • أولوية للسعودي','auto'));voices.forEach(v=>b.add(new Option(v.name+' · '+v.lang,v.name)));b.add(new Option('بدون قراءة صوتية','off'));b.value=mode==='off'||voices.some(v=>v.name===mode)?mode:'auto'
-by('voiceInfo').textContent=mode==='off'?'القراءة متوقفة':chosen()?'صوت آلي من الجهاز: '+chosen().name+' · '+chosen().lang:'لم يظهر صوت عربي محدد. سيُجرّب صوت الجهاز الافتراضي.'
+let b=by('speaker');b.innerHTML='';b.add(new Option('أفضل صوت عربي متاح • أولوية للسعودي','auto'));voices.forEach(v=>b.add(new Option(v.name+' · '+v.lang,v.name)));b.add(new Option('بدون قراءة صوتية','off'));b.value=mode==='off'||voices.some(v=>v.name===mode)?mode:'auto'
+by('voiceInfo').textContent=mode==='off'?'القراءة متوقفة':chosen()?'صوت من جهازك: '+chosen().name+' · '+chosen().lang+' — جرّبه قبل تفعيل القراءة التلقائية.':'لم يتوفر صوت عربي. أضف صوت العربية من إعدادات القراءة في جهازك، أو استخدم تسجيلًا بشريًا أدناه.'
 }
 if(synth)synth.onvoiceschanged=list;list()
 by('speaker').onchange=e=>{mode=e.target.value;save('voice',mode);stop();list();if(mode!=='off')by('listenTry').click()}
@@ -689,10 +693,10 @@ document.addEventListener('click',()=>{if(by('bells').checked)init()},true)
 function reward(i){
 stop()
 if(by('bells').checked&&ctx)try{
-let notes=i===5?[523,659,784,1047,1319]:[[523,659,784],[659,784,988],[587,740,880,1175]][i%3]
-notes.forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.42);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.44)})
+let notes=i===5?[523,659,784,880]:[[523,659,784],[587,740,880],[523,659,784]][i%3]
+notes.forEach((f,j)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+j*.12;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.38)})
 }catch(e){}
-if(mode!=='off')play('praise',token,()=>{})
+if(mode!=='off'&&by('praiseVoice').checked){const n=token;voiceTimer=setTimeout(()=>{if(n===token)play('praise',n,()=>speakNative(['أحسنت، إجابة صحيحة!','ممتاز، عمل رائع!','رائع، واصل تقدّمك!'][i%3],n))},by('bells').checked?900:0)}
 }
 function storeClip(key,op,data){return new Promise((resolve,reject)=>{
 function run(){try{const tx=db.transaction('clips',op==='get'?'readonly':'readwrite'),s=tx.objectStore('clips'),r=op==='put'?s.put(data,key):s[op](key);tx.oncomplete=()=>resolve(r.result);tx.onabort=tx.onerror=reject}catch(e){reject(e)}}
@@ -706,16 +710,21 @@ by('audioFile').onchange=async e=>{const f=e.target.files[0],k=key();e.target.va
 by('removeClip').onclick=async()=>{if(!key())return;stop();try{await storeClip(key(),'delete');by('clipStatus').textContent='تم حذف التسجيل.'}catch(e){by('clipStatus').textContent='تعذّر الحذف.'}}
 async function play(k,n,fallback){try{let blob=await storeClip(k,'get');if(token!==n)return;if(!blob)return fallback();url=URL.createObjectURL(blob);audio=new Audio(url);await audio.play()}catch(e){if(token===n)fallback()}}
 by('playClip').onclick=()=>{stop();play(key(),token,()=>by('clipStatus').textContent='لا يوجد تسجيل قابل للتشغيل.')}
-function speak(text){
-stop();if(mode==='off')return
-const n=token
-function fail(){if(n===token)by('voiceError').textContent='تعذّرت القراءة. جرّب صوتًا آخر من الإعدادات.'}
-function fallback(){try{let u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(chosen()){u.voice=chosen();u.lang=u.voice.lang}u.rate=+by('speed').value;u.onerror=fail;synth.speak(u)}catch(e){fail()}}
-if(text===question)play('q:'+text,n,fallback);else fallback()
+function speakNative(text,n){
+ if(n!==token||mode==='off')return
+ function fail(){if(n===token)by('voiceError').textContent='تعذّرت القراءة. جرّب صوتًا عربيًا آخر من الإعدادات.'}
+ const voice=chosen()
+ if(!voice||!synth){if(n===token)by('voiceError').textContent='لا يوجد صوت عربي متاح على الجهاز. أضف صوتًا عربيًا أو تسجيلًا بشريًا من الإعدادات.';return}
+ try{let u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=+by('speed').value;u.pitch=1;u.onerror=fail;synth.speak(u)}catch(e){fail()}
 }
+function speak(text){stop();if(mode==='off')return;const n=token
+ const fallback=()=>speakNative(text,n)
+ if(text===question)play('q:'+text,n,fallback);else fallback()
+}
+function announce(text){if(by('autoRead').checked)speak(text)}
 by('listenTry').onclick=()=>speak('أهلًا بك في العبود للتعليم. اختَر الكرة القريبة من البيت.')
 window.addEventListener('pagehide',()=>{cancel();stop()})
-return {cancel,clear,stop,next,reward,setText,speak}
+return {cancel,clear,stop,next,reward,setText,speak,announce}
 })()
 ;
 const stopVoice=coach.clear;
@@ -777,10 +786,10 @@ function show(){
    locked=true;
    if(q.touch==="remove"&&!touchCorrect){marks.clear();for(let i=0;i<q.target;i++)marks.add(i);touchChanged();}
    fb.dataset.style=correct?"good":"retry";
-   fb.textContent=correct?(tries===1?"صحيح!":"صحيح بعد المحاولة الثانية."):(q.touch==="remove"?"بعد إبعاد "+nums(q.target)+"، الباقي: "+correctText():"الإجابة: "+correctText());
+   fb.textContent=correct?(tries===1?"أحسنت! إجابة صحيحة":"أحسنت! صحيح بعد المحاولة الثانية."):(q.touch==="remove"?"بعد إبعاد "+nums(q.target)+"، الباقي: "+correctText():"الإجابة: "+correctText());
    prog.setAttribute("aria-valuenow",String(index+1));fill.style.width=((index+1)*100/6)+"%";
    check.textContent=index===5?"شوف نتيجتك":"السؤال التالي";update();check.focus();
-   if(correct){coach.reward(index);coach.next(()=>{if(check.isConnected&&locked)check.click()})}
+   if(correct){addRewardStars(fb);coach.reward(index);coach.next(()=>{if(check.isConnected&&locked)check.click()})}
  });
  actions.append(check);if(undo)actions.append(undo);
  actions.append(button("اسمع السؤال","subtle",()=>coach.speak(spoken(q))));
@@ -822,7 +831,7 @@ function show(){
    if(a)addArtTo(b,a,c);
    btns.push(b);opts.append(b);
  });
- touchChanged();update();h.focus();E.scrollIntoView({block:"start"});
+ touchChanged();update();h.focus();E.scrollIntoView({block:"start"});coach.announce(spoken(q));
 }
 function finish(){
  stopVoice();E.replaceChildren();
