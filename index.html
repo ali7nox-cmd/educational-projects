@@ -672,7 +672,9 @@ html{scroll-behavior:auto;scroll-padding-block:86px 92px}
 #student .student-feature strong{color:#fff;font-size:1.65rem}
 #student .student-feature small{color:#e8f5f4}
 #student .student-feature .edu-route-icon{background:#ddf5ee;width:90px;height:90px;font-size:3.15rem}
-.student-play{display:block;background:#8fe7d9;color:#102b46;padding:12px 24px;margin-top:13px;font-size:1.2rem;font-weight:900;border-radius:14px;min-height:48px}
+.edu-route-credit{color:#45596f;text-align:center;font-size:.875rem;font-weight:600;line-height:1.65;border-top:1px solid var(--line);padding-top:13px;margin:18px 0 0}
+#edu-choose-panel .edu-route-credit{margin-top:12px;padding-top:10px;font-size:.8rem}
+#student .edu-route-card .student-play{box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#8fe7d9;color:#102b46;width:140px;max-width:100%;height:48px;padding:6px 10px;margin:13px auto 0;font-size:1.05rem;font-weight:900;line-height:1.35;border:1px solid #176e68;border-radius:14px;white-space:nowrap}
 .edu-activity-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
 .edu-activity-tags span{background:#eaf5f3;color:#164b50;border-radius:8px;padding:5px 9px;font-size:.85rem;font-weight:750}
 .edu-activity-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -782,6 +784,7 @@ a.btn,button.btn{min-height:44px}
 <a class="edu-entry edu-entry-student" href="#student" data-edu-role="student"><span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v6"/></svg></span><span class="edu-entry-copy"><strong>طالب</strong><small>ألعاب ومسابقات وأنشطة</small></span><svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a>
 <a class="edu-entry edu-entry-family" href="#family" data-edu-role="family"><span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg></span><span class="edu-entry-copy"><strong>ولي أمر</strong><small>مهارات وتمارين للتعلّم في البيت</small></span><svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></a>
           </nav>
+        <p class="edu-route-credit">إعداد الأستاذ علي محمد العبود — معلم تربية فكرية</p>
         </div>
       </div>
     </section>
@@ -816,6 +819,8 @@ a.btn,button.btn{min-height:44px}
             <span class="edu-arrow" aria-hidden="true">‹</span>
           </a>
         </div>
+        <p class="edu-route-credit">إعداد الأستاذ علي محمد العبود — معلم تربية فكرية</p>
+
 
       </div>
     </section>
@@ -831,20 +836,22 @@ a.btn,button.btn{min-height:44px}
           </a>
           <a class="edu-route-card" href="visual-skills.html">
             <span class="edu-route-icon" aria-hidden="true">🎨</span>
-            <span><strong>مهارات مصوّرة</strong><small>٨ مهارات مصوّرة ومسموعة.</small></span>
+            <span><strong>مهارات مصوّرة</strong><small>٨ مهارات مصوّرة ومسموعة.</small><span class="student-play">العب الآن</span></span>
             <span class="edu-arrow" aria-hidden="true">‹</span>
           </a>
           <a class="edu-route-card" href="#games">
             <span class="edu-route-icon" aria-hidden="true">🏆</span>
-            <span><strong>المسابقات</strong><small>تحدَّ أصدقاءك.</small></span>
+            <span><strong>المسابقات</strong><small>تحدَّ أصدقاءك.</small><span class="student-play">العب الآن</span></span>
             <span class="edu-arrow" aria-hidden="true">‹</span>
           </a>
           <a class="edu-route-card" href="#worksheets">
             <span class="edu-route-icon" aria-hidden="true">📚</span>
-            <span><strong>أوراق العمل</strong><small>تدرّب على مهاراتك.</small></span>
+            <span><strong>أوراق العمل</strong><small>تدرّب على مهاراتك.</small><span class="student-play">العب الآن</span></span>
             <span class="edu-arrow" aria-hidden="true">‹</span>
           </a>
         </div>
+        <p class="edu-route-credit">إعداد الأستاذ علي محمد العبود — معلم تربية فكرية</p>
+
 
       </div>
     </section>
@@ -870,6 +877,8 @@ a.btn,button.btn{min-height:44px}
           </a>
 <a class="edu-route-card" href="educational-store.html"><span class="edu-route-icon" aria-hidden="true">🛒</span><span><strong>دليل الوسائل والألعاب التعليمية</strong><small>وسائل وألعاب مقترحة لطفلك</small><small class="edu-affiliate">روابط شراء — قد أحصل على عمولة دون تكلفة إضافية عليك</small></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
         </div>
+        <p class="edu-route-credit">إعداد الأستاذ علي محمد العبود — معلم تربية فكرية</p>
+
 
       </div>
     </section>
@@ -1457,4 +1466,3 @@ a.btn,button.btn{min-height:44px}
   </script>
 </body>
 </html>
-

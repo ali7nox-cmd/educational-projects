@@ -239,6 +239,11 @@ th{background:linear-gradient(180deg,#E0F2FE,#F0FDFA);color:#0F2942;font-weight:
   .nvb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .nvb .stp{grid-column:1/-1;grid-row:1}
   .nvb .btn{width:100%;padding:9px 6px}
+  html{scroll-padding-block-end:calc(28px + env(safe-area-inset-bottom,0px));scroll-behavior:auto}
+  .main{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .nvb.b{position:static;bottom:auto;z-index:auto;background:none;padding:14px 0 10px;margin-top:12px;border-top:1px solid var(--bd)}
+  .main :is(input,select,textarea,button,a):focus{scroll-margin-block:16px}
+  .toast{pointer-events:none}
   .btn,.chip,.sf-btn,.lnk{max-width:100%;white-space:normal;overflow-wrap:anywhere}
   .bt .btn{flex:1 1 135px;padding:10px 12px}
   .fg,.form,.dtr{grid-template-columns:minmax(0,1fr)}
