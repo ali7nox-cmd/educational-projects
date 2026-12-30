@@ -31,7 +31,7 @@ function round(){
 clearTimeout(hideTimer);window.speechSynthesis?.cancel();
 let a=game,r=a.rows[a.pos];if(!r)return result();
 a.choices=options(r);a.tried=false;a.lock=false;a.hints=0;
-$('round').innerHTML='<div class="flex between"><b>'+S.name+' · '+num(a.pos+1)+' من '+num(a.rows.length)+'</b><span>⭐ '+num(a.score)+'</span></div><progress max="'+a.rows.length+'" value="'+a.pos+'"></progress><h2 tabindex="-1" id="prompt">'+S.prompt+'</h2><div id="cue" class="big '+dir()+'">'+r[0]+'</div><div class="answers flex">'+a.choices.map((c,i)=>btn(c,'answer('+i+')','','draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+i+'\')"')).join('')+'</div><div id="drop" style="border:2px dashed #98b8bf;border-radius:14px;margin:12px auto;padding:8px">اضغط على الإجابة أو اسحبها هنا</div><div id="msg" role="status"></div><div class="flex" style="justify-content:center">'+btn('🔊 استمع','listen()')+(!a.test&&level<2?btn('تلميح','hint()'):'')+'<span id="next"></span></div>';
+$('round').innerHTML='<div class="flex between"><b>'+S.name+' · '+num(a.pos+1)+' من '+num(a.rows.length)+'</b>'+(a.test?'':'<span id="stars">⭐ '+num(a.score)+'</span>')+'</div><progress aria-label="الأسئلة المكتملة" max="'+a.rows.length+'" value="'+a.pos+'"></progress><h2 tabindex="-1" id="prompt">'+S.prompt+'</h2><div id="cue" class="big '+dir()+'">'+r[0]+'</div><div class="answers flex">'+a.choices.map((c,i)=>btn(c,'answer('+i+')','','draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+i+'\')"')).join('')+'</div><div id="drop" style="border:2px dashed #98b8bf;border-radius:14px;margin:12px auto;padding:8px">اضغط على الإجابة أو اسحبها هنا</div><div id="msg" role="status"></div><div class="flex" style="justify-content:center">'+btn('🔊 استمع','listen()')+(!a.test&&level<2?btn('تلميح','hint()'):'')+'<span id="next"></span></div>';
 $('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();let n=e.dataTransfer.getData('text/plain');if(/^[0-3]$/.test(n)&&a.choices[n])answer(+n)};
 $('prompt').focus({preventScroll:true});
 if(S.audioTask){
@@ -52,9 +52,33 @@ if(S.id==='memory'){for(let b of V.querySelectorAll('.answers button'))b.disable
 if(prefs.auto)listen()}
 function listen(){let r=game.rows[game.pos];if(S.recall){speak(S.prompt);return}speak(S.prompt+' '+(S.id==='memory'?'':r[0].replace(/<[^>]*>/g,' ').replaceAll('+',' زائد ').replaceAll('−',' ناقص '))+' . '+(S.typing?'':game.choices.join(' أو ')))}
 function hint(){let a=game;if(a.lock)return;a.tried=true;a.hints++;let r=a.rows[a.pos];$('msg').textContent=a.hints===1?S.teach:'لاحظ الإجابة الصحيحة · '+r[1];if(a.hints>1){if(!S.typing)V.querySelectorAll('.answers button')[a.choices.indexOf(r[1])].style.outline='4px solid #008571';speak(r[1])}else speak(S.teach)}
+function showProgress(a, earned) {
+  const bar = $('round').querySelector('progress');
+  const target = a.pos + 1;
+  const stars = $('stars');
+  if (stars && earned) {
+    stars.textContent = '⭐ ' + num(a.score);
+    stars.classList.add('earned');
+  }
+  bar.setAttribute('aria-valuetext', num(target) + ' من ' + num(a.rows.length));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const start = performance.now();
+  function step(now) {
+    if (!bar.isConnected) return;
+    const t = (now - start) / 240;
+    if (t >= 1 || reduced.matches || prefs.quiet || !window.skillEase) {
+      bar.value = target;
+      return;
+    }
+    bar.value = target - 1 + window.skillEase(t);
+    requestAnimationFrame(step);
+  }
+  step(start);
+}
 function answer(i){let a=game;if(a.lock||(!S.typing&&V.querySelectorAll('.answers button')[i].disabled))return;
 let r=a.rows[a.pos],ok=a.choices[i]===r[1];if(!ok&&!a.test&&level<2){a.tried=true;$('msg').textContent='حاول مرة أخرى. '+S.teach;return}
 a.lock=true;if(S.typing)$('written').disabled=true;if(ok&&!a.tried)a.score++;else a.miss.push(r);
+showProgress(a, ok && !a.tried);
 let msg=a.test?'سُجّلت الإجابة':ok?(a.tried?'أحسنت المحاولة!':'أحسنت! ⭐'):'الإجابة الصحيحة هي '+r[1];$('msg').textContent=msg;if(prefs.auto)speak(msg);V.querySelectorAll('.answers button').forEach((b,j)=>{b.disabled=true;if(!a.test&&a.choices[j]===r[1])b.className='primary'});
 $('next').innerHTML=btn(a.pos===a.rows.length-1?'النتيجة':'التالي ←','game.pos++;round()','primary');$('next').firstChild.focus()}
 function result(){let a=game;stop();let b=best[key()]||{};if(a.rows.length===6){if(a.test)b[a.test]=a.score;else b.top=Math.max(a.old,a.score);best[key()]=b;save('best',best)}

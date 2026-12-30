@@ -6,8 +6,25 @@
 @media(max-width:530px){nav{gap:6px}button,.btn,select,input{padding:8px 10px}nav button{font-size:.91em}header>div{padding:10px 0}.big{font-size:1.5em}.answers button{font-size:1.15em;flex-basis:105px}.board #task{font-size:1.08em}}
 @page{size:A4;margin:14mm}@media print{body>*:not(#paper){display:none!important}body #paper{display:block;font:13pt/1.5 Tahoma,Arial;color:black}#paper *{color:black!important;background:white!important;box-shadow:none}#paper section{padding:4mm 0;border-bottom:1px dashed;border-radius:0;break-inside:avoid}#paper .tile{border:2px solid;break-inside:avoid}#paper .cert{border:7px double;padding:15mm;text-align:center;margin-top:32mm}#paper .big{font-size:21pt;margin:4px}#paper .tile{flex-basis:28%}}
 [hidden]{display:none!important}.lessons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.lessons a{color:#075f5a}.calc{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:280px;margin:auto}.calc output{grid-column:1/-1;background:#edf5f5;min-height:42px}.big small{font-size:.55em}.big big{font-size:1.35em}#cue{overflow-wrap:anywhere}#cue.ltr{unicode-bidi:isolate}.writing{max-width:440px;margin:12px auto} #paper section small{font-size:.65em}#paper section big{font-size:1.5em}
+
+@media screen {
+ #round>progress{display:block;height:10px;margin:12px 0 18px;border:0;border-radius:8px;overflow:hidden;background:#e2efef}
+ #round>progress::-webkit-progress-bar{background:#e2efef}
+ #round>progress::-webkit-progress-value{background:#00736a;border-radius:8px}
+ #round>progress::-moz-progress-bar{background:#00736a;border-radius:8px}
+ #stars{background:#fff4d6;color:#674506;padding:2px 12px;border-radius:20px;font-weight:bold}
+ #msg:not(:empty){background:#e8f6f4;color:#075f5a;font-weight:bold;border-radius:12px;padding:8px;margin-bottom:12px}
+ .contrast #round>progress::-webkit-progress-value{background:black}
+ .contrast #round>progress::-moz-progress-bar{background:black}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #task button:enabled{transition:transform 100ms ease-out,background-color 140ms ease-out}
+ #task button:enabled:active{transform:scale(.98)}
+ #stars.earned{animation:earned 230ms ease-out}
+ @keyframes earned{50%{transform:scale(1.09)}}
+}
 </style>
 <header><div class="flex between"><a class="flex" href="./"><img alt="" src="logo.jpg"><b>العبود للتعليم</b></a><button onclick="access()">◐ سهولة الوصول</button></div></header>
 <main><div id="prefs" hidden class="panel"></div><nav id="nav"></nav><div id="view"></div></main>
 <footer><div class="flex between"><span>إعداد أ. علي العبود · التربية الفكرية للمرحلة الابتدائية</span><a href="./#student">مسار الطالب ↗</a></div></footer>
-<div id="paper"></div><script src="skill-qr.js"></script><script src="skills-data.js"></script><script src="grade-lessons.js?v=1"></script><script src="skills-app.js?v=2"></script><script src="skills-play.js?v=3"></script></html>
+<div id="paper"></div><script src="skill-qr.js"></script><script src="skills-data.js"></script><script src="grade-lessons.js?v=1"></script><script src="skills-app.js?v=2"></script><script src="skills-easing.js"></script><script src="skills-play.js?v=4"></script></html>
