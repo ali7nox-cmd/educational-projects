@@ -1067,6 +1067,10 @@
     .tools-section,
     .games-section { background: var(--paper); }
     .activities-section { background: var(--paper); }
+    .edu-games-banner {
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
 
     .coming-soon {
       display: inline-flex;
@@ -1899,17 +1903,17 @@
             <nav class="edu-entry-grid" aria-label="اختر مسارك">
               <a class="edu-entry edu-entry-teacher" href="#teacher" data-edu-role="teacher">
                 <span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v16h14V4h-3M9 15l2 2 4-4"/><rect x="8" y="2" width="8" height="5" rx="1.5"/></svg></span>
-                <span class="edu-entry-copy"><span class="edu-entry-top"><strong>معلم</strong><span class="edu-entry-count">٥ مسارات</span></span><small>الخطة الفردية وأوراق العمل والبطاقات</small></span>
+                <span class="edu-entry-copy"><span class="edu-entry-top"><strong>معلم</strong><span class="edu-entry-count">٦ مسارات</span></span><small>الخطة الفردية وحقائب المهارات وأوراق العمل</small></span>
                 <svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
               </a>
               <a class="edu-entry edu-entry-student" href="#student" data-edu-role="student">
                 <span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c4 3 8 3 12 0v-5m4-2v6"/></svg></span>
-                <span class="edu-entry-copy"><span class="edu-entry-top"><strong>طالب</strong><span class="edu-entry-count">٤ تجارب</span></span><small>ألعاب ومسابقات ومهارات مصوّرة</small></span>
+                <span class="edu-entry-copy"><span class="edu-entry-top"><strong>طالب</strong><span class="edu-entry-count">٨ تجارب</span></span><small>ألعاب ومسابقات ومهارات المنهج</small></span>
                 <svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
               </a>
               <a class="edu-entry edu-entry-family" href="#family" data-edu-role="family">
                 <span class="edu-entry-icon"><svg class="edu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="6" r="3"/><circle cx="17.5" cy="10" r="2.5"/><path d="M2 21v-4a7 7 0 0 1 14 0v4m1-7a5 5 0 0 1 5 5v2"/></svg></span>
-                <span class="edu-entry-copy"><span class="edu-entry-top"><strong>ولي أمر</strong><span class="edu-entry-count">٤ مسارات</span></span><small>مهارات وتمارين للتعلّم في البيت</small></span>
+                <span class="edu-entry-copy"><span class="edu-entry-top"><strong>ولي أمر</strong><span class="edu-entry-count">٦ مسارات</span></span><small>مهارات وجدول مصوّر للتعلّم في البيت</small></span>
                 <svg class="edu-entry-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>
               </a>
             </nav>
@@ -2049,7 +2053,11 @@
       <div class="container">
         <div class="edu-view-head"><span class="kicker">تدرّب بطريقتك</span><h2 id="worksheets-title">أوراق العمل</h2><p>اختَر نشاطًا تحلّه على الجوال، أو ورقة تنزّلها للطباعة.</p></div>
         <div class="edu-route-grid">
-          <a class="edu-route-card" href="skills.html?m=2"><span class="edu-route-icon" aria-hidden="true">📝</span><span><strong>أوراق حسب الصف</strong><small>اختر المادة والمهارة والمستوى.</small><span class="student-play">العب الآن</span></span><span class="edu-arrow" aria-hidden="true">‹</span></a>
+          <a class="edu-route-card" href="skills.html?m=2">
+            <span class="edu-route-icon" aria-hidden="true">📝</span>
+            <span><strong>أوراق حسب الصف</strong><small>اختر المادة والمهارة والمستوى في الرياضيات ولغتي.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
           <a class="edu-route-card" href="interactive-worksheets.html">
             <span class="edu-route-icon" aria-hidden="true">✓</span>
             <span><strong>أوراق عمل تفاعلية بمستويات</strong><small>٥٤ ورقة في العربية والرياضيات والمهارات الحياتية. اختر من ٣ مستويات.</small></span>
@@ -2149,9 +2157,15 @@
         <div class="section-head">
           <span class="kicker">تعلّم والعب</span>
           <h2>الألعاب التعليمية</h2>
-          <p>
-            <a class="edu-route-card" href="skills.html?m=1">🏅 مسابقات حسب الصف والمادة · طوّر نفسك ←</a>
-          </p>
+          <p>ألعاب وتحديات تفاعلية تجعل التعلّم أكثر متعة وتشويقاً.</p>
+        </div>
+
+        <div class="edu-games-banner">
+          <a class="edu-route-card" href="skills.html?m=1">
+            <span class="edu-route-icon" aria-hidden="true">🏅</span>
+            <span><strong>مسابقات حسب الصف والمادة · طوّر نفسك</strong><small>تحديات فردية متدرّجة في الرياضيات ولغتي حسب الصف الدراسي.</small></span>
+            <span class="edu-arrow" aria-hidden="true">‹</span>
+          </a>
         </div>
 
         <div class="cards">
@@ -2605,6 +2619,7 @@
       function resetScrollTop() {
         window.scrollTo({ top: 0, behavior: 'instant' });
         requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        setTimeout(() => { if (!activityId(rawHash())) window.scrollTo({ top: 0, behavior: 'instant' }); }, 0);
       }
 
       function render(key, focus = false) {
@@ -2667,11 +2682,14 @@
       function onNavigation() {
         const key = pages.has(current()) ? current() : 'home';
         if (key + '|' + (key === 'home' ? '' : roleFor(key)) !== last) render(key, true);
+        else if (!activityId(rawHash())) resetScrollTop();
         if (activityId(rawHash())) focusActivity(rawHash());
       }
 
       window.addEventListener('popstate', onNavigation);
       window.addEventListener('hashchange', onNavigation);
+      window.addEventListener('load', () => { if (!activityId(rawHash())) resetScrollTop(); });
+      window.addEventListener('pageshow', () => { if (!activityId(rawHash())) resetScrollTop(); });
       document.body.classList.add('edu-enhanced');
       render(current());
       focusActivity(rawHash());
@@ -2725,7 +2743,7 @@
     (() => {
       const btn = document.getElementById('edu-font-toggle');
       const scales = ['normal', 'lg', 'xl'];
-      const labels = { normal: 'أ+', lg: 'أ++', xl: 'أ' };
+      const labels = { normal: 'أ+', lg: 'أ++', xl: 'أ-' };
       const aria = { normal: 'تكبير حجم الخط', lg: 'تكبير حجم الخط أكثر', xl: 'إعادة الخط للحجم الطبيعي' };
       let currentScale = 'normal';
       try {
@@ -2757,9 +2775,12 @@
       const openers = [document.getElementById('edu-open-search'), document.getElementById('edu-hero-search')].filter(Boolean);
 
       const catalog = [
-        {title:'حقائب المهارات حسب الصف',desc:'تدريب ومولّد أوراق عمل وقياس التقدم',href:'skills.html',badge:'الابتدائي',tags:'صفوف مهارات رياضيات لغتي تقييم'},
-        {title:'طوّر نفسك',desc:'تحديات فردية حسب الصف والمادة',href:'skills.html?m=1',badge:'مسابقات',tags:'مسابقة تحدي'},
-        {title:'بطاقاتي ويومي',desc:'جدول مصور ولوحة التعزيز',href:'skills.html?m=4',badge:'أسرة',tags:'تواصل بطاقات روتين'},
+        { title: 'حقائب المهارات حسب الصف', desc: 'شرح وتدريب ومولّد أوراق عمل وقياس التقدم (١٣٩ مهارة)', href: 'skills.html?m=0', badge: 'معلم', tags: 'صفوف مهارات رياضيات لغتي تقييم حقيبة ابتدائي' },
+        { title: 'مهارات المنهج (١٢٨ درساً)', desc: 'أنشطة رياضيات ولغتي حسب صفوف التربية الفكرية الابتدائية', href: 'skills.html?book=1', badge: 'طالب', tags: 'دروس منهج صف اول ثاني ثالث رابع خامس سادس' },
+        { title: 'طوّر نفسك — تحديات حسب الصف', desc: 'تحديات ومسابقات فردية حسب الصف والمادة', href: 'skills.html?m=1', badge: 'مسابقات', tags: 'مسابقة تحدي نجوم صفوف' },
+        { title: 'أوراق حسب الصف', desc: 'أوراق عمل في الرياضيات ولغتي من الأول إلى السادس', href: 'skills.html?m=2', badge: 'أوراق عمل', tags: 'اوراق عمل صفوف رياضيات لغتي مستوى' },
+        { title: 'أنا وأسرتي — خطة خمسة أيام', desc: 'خطة وتحديات منزلية لولي الأمر والطفل', href: 'skills.html?m=3', badge: 'ولي أمر', tags: 'اسرة بيت خطة خمسة ايام تدريب منزلي' },
+        { title: 'بطاقاتي ويومي / جدولي المصوّر', desc: 'بطاقات التواصل، الجدول المصوّر، ولوحة التعزيز', href: 'skills.html?m=4', badge: 'أسرة / طالب', tags: 'تواصل بطاقات روتين جدول مصور تعزيز يومي' },
         { title: 'الخطة التربوية الفردية (IEP)', desc: 'إعداد الخطة وتنظيم الأهداف ومتابعة تقدم الطالب', href: 'iep-plan.html', badge: 'معلم', tags: 'خطة فردية اهداف تربية خاصة' },
         { title: 'أوراق عمل تفاعلية بمستويات (٥٤ ورقة)', desc: 'العربية والرياضيات والمهارات الحياتية بـ ٣ مستويات', href: 'interactive-worksheets.html', badge: 'أوراق عمل', tags: 'اوراق عمل تفاعلية عربي رياضيات مهارات' },
         { title: 'مكتبة أوراق العمل للطباعة (PDF)', desc: 'أوراق عمل مصورة وجاهزة للطباعة', href: 'worksheets.html', badge: 'PDF', tags: 'طباعة ملفات بي دي اف' },
@@ -2819,6 +2840,11 @@
         if (e.target.closest('a')) dialog.close();
       });
       document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && dialog.open) {
+          e.preventDefault();
+          dialog.close();
+          return;
+        }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
           if (dialog.open) dialog.close();
