@@ -1,24 +1,60 @@
 function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function options(row){return mix([row[1],...(row[2]?[row[2]]:mix(S.answers.filter(a=>a!==row[1])).slice(0,level+1))])}
-function dir(){return ['count','add','subtract','money','patterns','distance','path','memory'].includes(S.id)?'ltr':'rtl'}
+function options(row){return mix([row[1],...(row[2]?mix(row.slice(2)).slice(0,level+1):mix(S.answers.filter(a=>a!==row[1])).slice(0,level+1))])}
+function dir(){return S.ltr||['count','add','subtract','money','patterns','distance','path','memory'].includes(S.id)?'ltr':'rtl'}
 function startGame(test=0,rows=S.pairs){
-stop();game={test,rows:mix(rows),pos:0,miss:[],score:0,old:best[key()]?.top||0};
+stop();game={test,rows:S.ordered?rows.slice():mix(rows),pos:0,miss:[],score:0,old:best[key()]?.top||0};
 V.innerHTML='<div class="flex between">'+btn('→ خروج','go(mode,S.id)')+btn('وضع السبورة','flipBoard(this)')+'</div><div id="task" class="panel center" style="margin-top:12px"><div id="timer"></div><div id="round"></div></div>';if(minutes){const end=Date.now()+60000*minutes;function tick(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('timer').innerHTML=s?num(Math.floor(s/60))+':'+num(String(s%60).padStart(2,'0'))+'<progress max="'+minutes*60+'" value="'+s+'"></progress>':'انتهى الوقت المقترح، أكمل على راحتك.';if(!s)clearInterval(clock)}clock=setInterval(tick,500);tick()}round();scrollTo(0,0)}
 function flipBoard(b){board=!board;document.body.classList.toggle('board',board);b.textContent=board?'إنهاء وضع السبورة':'وضع السبورة'}
+let calculation='';
+function keypad(){
+ calculation='';
+ return '<details open><summary>الآلة الحاسبة</summary><div class="calc"><output id="display" aria-live="polite">٠</output>'+['7','8','9','4','5','6','1','2','3','0','+','−','C','⌫','='].map((n,i)=>btn(num(n),'keyPress('+i+')')).join('')+'</div></details>'
+}
+function keyPress(i){
+ const key=['7','8','9','4','5','6','1','2','3','0','+','−','C','⌫','='][i];
+ if(key==='C')calculation='';
+ else if(key==='⌫')calculation=calculation.slice(0,-1);
+ else if(key==='='){
+  const m=calculation.match(/^([0-9]+)([+−])([0-9]+)$/);
+  if(m)calculation=String(+m[1]+(m[2]==='+'?1:-1)*Number(m[3]))
+ }else if(/^[0-9]{1,4}([+−][0-9]{0,4})?$/.test(calculation+key))calculation+=key;
+ $('display').textContent=num(calculation||0)
+}
+function writeCheck(){
+ if(game.lock||$('written').disabled||!$('written').value.trim())return;
+ const input=$('written').value.trim().replace(/ +/g,' ');
+ const right=game.rows[game.pos][1];
+ game.choices=[right,input];
+ answer(input===right?0:1)
+}
 function round(){
 clearTimeout(hideTimer);window.speechSynthesis?.cancel();
 let a=game,r=a.rows[a.pos];if(!r)return result();
 a.choices=options(r);a.tried=false;a.lock=false;a.hints=0;
 $('round').innerHTML='<div class="flex between"><b>'+S.name+' · '+num(a.pos+1)+' من '+num(a.rows.length)+'</b><span>⭐ '+num(a.score)+'</span></div><progress max="'+a.rows.length+'" value="'+a.pos+'"></progress><h2 tabindex="-1" id="prompt">'+S.prompt+'</h2><div id="cue" class="big '+dir()+'">'+r[0]+'</div><div class="answers flex">'+a.choices.map((c,i)=>btn(c,'answer('+i+')','','draggable="true" ondragstart="event.dataTransfer.setData(\'text/plain\',\''+i+'\')"')).join('')+'</div><div id="drop" style="border:2px dashed #98b8bf;border-radius:14px;margin:12px auto;padding:8px">اضغط على الإجابة أو اسحبها هنا</div><div id="msg" role="status"></div><div class="flex" style="justify-content:center">'+btn('🔊 استمع','listen()')+(!a.test&&level<2?btn('تلميح','hint()'):'')+'<span id="next"></span></div>';
-$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();let n=e.dataTransfer.getData('text/plain');if(/^[0-2]$/.test(n)&&a.choices[n])answer(+n)};
+$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();let n=e.dataTransfer.getData('text/plain');if(/^[0-3]$/.test(n)&&a.choices[n])answer(+n)};
 $('prompt').focus({preventScroll:true});
+if(S.audioTask){
+ const parts=r[0].split('. ');
+ $('cue').innerHTML=parts.at(-1)+'<details><summary>إظهار نص الاستماع</summary>'+parts[0]+'</details>'
+}
+if(S.calculator)$('cue').insertAdjacentHTML('afterend',keypad());
+if(S.typing){
+ V.querySelectorAll('.answers button').forEach(b=>b.hidden=true);
+ $('drop').innerHTML='<div class="writing"><input id="written" aria-label="إجابتي" maxlength="60" autocomplete="off" spellcheck="false" onkeydown="if(event.key===&quot;Enter&quot;)writeCheck()"> '+btn('تحقّق','writeCheck()','primary')+'</div>';
+ $('drop').ondrop=null;
+ if(S.recall){
+ $('written').disabled=true;
+ hideTimer=setTimeout(()=>{$('cue').textContent='اكتب الآن';$('written').disabled=false;$('written').focus()},[6000,4500,3000][level])
+ }
+}
 if(S.id==='memory'){for(let b of V.querySelectorAll('.answers button'))b.disabled=true;hideTimer=setTimeout(()=>{$('cue').textContent='؟';for(let b of V.querySelectorAll('.answers button'))b.disabled=false},[5500,4000,3000][level])}
 if(prefs.auto)listen()}
-function listen(){let r=game.rows[game.pos];speak(S.prompt+' '+(S.id==='memory'?'':r[0].replaceAll('+',' زائد ').replaceAll('−',' ناقص '))+' . '+game.choices.join(' أو '))}
-function hint(){let a=game;if(a.lock)return;a.tried=true;a.hints++;let r=a.rows[a.pos];$('msg').textContent=a.hints===1?S.teach:'لاحظ الإجابة الصحيحة · '+r[1];if(a.hints>1){V.querySelectorAll('.answers button')[a.choices.indexOf(r[1])].style.outline='4px solid #008571';speak(r[1])}else speak(S.teach)}
-function answer(i){let a=game;if(a.lock||V.querySelectorAll('.answers button')[i].disabled)return;
+function listen(){let r=game.rows[game.pos];speak(S.prompt+' '+(S.id==='memory'?'':r[0].replace(/<[^>]*>/g,' ').replaceAll('+',' زائد ').replaceAll('−',' ناقص '))+' . '+(S.typing?'':game.choices.join(' أو ')))}
+function hint(){let a=game;if(a.lock)return;a.tried=true;a.hints++;let r=a.rows[a.pos];$('msg').textContent=a.hints===1?S.teach:'لاحظ الإجابة الصحيحة · '+r[1];if(a.hints>1){if(!S.typing)V.querySelectorAll('.answers button')[a.choices.indexOf(r[1])].style.outline='4px solid #008571';speak(r[1])}else speak(S.teach)}
+function answer(i){let a=game;if(a.lock||(!S.typing&&V.querySelectorAll('.answers button')[i].disabled))return;
 let r=a.rows[a.pos],ok=a.choices[i]===r[1];if(!ok&&!a.test&&level<2){a.tried=true;$('msg').textContent='حاول مرة أخرى. '+S.teach;return}
-a.lock=true;if(ok&&!a.tried)a.score++;else a.miss.push(r);
+a.lock=true;if(S.typing)$('written').disabled=true;if(ok&&!a.tried)a.score++;else a.miss.push(r);
 let msg=a.test?'سُجّلت الإجابة':ok?(a.tried?'أحسنت المحاولة!':'أحسنت! ⭐'):'الإجابة الصحيحة هي '+r[1];$('msg').textContent=msg;if(prefs.auto)speak(msg);V.querySelectorAll('.answers button').forEach((b,j)=>{b.disabled=true;if(!a.test&&a.choices[j]===r[1])b.className='primary'});
 $('next').innerHTML=btn(a.pos===a.rows.length-1?'النتيجة':'التالي ←','game.pos++;round()','primary');$('next').firstChild.focus()}
 function result(){let a=game;stop();let b=best[key()]||{};if(a.rows.length===6){if(a.test)b[a.test]=a.score;else b.top=Math.max(a.old,a.score);best[key()]=b;save('best',best)}
@@ -27,7 +63,7 @@ function printPage(html){$('paper').innerHTML=html;window.print()}
 function certificate(){printPage('<div class="cert">العبود للتعليم<h1>شهادة تقدير</h1><p>نبارك للطالب</p><h2>'+esc($('name').value||'........................')+'</h2><p>إكمال تدريب «'+S.name+'» في المستوى '+levels[level]+'</p><h2>شكرًا لمثابرتك</h2>'+new Date().toLocaleDateString('ar-SA')+'</div>')}
 function worksheet(){let fields=['الطالب','المعلم','المدرسة','الهدف'].map((x,i)=>x+' • '+esc($('field'+i).value||[ '................','................','................',S.name][i])).join('　');
 let rows=$('custom').value.split('\n').filter(x=>x.trim()).slice(0,6);
-printPage('<h2>العبود للتعليم · '+S.name+' · '+levels[level]+'</h2>'+fields+'<hr>'+(rows.length?rows.map((x,i)=>'<section>'+num(i+1)+' ـ '+esc(x.slice(0,70))+'　 ....................</section>').join(''):'<b>'+S.prompt+'</b>'+S.pairs.map((r,i)=>'<section>'+num(i+1)+' ـ <bdi dir="'+dir()+'">'+r[0]+'</bdi><br>'+(level===2?'................................':options(r).map(c=>'○ '+c).join('　 '))+'</section>').join('')))}
+printPage('<h2>العبود للتعليم · '+S.name+' · '+levels[level]+'</h2>'+chapter(S)+'<br>'+fields+'<hr>'+(rows.length?rows.map((x,i)=>'<section>'+num(i+1)+' ـ '+esc(x.slice(0,70))+'　 ....................</section>').join(''):'<b>'+S.prompt+'</b>'+S.pairs.map((r,i)=>'<section>'+num(i+1)+' ـ <bdi dir="'+dir()+'">'+r[0]+'</bdi><br>'+(level===2||S.typing?'................................':options(r).map(c=>'○ '+c).join('　 '))+'</section>').join('')))}
 function cutouts(){printPage('<h2>'+S.name+' · قصّ البطاقات وطابق كل سؤال بإجابته</h2><div class="flex tiles">'+[...S.pairs.map(r=>r[0]),...mix(S.pairs.map(r=>r[1]))].map(x=>'<div class="tile '+dir()+'">'+x+'</div>').join('')+'</div>')}
 const tiles=['💧 ماء','🍽️ طعام','✋ توقّف','🤝 مساعدة','🛋️ راحة','🚻 الحمام','😊 سعيد','😢 حزين','😠 غاضب','😟 قلق','😴 متعب','🎲 ألعب','🛏️ أستيقظ','🪥 أنظف أسناني','👕 أرتدي ملابسي','🎒 أذهب للمدرسة','📖 أقرأ','🧼 أغسل يدي','🍎 أتناول وجبة','🧸 أرتب ألعابي','🌙 أنام'];
 let routine=read('routine',[12,13,14,15]),stars=read('stars',0),reward=read('reward',0);
