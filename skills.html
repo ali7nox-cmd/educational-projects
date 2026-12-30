@@ -23,8 +23,34 @@
  #stars.earned{animation:earned 230ms ease-out}
  @keyframes earned{50%{transform:scale(1.09)}}
 }
+#task #prompt{font-size:1.16em;line-height:1.45;margin:.45em 0}
+#task #cue{font-size:clamp(1.32rem,5vw,2rem);line-height:1.45;margin:10px auto 15px}
+.scene{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.board .scene{max-width:620px}
+#cue:has(.scene),#cue:has(.large-icon){background:#f3f9fa;border-radius:18px;padding:6px 0}
+#cue .scene+div{padding:4px 6px 8px}
+#task .answers button{min-height:72px;padding:8px;font-size:1.24em}
+#task .shape-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(28%,150px),1fr));gap:6px}
+#task .shape-options button{padding:3px}
+#task .answers .scene{max-width:200px;min-height:68px}
+#task .answers .primary .scene{fill:white}
+.large-icon,.symbols{display:block;line-height:1.22;white-space:normal;font-size:clamp(2rem,var(--size,27vw),7.8rem)}
+.symbols{font-size:min(var(--size),5rem)}
+.answers .large-icon{font-size:clamp(2.5rem,13vw,5rem)}
+.pile{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin:auto;max-width:580px;font-size:clamp(2rem,12vw,4.5rem);line-height:1.18}
+.answers .pile{font-size:clamp(1.6rem,8vw,3rem)}
+#task .answers:has(.pile) button{flex-basis:100%}
+#voiceSettings{margin:10px 0}
+#speechNote:not(:empty){padding:10px;color:#873517;background:#fff5dc}
+@media(max-width:520px){#task{padding:12px}#task .answers button{flex-basis:42%}#task .answers:has(.pile) button{flex-basis:100%}#task #drop:not(:has(input)){font-size:.9em;margin:8px 0!important;padding:4px!important}}
+#cue:empty{display:none}
+#task #prompt:focus{outline:none}
+#task .answers .scene{height:clamp(76px,20vw,132px)}
+#task .answers button.primary .scene{fill:white}
+#task .answers .symbols{font-size:clamp(1.6rem,7vw,3rem)}
+#voiceSettings label{min-width:0;max-width:100%}
 </style>
 <header><div class="flex between"><a class="flex" href="./"><img alt="" src="logo.jpg"><b>العبود للتعليم</b></a><button onclick="access()">◐ سهولة الوصول</button></div></header>
-<main><div id="prefs" hidden class="panel"></div><nav id="nav"></nav><div id="view"></div></main>
+<main><div id="prefs" hidden class="panel"></div><nav id="nav"></nav><div id="view"></div><div id="speechNote" role="status"></div></main>
 <footer><div class="flex between"><span>إعداد أ. علي العبود · التربية الفكرية للمرحلة الابتدائية</span><a href="./#student">مسار الطالب ↗</a></div></footer>
-<div id="paper"></div><script src="skill-qr.js"></script><script src="skills-data.js"></script><script src="grade-lessons.js?v=1"></script><script src="skills-app.js?v=2"></script><script src="skills-easing.js"></script><script src="skills-play.js?v=4"></script></html>
+<div id="paper"></div><script src="skill-qr.js"></script><script src="skills-data.js"></script><script src="grade-lessons.js?v=1"></script><script src="skills-app.js?v=3"></script><script src="skills-easing.js"></script><script src="skills-visual.js"></script><script src="skills-voice.js"></script><script src="skills-play.js?v=5"></script></html>
