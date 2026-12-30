@@ -65,7 +65,7 @@ main{padding-top:clamp(10px,2.5vw,22px)}.hero{margin-bottom:1rem;min-height:170p
 <header><div class="wrap"><a class="brand" href="./"><img src="logo.jpg" alt=""><span>العبود للتعليم</span></a><a class="navlink" href="./#worksheets">العودة لأوراق العمل</a></div></header>
 <main class="wrap">
 <section class="hero" id="hero"><span class="badge">١٨ مهارة · ٣ مستويات</span><h1>أوراق العمل التفاعلية</h1><p>اختر المهارة اللي تبي تتدرّب عليها. تعلّم بالصور واللمس. في كل ورقة ٦ تمارين على مهارة واحدة، بدون مؤقّت.</p><div class="hero-art" id="hero-art" aria-hidden="true"></div></section>
-<section class="box" id="picker"></section>
+<p style="text-align:center"><a class="navlink" href="skills.html?m=2">اختيار أوراق العمل حسب الصف والمادة ←</a></p><section class="box" id="picker"></section>
 <section class="box" id="exercise" hidden></section>
 <p class="foot"><a href="worksheets.html">تبي ورقة تطبعها؟ افتح مكتبة أوراق العمل PDF</a><br>تدريب بلا تسجيل أو طلب بيانات الطالب.</p>
 <noscript><p>فعّل JavaScript في المتصفح لتعمل التمارين التفاعلية.</p></noscript>
@@ -847,7 +847,9 @@ function finish(){
  }else if(level<2)actions.append(button("المستوى التالي","button",()=>start(level+1)));
  actions.append(button("أعد الورقة","button",()=>start(level)),button("اختر مستوى آخر","subtle",()=>pick(2)),button("اختر مهارة أخرى","subtle",()=>pick(1)));E.append(actions);h.focus();E.scrollIntoView({block:"start"});
 }
-pick(0,false);
+const requestedSkill=new URLSearchParams(location.search).get('skill');
+const requestedCat=cats.find(c=>c.skills.some(s=>s[0]===requestedSkill));
+if(requestedCat){cat=requestedCat;skill=cat.skills.find(s=>s[0]===requestedSkill);pick(2,false)}else pick(0,false);
 </script>
 </body>
 </html>
