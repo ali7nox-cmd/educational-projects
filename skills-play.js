@@ -50,7 +50,7 @@ if(S.typing){
 }
 if(S.id==='memory'){for(let b of V.querySelectorAll('.answers button'))b.disabled=true;hideTimer=setTimeout(()=>{$('cue').textContent='؟';for(let b of V.querySelectorAll('.answers button'))b.disabled=false},[5500,4000,3000][level])}
 if(prefs.auto)listen()}
-function listen(){let r=game.rows[game.pos];speak(S.prompt+' '+(S.id==='memory'?'':r[0].replace(/<[^>]*>/g,' ').replaceAll('+',' زائد ').replaceAll('−',' ناقص '))+' . '+(S.typing?'':game.choices.join(' أو ')))}
+function listen(){let r=game.rows[game.pos];if(S.recall){speak(S.prompt);return}speak(S.prompt+' '+(S.id==='memory'?'':r[0].replace(/<[^>]*>/g,' ').replaceAll('+',' زائد ').replaceAll('−',' ناقص '))+' . '+(S.typing?'':game.choices.join(' أو ')))}
 function hint(){let a=game;if(a.lock)return;a.tried=true;a.hints++;let r=a.rows[a.pos];$('msg').textContent=a.hints===1?S.teach:'لاحظ الإجابة الصحيحة · '+r[1];if(a.hints>1){if(!S.typing)V.querySelectorAll('.answers button')[a.choices.indexOf(r[1])].style.outline='4px solid #008571';speak(r[1])}else speak(S.teach)}
 function answer(i){let a=game;if(a.lock||(!S.typing&&V.querySelectorAll('.answers button')[i].disabled))return;
 let r=a.rows[a.pos],ok=a.choices[i]===r[1];if(!ok&&!a.test&&level<2){a.tried=true;$('msg').textContent='حاول مرة أخرى. '+S.teach;return}
